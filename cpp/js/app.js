@@ -205,7 +205,7 @@
     if (state.finished || !state.questions.length || !state.endTime) return;
 
     const snapshot = {
-      version: 2,
+      version: 3,
       player: state.player,
       questions: state.questions,
       currentIndex: state.currentIndex,
@@ -257,7 +257,7 @@
         );
 
       if (
-        snapshot.version !== 2 ||
+        snapshot.version !== 3 ||
         typeof snapshot.player !== 'string' ||
         !snapshot.player.trim() ||
         !validQuestions ||
