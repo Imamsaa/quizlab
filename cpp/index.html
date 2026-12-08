@@ -9,9 +9,9 @@
 
 
   <link rel="stylesheet" href="css/tailwind.css?v=cpp-v1">
-  <link rel="stylesheet" href="css/style.css?v=cpp-v1">
+  <link rel="stylesheet" href="css/style.css?v=cpp-v2">
   <script src="js/questions.js?v=cpp-v5" defer></script>
-  <script src="js/app.js?v=cpp-v1" defer></script>
+  <script src="js/app.js?v=cpp-v2" defer></script>
 </head>
 
 <body class="min-h-screen bg-slate-100 font-sans text-slate-800 antialiased">
@@ -211,7 +211,7 @@
               </div>
               <div>
                 <span id="question-category" class="inline-flex rounded-full bg-slate-100 px-2.5 py-1 text-[10px] font-bold uppercase tracking-wide text-slate-600">INFORMATIKA</span>
-                <h2 id="question-text" class="mt-4 whitespace-pre-line text-[19px] font-medium leading-8 text-ink-900">Pertanyaan akan muncul di sini.</h2>
+                <div id="question-text" class="question-content mt-4 text-ink-900" role="group" aria-label="Pertanyaan dan kode program"><p class="question-prompt">Pertanyaan akan muncul di sini.</p></div>
                 <p class="mt-2 text-xs text-slate-500">Pilih satu jawaban yang paling tepat.</p>
               </div>
               <div id="options-list" class="grid gap-2.5" role="radiogroup" aria-label="Pilihan jawaban"></div>
