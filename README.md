@@ -1,6 +1,16 @@
 # QuizLab — Kuis Interaktif untuk GitHub Pages
 
-QuizLab adalah web kuis statis berbasis HTML, Tailwind CSS, CSS, dan JavaScript. Situs hasil build tidak membutuhkan backend atau server aplikasi dan dapat di-host menggunakan GitHub Pages. Node.js hanya diperlukan ketika mengembangkan source dan membangun ulang CSS Tailwind.
+QuizLab adalah katalog kuis statis berbasis HTML, Tailwind CSS, CSS, dan JavaScript. Halaman utama menampilkan pilihan modul pembelajaran, sedangkan setiap modul tetap berjalan sebagai halaman mandiri. Situs hasil build tidak membutuhkan backend atau server aplikasi dan dapat di-host menggunakan GitHub Pages. Node.js hanya diperlukan ketika mengembangkan source dan membangun ulang CSS Tailwind.
+
+## Katalog dan variasi modul
+
+Halaman root (`index.html`) berfungsi sebagai katalog. Siswa dapat memilih salah satu modul berikut:
+
+- **Informatika** — `/informatika/` (bank 105 soal, 30 soal per sesi).
+- **C++** — `/cpp/` (bank 60 soal, 50 soal per sesi).
+- **Microsoft Word** — `/word/` (bank 60 soal, 30 soal per sesi).
+
+Halaman kuis Informatika yang sebelumnya berada di root dipertahankan di `informatika/index.html`. Halaman tersebut tetap menggunakan file mesin dan aset yang sudah ada di root (`js/`, `css/`, dan `assets/`). Modul C++ dan Word tetap berada di folder masing-masing dan tidak diubah alur ujiannya.
 
 ## Fitur
 
