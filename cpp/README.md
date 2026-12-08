@@ -24,6 +24,18 @@ Bank berisi 100 soal yang dibagi menjadi lima fokus: struktur program, input/out
 
 Tidak ada batas tanggal atau jadwal penutupan akses. Peserta dapat membuka dan mengerjakan kuis kapan saja. Setiap sesi memiliki timer maksimal **120 menit** sejak tombol Mulai Ujian ditekan.
 
+## Pilihan jawaban dan penilaian
+
+Setiap soal memiliki delapan opsi jawaban (A–H). Tingkat kesulitan terdiri dari **Mudah**, **Medium**, dan **Susah**.
+
+| Tingkat | Jawaban benar | Jawaban salah |
+|---|---:|---:|
+| Mudah | +7 | -1 |
+| Medium | +14 | -2 |
+| Susah | +21 | -3 |
+
+Jawaban kosong bernilai 0. Nilai akhir dikonversi ke skala 0–100 berdasarkan total poin maksimum sesi. Untuk komposisi 25 mudah, 50 medium, dan 25 susah, poin maksimum adalah 1.400.
+
 ## Google Sheets
 
 QuizLab C++ menggunakan URL Google Apps Script yang sama dengan QuizLab utama dan QuizLab Word. Data yang dikirim tetap nama peserta, waktu submit server, dan nilai akhir. Tidak ada Apps Script baru dan tidak ada perubahan pada `../apps-script/Code.gs`.
