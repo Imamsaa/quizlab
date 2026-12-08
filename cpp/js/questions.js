@@ -1,7 +1,8 @@
 /*
  * BANK SOAL QUIZLAB C++
  * Fokus: struktur program, input/output, operator dan percabangan, perulangan, serta debugging.
- * Setiap soal memiliki delapan pilihan A-H. Jawaban kosong bernilai 0.
+ * Semua 100 soal berkategori SUSAH dan memiliki delapan pilihan A-H.
+ * Jawaban benar +21, salah -3, dan kosong 0.
  */
 window.QUIZ_CONFIG = {
   "id": "quizlab-cpp",
@@ -17,53 +18,45 @@ window.QUIZ_CONFIG = {
     {
       "topicId": "struktur-program",
       "difficulties": {
-        "mudah": 5,
-        "medium": 10,
-        "susah": 5
+        "mudah": 0,
+        "medium": 0,
+        "susah": 20
       }
     },
     {
       "topicId": "input-output",
       "difficulties": {
-        "mudah": 5,
-        "medium": 10,
-        "susah": 5
+        "mudah": 0,
+        "medium": 0,
+        "susah": 20
       }
     },
     {
       "topicId": "operator-percabangan",
       "difficulties": {
-        "mudah": 5,
-        "medium": 10,
-        "susah": 5
+        "mudah": 0,
+        "medium": 0,
+        "susah": 20
       }
     },
     {
       "topicId": "perulangan",
       "difficulties": {
-        "mudah": 5,
-        "medium": 10,
-        "susah": 5
+        "mudah": 0,
+        "medium": 0,
+        "susah": 20
       }
     },
     {
       "topicId": "debugging",
       "difficulties": {
-        "mudah": 5,
-        "medium": 10,
-        "susah": 5
+        "mudah": 0,
+        "medium": 0,
+        "susah": 20
       }
     }
   ],
   "scoring": {
-    "mudah": {
-      "correct": 7,
-      "incorrect": -1
-    },
-    "medium": {
-      "correct": 14,
-      "incorrect": -2
-    },
     "susah": {
       "correct": 21,
       "incorrect": -3
@@ -77,7 +70,7 @@ window.QUIZ_QUESTIONS = [
     "chapter": "C++ — Praktik Struktur, Pembuatan, dan Debugging",
     "topicId": "struktur-program",
     "category": "STRUKTUR PROGRAM",
-    "difficulty": "mudah",
+    "difficulty": "susah",
     "question": "Manakah susunan program C++ paling tepat untuk menampilkan teks Halo?",
     "options": [
       "#include <iostream>\nusing namespace std;\nint main() {\n  cout << \"Halo\";\n  return 0;\n}",
@@ -97,7 +90,7 @@ window.QUIZ_QUESTIONS = [
     "chapter": "C++ — Praktik Struktur, Pembuatan, dan Debugging",
     "topicId": "struktur-program",
     "category": "STRUKTUR PROGRAM",
-    "difficulty": "mudah",
+    "difficulty": "susah",
     "question": "Perhatikan kode berikut:\nint main() {\n  cout << \"ICT\";\n  return 0;\n}\nApa yang perlu ditambahkan agar cout dikenali oleh compiler?",
     "options": [
       "#include <iostream> dan using namespace std;",
@@ -117,7 +110,7 @@ window.QUIZ_QUESTIONS = [
     "chapter": "C++ — Praktik Struktur, Pembuatan, dan Debugging",
     "topicId": "struktur-program",
     "category": "STRUKTUR PROGRAM",
-    "difficulty": "mudah",
+    "difficulty": "susah",
     "question": "Baris berikut menyebabkan error saat dikompilasi:\nint umur = 13\nPerbaikan yang tepat adalah ....",
     "options": [
       "int umur = 13;",
@@ -137,7 +130,7 @@ window.QUIZ_QUESTIONS = [
     "chapter": "C++ — Praktik Struktur, Pembuatan, dan Debugging",
     "topicId": "struktur-program",
     "category": "STRUKTUR PROGRAM",
-    "difficulty": "mudah",
+    "difficulty": "susah",
     "question": "Bagian program yang menjadi titik awal eksekusi program C++ adalah ....",
     "options": [
       "int main()",
@@ -157,7 +150,7 @@ window.QUIZ_QUESTIONS = [
     "chapter": "C++ — Praktik Struktur, Pembuatan, dan Debugging",
     "topicId": "struktur-program",
     "category": "STRUKTUR PROGRAM",
-    "difficulty": "mudah",
+    "difficulty": "susah",
     "question": "Perhatikan kode:\nint main() {\n  // cout << \"A\";\n  cout << \"B\";\n  return 0;\n}\nApa yang tampil?",
     "options": [
       "A",
@@ -177,7 +170,7 @@ window.QUIZ_QUESTIONS = [
     "chapter": "C++ — Praktik Struktur, Pembuatan, dan Debugging",
     "topicId": "struktur-program",
     "category": "STRUKTUR PROGRAM",
-    "difficulty": "medium",
+    "difficulty": "susah",
     "question": "Urutan yang benar untuk membuat program sederhana yang memakai cin dan cout adalah ....",
     "options": [
       "Header iostream → using namespace std → int main() → pernyataan → return 0",
@@ -197,7 +190,7 @@ window.QUIZ_QUESTIONS = [
     "chapter": "C++ — Praktik Struktur, Pembuatan, dan Debugging",
     "topicId": "struktur-program",
     "category": "STRUKTUR PROGRAM",
-    "difficulty": "medium",
+    "difficulty": "susah",
     "question": "Perhatikan kode:\n#include <iostream>\nusing namespace std;\nint main() {\n  cout << \"Mulai\";\n  return 0;\nBaris apa yang kurang agar blok main tertutup dengan benar?",
     "options": [
       "}",
@@ -217,7 +210,7 @@ window.QUIZ_QUESTIONS = [
     "chapter": "C++ — Praktik Struktur, Pembuatan, dan Debugging",
     "topicId": "struktur-program",
     "category": "STRUKTUR PROGRAM",
-    "difficulty": "medium",
+    "difficulty": "susah",
     "question": "Apa keluaran kode berikut?\nint main() {\n  cout << \"Satu\" << endl;\n  cout << \"Dua\";\n  return 0;\n}",
     "options": [
       "SatuDua pada satu baris",
@@ -237,7 +230,7 @@ window.QUIZ_QUESTIONS = [
     "chapter": "C++ — Praktik Struktur, Pembuatan, dan Debugging",
     "topicId": "struktur-program",
     "category": "STRUKTUR PROGRAM",
-    "difficulty": "medium",
+    "difficulty": "susah",
     "question": "Perhatikan perintah:\ncout << \"Nilai\" << 85 << \"A\";\nApa hasil tampilannya?",
     "options": [
       "Nilai 85 A",
@@ -257,7 +250,7 @@ window.QUIZ_QUESTIONS = [
     "chapter": "C++ — Praktik Struktur, Pembuatan, dan Debugging",
     "topicId": "struktur-program",
     "category": "STRUKTUR PROGRAM",
-    "difficulty": "medium",
+    "difficulty": "susah",
     "question": "Kamu ingin membuat variabel bilangan bulat bernama jumlah dengan nilai awal 0. Baris yang benar adalah ....",
     "options": [
       "int jumlah = 0;",
@@ -277,7 +270,7 @@ window.QUIZ_QUESTIONS = [
     "chapter": "C++ — Praktik Struktur, Pembuatan, dan Debugging",
     "topicId": "struktur-program",
     "category": "STRUKTUR PROGRAM",
-    "difficulty": "medium",
+    "difficulty": "susah",
     "question": "Jika program tidak menggunakan baris using namespace std;, bagaimana cara menulis perintah untuk menampilkan teks?",
     "options": [
       "std::cout << \"Halo\";",
@@ -297,7 +290,7 @@ window.QUIZ_QUESTIONS = [
     "chapter": "C++ — Praktik Struktur, Pembuatan, dan Debugging",
     "topicId": "struktur-program",
     "category": "STRUKTUR PROGRAM",
-    "difficulty": "medium",
+    "difficulty": "susah",
     "question": "Perhatikan kode:\nint main() {\n  int nilai = 80;\n  {\n    int bonus = 5;\n    cout << nilai + bonus;\n  }\n  return 0;\n}\nApa keluaran program?",
     "options": [
       "80",
@@ -317,7 +310,7 @@ window.QUIZ_QUESTIONS = [
     "chapter": "C++ — Praktik Struktur, Pembuatan, dan Debugging",
     "topicId": "struktur-program",
     "category": "STRUKTUR PROGRAM",
-    "difficulty": "medium",
+    "difficulty": "susah",
     "question": "Manakah penulisan fungsi main yang benar untuk program C++ biasa?",
     "options": [
       "int main() { /* isi program */ return 0; }",
@@ -337,7 +330,7 @@ window.QUIZ_QUESTIONS = [
     "chapter": "C++ — Praktik Struktur, Pembuatan, dan Debugging",
     "topicId": "struktur-program",
     "category": "STRUKTUR PROGRAM",
-    "difficulty": "medium",
+    "difficulty": "susah",
     "question": "Perhatikan kode:\n#include <iostream>\nusing namespace std;\nint main(); {\n  cout << \"Belajar\";\n  return 0;\n}\nApa penyebab utama kode tersebut salah?",
     "options": [
       "Titik koma setelah main() mengakhiri deklarasi fungsi sebelum blok dibuka",
@@ -357,7 +350,7 @@ window.QUIZ_QUESTIONS = [
     "chapter": "C++ — Praktik Struktur, Pembuatan, dan Debugging",
     "topicId": "struktur-program",
     "category": "STRUKTUR PROGRAM",
-    "difficulty": "medium",
+    "difficulty": "susah",
     "question": "Kode yang tepat untuk menampilkan teks Nama: Rani dengan satu baris perintah adalah ....",
     "options": [
       "cout << \"Nama: Rani\";",
@@ -477,7 +470,7 @@ window.QUIZ_QUESTIONS = [
     "chapter": "C++ — Praktik Struktur, Pembuatan, dan Debugging",
     "topicId": "input-output",
     "category": "INPUT & OUTPUT",
-    "difficulty": "mudah",
+    "difficulty": "susah",
     "question": "Perintah yang tepat untuk membaca bilangan dari keyboard ke variabel umur adalah ....",
     "options": [
       "cin >> umur;",
@@ -497,7 +490,7 @@ window.QUIZ_QUESTIONS = [
     "chapter": "C++ — Praktik Struktur, Pembuatan, dan Debugging",
     "topicId": "input-output",
     "category": "INPUT & OUTPUT",
-    "difficulty": "mudah",
+    "difficulty": "susah",
     "question": "Perhatikan kode:\nint angka = 12;\ncout << angka;\nApa yang ditampilkan?",
     "options": [
       "angka",
@@ -517,7 +510,7 @@ window.QUIZ_QUESTIONS = [
     "chapter": "C++ — Praktik Struktur, Pembuatan, dan Debugging",
     "topicId": "input-output",
     "category": "INPUT & OUTPUT",
-    "difficulty": "mudah",
+    "difficulty": "susah",
     "question": "Perhatikan kode:\nstring nama = \"Dina\";\ncout << \"Halo \" << nama;\nApa hasilnya?",
     "options": [
       "Halo nama",
@@ -537,7 +530,7 @@ window.QUIZ_QUESTIONS = [
     "chapter": "C++ — Praktik Struktur, Pembuatan, dan Debugging",
     "topicId": "input-output",
     "category": "INPUT & OUTPUT",
-    "difficulty": "mudah",
+    "difficulty": "susah",
     "question": "Jika pengguna memasukkan 8 5, apa isi variabel setelah kode berikut dijalankan?\nint a, b;\ncin >> a >> b;",
     "options": [
       "a = 8 dan b = 5",
@@ -557,7 +550,7 @@ window.QUIZ_QUESTIONS = [
     "chapter": "C++ — Praktik Struktur, Pembuatan, dan Debugging",
     "topicId": "input-output",
     "category": "INPUT & OUTPUT",
-    "difficulty": "mudah",
+    "difficulty": "susah",
     "question": "Tipe data yang sesuai untuk menyimpan tinggi badan 152.5 adalah ....",
     "options": [
       "int",
@@ -577,7 +570,7 @@ window.QUIZ_QUESTIONS = [
     "chapter": "C++ — Praktik Struktur, Pembuatan, dan Debugging",
     "topicId": "input-output",
     "category": "INPUT & OUTPUT",
-    "difficulty": "medium",
+    "difficulty": "susah",
     "question": "Perhatikan program:\nint a = 7, b = 4;\nint hasil = a + b;\ncout << hasil;\nApa yang ditampilkan?",
     "options": [
       "3",
@@ -597,7 +590,7 @@ window.QUIZ_QUESTIONS = [
     "chapter": "C++ — Praktik Struktur, Pembuatan, dan Debugging",
     "topicId": "input-output",
     "category": "INPUT & OUTPUT",
-    "difficulty": "medium",
+    "difficulty": "susah",
     "question": "Kamu membuat program menghitung luas persegi panjang. Jika panjang disimpan di p dan lebar di l, rumus yang benar adalah ....",
     "options": [
       "luas = p + l;",
@@ -617,7 +610,7 @@ window.QUIZ_QUESTIONS = [
     "chapter": "C++ — Praktik Struktur, Pembuatan, dan Debugging",
     "topicId": "input-output",
     "category": "INPUT & OUTPUT",
-    "difficulty": "medium",
+    "difficulty": "susah",
     "question": "Perhatikan kode:\nint a = 80, b = 90;\ndouble rata = (a + b) / 2.0;\ncout << rata;\nApa hasilnya?",
     "options": [
       "85",
@@ -637,7 +630,7 @@ window.QUIZ_QUESTIONS = [
     "chapter": "C++ — Praktik Struktur, Pembuatan, dan Debugging",
     "topicId": "input-output",
     "category": "INPUT & OUTPUT",
-    "difficulty": "medium",
+    "difficulty": "susah",
     "question": "Perintah berikut digunakan untuk membaca satu kata nama:\nstring nama;\ncin >> nama;\nJika input yang diberikan adalah Budi Santoso, nilai nama yang dibaca adalah ....",
     "options": [
       "Budi Santoso",
@@ -657,7 +650,7 @@ window.QUIZ_QUESTIONS = [
     "chapter": "C++ — Praktik Struktur, Pembuatan, dan Debugging",
     "topicId": "input-output",
     "category": "INPUT & OUTPUT",
-    "difficulty": "medium",
+    "difficulty": "susah",
     "question": "Manakah deklarasi variabel karakter yang benar untuk menyimpan huruf A?",
     "options": [
       "char huruf = 'A';",
@@ -677,7 +670,7 @@ window.QUIZ_QUESTIONS = [
     "chapter": "C++ — Praktik Struktur, Pembuatan, dan Debugging",
     "topicId": "input-output",
     "category": "INPUT & OUTPUT",
-    "difficulty": "medium",
+    "difficulty": "susah",
     "question": "Apa hasil program berikut?\nint x = 5;\nx = x + 2;\ncout << x * 2;",
     "options": [
       "7",
@@ -697,7 +690,7 @@ window.QUIZ_QUESTIONS = [
     "chapter": "C++ — Praktik Struktur, Pembuatan, dan Debugging",
     "topicId": "input-output",
     "category": "INPUT & OUTPUT",
-    "difficulty": "medium",
+    "difficulty": "susah",
     "question": "Kamu ingin menukar isi variabel a dan b menggunakan variabel bantuan sementara. Urutan yang benar adalah ....",
     "options": [
       "temp = a; a = b; b = temp;",
@@ -717,7 +710,7 @@ window.QUIZ_QUESTIONS = [
     "chapter": "C++ — Praktik Struktur, Pembuatan, dan Debugging",
     "topicId": "input-output",
     "category": "INPUT & OUTPUT",
-    "difficulty": "medium",
+    "difficulty": "susah",
     "question": "Perhatikan kode:\nint nilai = 10;\nnilai++;\ncout << nilai;\nApa yang tampil?",
     "options": [
       "9",
@@ -737,7 +730,7 @@ window.QUIZ_QUESTIONS = [
     "chapter": "C++ — Praktik Struktur, Pembuatan, dan Debugging",
     "topicId": "input-output",
     "category": "INPUT & OUTPUT",
-    "difficulty": "medium",
+    "difficulty": "susah",
     "question": "Agar input Budi Santoso dapat disimpan utuh dalam satu variabel string nama, perintah yang tepat adalah ....",
     "options": [
       "getline(cin, nama);",
@@ -757,7 +750,7 @@ window.QUIZ_QUESTIONS = [
     "chapter": "C++ — Praktik Struktur, Pembuatan, dan Debugging",
     "topicId": "input-output",
     "category": "INPUT & OUTPUT",
-    "difficulty": "medium",
+    "difficulty": "susah",
     "question": "Harga satu buku adalah 5000. Jika jumlah buku disimpan pada variabel jumlah, perintah untuk menghitung total harga adalah ....",
     "options": [
       "total = 5000 + jumlah;",
@@ -877,7 +870,7 @@ window.QUIZ_QUESTIONS = [
     "chapter": "C++ — Praktik Struktur, Pembuatan, dan Debugging",
     "topicId": "operator-percabangan",
     "category": "OPERATOR & PERCABANGAN",
-    "difficulty": "mudah",
+    "difficulty": "susah",
     "question": "Apa hasil ekspresi C++ berikut?\nint hasil = 2 + 3 * 4;",
     "options": [
       "20",
@@ -897,7 +890,7 @@ window.QUIZ_QUESTIONS = [
     "chapter": "C++ — Praktik Struktur, Pembuatan, dan Debugging",
     "topicId": "operator-percabangan",
     "category": "OPERATOR & PERCABANGAN",
-    "difficulty": "mudah",
+    "difficulty": "susah",
     "question": "Apa hasil dari ekspresi 17 % 5?",
     "options": [
       "2",
@@ -917,7 +910,7 @@ window.QUIZ_QUESTIONS = [
     "chapter": "C++ — Praktik Struktur, Pembuatan, dan Debugging",
     "topicId": "operator-percabangan",
     "category": "OPERATOR & PERCABANGAN",
-    "difficulty": "mudah",
+    "difficulty": "susah",
     "question": "Apa hasil ekspresi 10 >= 10?",
     "options": [
       "false",
@@ -937,7 +930,7 @@ window.QUIZ_QUESTIONS = [
     "chapter": "C++ — Praktik Struktur, Pembuatan, dan Debugging",
     "topicId": "operator-percabangan",
     "category": "OPERATOR & PERCABANGAN",
-    "difficulty": "mudah",
+    "difficulty": "susah",
     "question": "Perintah yang tepat untuk menampilkan Lulus ketika nilai minimal 75 adalah ....",
     "options": [
       "if (nilai >= 75) cout << \"Lulus\";",
@@ -957,7 +950,7 @@ window.QUIZ_QUESTIONS = [
     "chapter": "C++ — Praktik Struktur, Pembuatan, dan Debugging",
     "topicId": "operator-percabangan",
     "category": "OPERATOR & PERCABANGAN",
-    "difficulty": "mudah",
+    "difficulty": "susah",
     "question": "Pada struktur if-else, kapan blok else dijalankan?",
     "options": [
       "Ketika kondisi if bernilai false",
@@ -977,7 +970,7 @@ window.QUIZ_QUESTIONS = [
     "chapter": "C++ — Praktik Struktur, Pembuatan, dan Debugging",
     "topicId": "operator-percabangan",
     "category": "OPERATOR & PERCABANGAN",
-    "difficulty": "medium",
+    "difficulty": "susah",
     "question": "Perhatikan kode:\nint nilai = 80;\nif (nilai >= 75 && nilai <= 100) cout << \"Lulus\";\nApa yang ditampilkan?",
     "options": [
       "Lulus",
@@ -997,7 +990,7 @@ window.QUIZ_QUESTIONS = [
     "chapter": "C++ — Praktik Struktur, Pembuatan, dan Debugging",
     "topicId": "operator-percabangan",
     "category": "OPERATOR & PERCABANGAN",
-    "difficulty": "medium",
+    "difficulty": "susah",
     "question": "Perhatikan kode:\nint umur = 12;\nif (umur < 13 || umur > 17) cout << \"Di luar rentang\";\nApa hasilnya?",
     "options": [
       "Di luar rentang",
@@ -1017,7 +1010,7 @@ window.QUIZ_QUESTIONS = [
     "chapter": "C++ — Praktik Struktur, Pembuatan, dan Debugging",
     "topicId": "operator-percabangan",
     "category": "OPERATOR & PERCABANGAN",
-    "difficulty": "medium",
+    "difficulty": "susah",
     "question": "Apa hasil kondisi !(5 > 3)?",
     "options": [
       "true",
@@ -1037,7 +1030,7 @@ window.QUIZ_QUESTIONS = [
     "chapter": "C++ — Praktik Struktur, Pembuatan, dan Debugging",
     "topicId": "operator-percabangan",
     "category": "OPERATOR & PERCABANGAN",
-    "difficulty": "medium",
+    "difficulty": "susah",
     "question": "Sebuah program menerima nilai dari 60 sampai 100, termasuk 60 dan 100. Kondisi yang benar adalah ....",
     "options": [
       "nilai >= 60 && nilai <= 100",
@@ -1057,7 +1050,7 @@ window.QUIZ_QUESTIONS = [
     "chapter": "C++ — Praktik Struktur, Pembuatan, dan Debugging",
     "topicId": "operator-percabangan",
     "category": "OPERATOR & PERCABANGAN",
-    "difficulty": "medium",
+    "difficulty": "susah",
     "question": "Perhatikan kode kategori nilai berikut. Urutan kondisi yang paling tepat agar kategori tertinggi diperiksa lebih dahulu adalah ....",
     "options": [
       "if (nilai >= 90) A; else if (nilai >= 80) B; else if (nilai >= 70) C; else D;",
@@ -1077,7 +1070,7 @@ window.QUIZ_QUESTIONS = [
     "chapter": "C++ — Praktik Struktur, Pembuatan, dan Debugging",
     "topicId": "operator-percabangan",
     "category": "OPERATOR & PERCABANGAN",
-    "difficulty": "medium",
+    "difficulty": "susah",
     "question": "Perhatikan kode:\nint menu = 2;\nswitch (menu) {\n  case 1: cout << \"Tambah\"; break;\n  case 2: cout << \"Hapus\"; break;\n  default: cout << \"Tidak ada\";\n}\nApa keluarannya?",
     "options": [
       "Tambah",
@@ -1097,7 +1090,7 @@ window.QUIZ_QUESTIONS = [
     "chapter": "C++ — Praktik Struktur, Pembuatan, dan Debugging",
     "topicId": "operator-percabangan",
     "category": "OPERATOR & PERCABANGAN",
-    "difficulty": "medium",
+    "difficulty": "susah",
     "question": "Perhatikan kode:\nint x = 1;\nswitch (x) {\n  case 1: cout << \"A\";\n  case 2: cout << \"B\"; break;\n  default: cout << \"C\";\n}\nApa keluaran program?",
     "options": [
       "A",
@@ -1117,7 +1110,7 @@ window.QUIZ_QUESTIONS = [
     "chapter": "C++ — Praktik Struktur, Pembuatan, dan Debugging",
     "topicId": "operator-percabangan",
     "category": "OPERATOR & PERCABANGAN",
-    "difficulty": "medium",
+    "difficulty": "susah",
     "question": "Program seharusnya menampilkan Benar ketika angka sama dengan 10. Baris yang tepat adalah ....",
     "options": [
       "if (angka == 10) cout << \"Benar\";",
@@ -1137,7 +1130,7 @@ window.QUIZ_QUESTIONS = [
     "chapter": "C++ — Praktik Struktur, Pembuatan, dan Debugging",
     "topicId": "operator-percabangan",
     "category": "OPERATOR & PERCABANGAN",
-    "difficulty": "medium",
+    "difficulty": "susah",
     "question": "Perhatikan kode:\nint nilai = 85;\nbool hadir = true;\nif (hadir) {\n  if (nilai >= 75) cout << \"Lulus\";\n  else cout << \"Remedial\";\n} else {\n  cout << \"Tidak hadir\";\n}\nApa hasilnya?",
     "options": [
       "Lulus",
@@ -1157,7 +1150,7 @@ window.QUIZ_QUESTIONS = [
     "chapter": "C++ — Praktik Struktur, Pembuatan, dan Debugging",
     "topicId": "operator-percabangan",
     "category": "OPERATOR & PERCABANGAN",
-    "difficulty": "medium",
+    "difficulty": "susah",
     "question": "Kondisi untuk memeriksa bahwa angka positif sekaligus ganjil adalah ....",
     "options": [
       "angka > 0 && angka % 2 != 0",
@@ -1277,7 +1270,7 @@ window.QUIZ_QUESTIONS = [
     "chapter": "C++ — Praktik Struktur, Pembuatan, dan Debugging",
     "topicId": "perulangan",
     "category": "PERULANGAN",
-    "difficulty": "mudah",
+    "difficulty": "susah",
     "question": "Apa keluaran kode berikut?\nfor (int i = 1; i <= 5; i++) cout << i << \" \";",
     "options": [
       "1 2 3 4 5",
@@ -1297,7 +1290,7 @@ window.QUIZ_QUESTIONS = [
     "chapter": "C++ — Praktik Struktur, Pembuatan, dan Debugging",
     "topicId": "perulangan",
     "category": "PERULANGAN",
-    "difficulty": "mudah",
+    "difficulty": "susah",
     "question": "Perhatikan kode:\nint i = 1;\nwhile (i <= 3) {\n  cout << i;\n  i++;\n}\nApa hasilnya?",
     "options": [
       "123",
@@ -1317,7 +1310,7 @@ window.QUIZ_QUESTIONS = [
     "chapter": "C++ — Praktik Struktur, Pembuatan, dan Debugging",
     "topicId": "perulangan",
     "category": "PERULANGAN",
-    "difficulty": "mudah",
+    "difficulty": "susah",
     "question": "Jika kondisi awal false, berapa kali blok do-while tetap dijalankan?",
     "options": [
       "0 kali",
@@ -1337,7 +1330,7 @@ window.QUIZ_QUESTIONS = [
     "chapter": "C++ — Praktik Struktur, Pembuatan, dan Debugging",
     "topicId": "perulangan",
     "category": "PERULANGAN",
-    "difficulty": "mudah",
+    "difficulty": "susah",
     "question": "Apa hasil akhir variabel total?\nint total = 0;\nfor (int i = 1; i <= 4; i++) total += i;",
     "options": [
       "4",
@@ -1357,7 +1350,7 @@ window.QUIZ_QUESTIONS = [
     "chapter": "C++ — Praktik Struktur, Pembuatan, dan Debugging",
     "topicId": "perulangan",
     "category": "PERULANGAN",
-    "difficulty": "mudah",
+    "difficulty": "susah",
     "question": "Berapa kali perintah cout dijalankan?\nfor (int i = 0; i < 10; i += 2) cout << i;",
     "options": [
       "4 kali",
@@ -1377,7 +1370,7 @@ window.QUIZ_QUESTIONS = [
     "chapter": "C++ — Praktik Struktur, Pembuatan, dan Debugging",
     "topicId": "perulangan",
     "category": "PERULANGAN",
-    "difficulty": "medium",
+    "difficulty": "susah",
     "question": "Apa keluaran kode berikut?\nfor (int i = 3; i >= 1; i--) cout << i;",
     "options": [
       "123",
@@ -1397,7 +1390,7 @@ window.QUIZ_QUESTIONS = [
     "chapter": "C++ — Praktik Struktur, Pembuatan, dan Debugging",
     "topicId": "perulangan",
     "category": "PERULANGAN",
-    "difficulty": "medium",
+    "difficulty": "susah",
     "question": "Perhatikan kode:\nint x = 2;\nwhile (x < 8) {\n  cout << x << \" \";\n  x += 2;\n}\nApa hasilnya?",
     "options": [
       "2 4 6",
@@ -1417,7 +1410,7 @@ window.QUIZ_QUESTIONS = [
     "chapter": "C++ — Praktik Struktur, Pembuatan, dan Debugging",
     "topicId": "perulangan",
     "category": "PERULANGAN",
-    "difficulty": "medium",
+    "difficulty": "susah",
     "question": "Kode yang tepat untuk menjumlahkan semua bilangan genap dari 2 sampai 10 adalah ....",
     "options": [
       "int total = 0; for (int i = 2; i <= 10; i += 2) total += i;",
@@ -1437,7 +1430,7 @@ window.QUIZ_QUESTIONS = [
     "chapter": "C++ — Praktik Struktur, Pembuatan, dan Debugging",
     "topicId": "perulangan",
     "category": "PERULANGAN",
-    "difficulty": "medium",
+    "difficulty": "susah",
     "question": "Berapa banyak tanda * yang ditampilkan?\nfor (int i = 1; i <= 3; i++) {\n  for (int j = 1; j <= 2; j++) cout << \"*\";\n}",
     "options": [
       "2",
@@ -1457,7 +1450,7 @@ window.QUIZ_QUESTIONS = [
     "chapter": "C++ — Praktik Struktur, Pembuatan, dan Debugging",
     "topicId": "perulangan",
     "category": "PERULANGAN",
-    "difficulty": "medium",
+    "difficulty": "susah",
     "question": "Apa fungsi break pada kode perulangan?",
     "options": [
       "Menghentikan perulangan saat itu juga",
@@ -1477,7 +1470,7 @@ window.QUIZ_QUESTIONS = [
     "chapter": "C++ — Praktik Struktur, Pembuatan, dan Debugging",
     "topicId": "perulangan",
     "category": "PERULANGAN",
-    "difficulty": "medium",
+    "difficulty": "susah",
     "question": "Apa keluaran kode berikut?\nfor (int i = 1; i <= 4; i++) {\n  if (i == 2) continue;\n  cout << i;\n}",
     "options": [
       "1234",
@@ -1497,7 +1490,7 @@ window.QUIZ_QUESTIONS = [
     "chapter": "C++ — Praktik Struktur, Pembuatan, dan Debugging",
     "topicId": "perulangan",
     "category": "PERULANGAN",
-    "difficulty": "medium",
+    "difficulty": "susah",
     "question": "Perhatikan kode:\nint i = 1;\nwhile (i <= 5) {\n  cout << i;\n}\nMengapa perulangan tidak berhenti secara normal?",
     "options": [
       "Nilai i tidak pernah bertambah sehingga kondisi i <= 5 selalu benar",
@@ -1517,7 +1510,7 @@ window.QUIZ_QUESTIONS = [
     "chapter": "C++ — Praktik Struktur, Pembuatan, dan Debugging",
     "topicId": "perulangan",
     "category": "PERULANGAN",
-    "difficulty": "medium",
+    "difficulty": "susah",
     "question": "Kamu ingin menampilkan angka 1 sampai 10. Apa kesalahan pada kode berikut?\nfor (int i = 1; i < 10; i++) cout << i << \" \";",
     "options": [
       "Kondisi i < 10 membuat angka 10 tidak ikut ditampilkan",
@@ -1537,7 +1530,7 @@ window.QUIZ_QUESTIONS = [
     "chapter": "C++ — Praktik Struktur, Pembuatan, dan Debugging",
     "topicId": "perulangan",
     "category": "PERULANGAN",
-    "difficulty": "medium",
+    "difficulty": "susah",
     "question": "Apa keluaran kode berikut?\nfor (int i = 1; i <= 3; i++) {\n  i++;\n  cout << i << \" \";\n}",
     "options": [
       "1 2 3",
@@ -1557,7 +1550,7 @@ window.QUIZ_QUESTIONS = [
     "chapter": "C++ — Praktik Struktur, Pembuatan, dan Debugging",
     "topicId": "perulangan",
     "category": "PERULANGAN",
-    "difficulty": "medium",
+    "difficulty": "susah",
     "question": "Perhatikan kode:\nint i = 1;\ndo {\n  cout << i;\n  i++;\n} while (i <= 3);\nApa hasilnya?",
     "options": [
       "123",
@@ -1677,7 +1670,7 @@ window.QUIZ_QUESTIONS = [
     "chapter": "C++ — Praktik Struktur, Pembuatan, dan Debugging",
     "topicId": "debugging",
     "category": "DEBUGGING KODE",
-    "difficulty": "mudah",
+    "difficulty": "susah",
     "question": "Program berikut mengalami error:\nint nilai = 90\ncout << nilai;\nApa perbaikan paling tepat?",
     "options": [
       "Menambahkan titik koma setelah 90",
@@ -1697,7 +1690,7 @@ window.QUIZ_QUESTIONS = [
     "chapter": "C++ — Praktik Struktur, Pembuatan, dan Debugging",
     "topicId": "debugging",
     "category": "DEBUGGING KODE",
-    "difficulty": "mudah",
+    "difficulty": "susah",
     "question": "Perhatikan kode:\nint jumlah = 5;\ncout << jmlah;\nMengapa compiler melaporkan nama yang tidak dikenal?",
     "options": [
       "Karena variabel ditulis jmlah, padahal dideklarasikan sebagai jumlah",
@@ -1717,7 +1710,7 @@ window.QUIZ_QUESTIONS = [
     "chapter": "C++ — Praktik Struktur, Pembuatan, dan Debugging",
     "topicId": "debugging",
     "category": "DEBUGGING KODE",
-    "difficulty": "mudah",
+    "difficulty": "susah",
     "question": "Program memakai cout tetapi tidak memiliki deklarasi header. Baris yang perlu ditambahkan di bagian atas adalah ....",
     "options": [
       "#include <iostream>",
@@ -1737,7 +1730,7 @@ window.QUIZ_QUESTIONS = [
     "chapter": "C++ — Praktik Struktur, Pembuatan, dan Debugging",
     "topicId": "debugging",
     "category": "DEBUGGING KODE",
-    "difficulty": "mudah",
+    "difficulty": "susah",
     "question": "Program tidak menggunakan using namespace std;. Manakah perbaikan untuk baris cout << \"Halo\";?",
     "options": [
       "std::cout << \"Halo\";",
@@ -1757,7 +1750,7 @@ window.QUIZ_QUESTIONS = [
     "chapter": "C++ — Praktik Struktur, Pembuatan, dan Debugging",
     "topicId": "debugging",
     "category": "DEBUGGING KODE",
-    "difficulty": "mudah",
+    "difficulty": "susah",
     "question": "Perhatikan kode:\nint angka;\ncin << angka;\nApa perbaikan yang benar untuk menerima input ke angka?",
     "options": [
       "cin >> angka;",
@@ -1777,7 +1770,7 @@ window.QUIZ_QUESTIONS = [
     "chapter": "C++ — Praktik Struktur, Pembuatan, dan Debugging",
     "topicId": "debugging",
     "category": "DEBUGGING KODE",
-    "difficulty": "medium",
+    "difficulty": "susah",
     "question": "Kode ini seharusnya menampilkan Lulus jika nilai sama dengan 75.\nif (nilai = 75) cout << \"Lulus\";\nApa perbaikan logikanya?",
     "options": [
       "Mengganti = menjadi == pada kondisi if",
@@ -1797,7 +1790,7 @@ window.QUIZ_QUESTIONS = [
     "chapter": "C++ — Praktik Struktur, Pembuatan, dan Debugging",
     "topicId": "debugging",
     "category": "DEBUGGING KODE",
-    "difficulty": "medium",
+    "difficulty": "susah",
     "question": "Program ingin menghitung jumlah dua angka, tetapi hasil selalu berisi angka kedua saja.\nint total = 0;\ntotal = angka1;\ntotal = angka2;\nApa perbaikan agar keduanya dijumlahkan?",
     "options": [
       "total = angka1 + angka2;",
@@ -1817,7 +1810,7 @@ window.QUIZ_QUESTIONS = [
     "chapter": "C++ — Praktik Struktur, Pembuatan, dan Debugging",
     "topicId": "debugging",
     "category": "DEBUGGING KODE",
-    "difficulty": "medium",
+    "difficulty": "susah",
     "question": "Program menghitung rata-rata:\nint a = 5, b = 6;\ndouble rata = (a + b) / 2;\nMengapa hasilnya dapat menjadi 5.0, bukan 5.5?",
     "options": [
       "Pembagian dilakukan sebagai integer karena kedua operand bertipe int",
@@ -1837,7 +1830,7 @@ window.QUIZ_QUESTIONS = [
     "chapter": "C++ — Praktik Struktur, Pembuatan, dan Debugging",
     "topicId": "debugging",
     "category": "DEBUGGING KODE",
-    "difficulty": "medium",
+    "difficulty": "susah",
     "question": "Program ingin mencetak angka 1 sampai 5, tetapi angka 5 tidak muncul.\nfor (int i = 1; i < 5; i++) cout << i;\nApa perbaikannya?",
     "options": [
       "Mengubah kondisi menjadi i <= 5",
@@ -1857,7 +1850,7 @@ window.QUIZ_QUESTIONS = [
     "chapter": "C++ — Praktik Struktur, Pembuatan, dan Debugging",
     "topicId": "debugging",
     "category": "DEBUGGING KODE",
-    "difficulty": "medium",
+    "difficulty": "susah",
     "question": "Mengapa kode berikut bisa menjadi infinite loop?\nint i = 0;\nwhile (i < 3) {\n  cout << i;\n}",
     "options": [
       "Nilai i tidak pernah diperbarui di dalam perulangan",
@@ -1877,7 +1870,7 @@ window.QUIZ_QUESTIONS = [
     "chapter": "C++ — Praktik Struktur, Pembuatan, dan Debugging",
     "topicId": "debugging",
     "category": "DEBUGGING KODE",
-    "difficulty": "medium",
+    "difficulty": "susah",
     "question": "Perhatikan kode:\nint nilai = 50;\nif (nilai >= 75);\n  cout << \"Lulus\";\nMengapa Lulus tetap tercetak?",
     "options": [
       "Titik koma setelah if membuat badan if kosong, sehingga cout berjalan terpisah",
@@ -1897,7 +1890,7 @@ window.QUIZ_QUESTIONS = [
     "chapter": "C++ — Praktik Struktur, Pembuatan, dan Debugging",
     "topicId": "debugging",
     "category": "DEBUGGING KODE",
-    "difficulty": "medium",
+    "difficulty": "susah",
     "question": "Kode berikut tidak memiliki pasangan kurung kurawal yang benar:\nint main() {\n  if (true) {\n    cout << \"OK\";\n  return 0;\n}\nApa perbaikannya?",
     "options": [
       "Menambahkan } sebelum return 0 untuk menutup blok if",
@@ -1917,7 +1910,7 @@ window.QUIZ_QUESTIONS = [
     "chapter": "C++ — Praktik Struktur, Pembuatan, dan Debugging",
     "topicId": "debugging",
     "category": "DEBUGGING KODE",
-    "difficulty": "medium",
+    "difficulty": "susah",
     "question": "Program menu menampilkan dua pilihan sekaligus padahal hanya satu yang dipilih. Penyebab paling mungkin pada switch adalah ....",
     "options": [
       "break tidak ditulis pada akhir case",
@@ -1937,7 +1930,7 @@ window.QUIZ_QUESTIONS = [
     "chapter": "C++ — Praktik Struktur, Pembuatan, dan Debugging",
     "topicId": "debugging",
     "category": "DEBUGGING KODE",
-    "difficulty": "medium",
+    "difficulty": "susah",
     "question": "Program ingin mencetak angka dari 1 sampai 5, tetapi kondisi awalnya salah:\nint i = 1;\nwhile (i > 5) {\n  cout << i;\n  i++;\n}\nApa perbaikan kondisinya?",
     "options": [
       "i <= 5",
@@ -1957,7 +1950,7 @@ window.QUIZ_QUESTIONS = [
     "chapter": "C++ — Praktik Struktur, Pembuatan, dan Debugging",
     "topicId": "debugging",
     "category": "DEBUGGING KODE",
-    "difficulty": "medium",
+    "difficulty": "susah",
     "question": "Kamu ingin menyimpan teks Halo ke variabel string. Penulisan yang paling tepat adalah ....",
     "options": [
       "string pesan = \"Halo\";",
