@@ -26,15 +26,13 @@ Tidak ada batas tanggal atau jadwal penutupan akses. Peserta dapat membuka dan m
 
 ## Pilihan jawaban dan penilaian
 
-Setiap soal memiliki delapan opsi jawaban (A–H). Tingkat kesulitan terdiri dari **Mudah**, **Medium**, dan **Susah**.
+Setiap soal memiliki delapan opsi jawaban (A–H). **Seluruh 100 soal dikategorikan Susah** dan dibagi rata ke lima fokus materi, masing-masing 20 soal.
 
-| Tingkat | Jawaban benar | Jawaban salah |
-|---|---:|---:|
-| Mudah | +7 | -1 |
-| Medium | +14 | -2 |
-| Susah | +21 | -3 |
+| Tingkat | Jumlah | Jawaban benar | Jawaban salah | Kosong |
+|---|---:|---:|---:|---:|
+| Susah | 100 | +21 | -3 | 0 |
 
-Jawaban kosong bernilai 0. Nilai akhir dikonversi ke skala 0–100 berdasarkan total poin maksimum sesi. Untuk komposisi 25 mudah, 50 medium, dan 25 susah, poin maksimum adalah 1.400.
+Poin maksimum sesi adalah **2.100**. Nilai akhir dikonversi ke skala 0–100 dengan rumus: `max(0, min(100, poin_diperoleh / 2100 * 100))`. Dengan delapan opsi jawaban, tebakan acak memiliki nilai harapan nol poin sebelum pembulatan.
 
 ## Google Sheets
 
