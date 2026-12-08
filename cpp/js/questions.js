@@ -461,406 +461,6 @@ window.QUIZ_QUESTIONS = [
     "explanation": "Deklarasi nilai dan return 0 wajib diakhiri titik koma. std::cout sudah benar."
   },
   {
-    "id": "lp01",
-    "chapter": "C++ — Praktik Struktur, Pembuatan, dan Debugging",
-    "topicId": "perulangan",
-    "category": "PERULANGAN",
-    "difficulty": "susah",
-    "question": "Apa keluaran kode berikut?\nfor (int i = 1; i <= 5; i++) cout << i << \" \";",
-    "options": [
-      "1 2 3 4 5",
-      "0 1 2 3 4",
-      "1 2 3 4",
-      "5 4 3 2 1",
-      "continue menghentikan seluruh perulangan.",
-      "break hanya melewati iterasi saat ini.",
-      "while selalu menjalankan blok minimal satu kali.",
-      "do-while memeriksa kondisi sebelum blok dijalankan."
-    ],
-    "answer": 0,
-    "explanation": "Perulangan dimulai dari 1 dan terus berjalan selama i <= 5."
-  },
-  {
-    "id": "lp02",
-    "chapter": "C++ — Praktik Struktur, Pembuatan, dan Debugging",
-    "topicId": "perulangan",
-    "category": "PERULANGAN",
-    "difficulty": "susah",
-    "question": "Perhatikan kode:\nint i = 1;\nwhile (i <= 3) {\n  cout << i;\n  i++;\n}\nApa hasilnya?",
-    "options": [
-      "123",
-      "012",
-      "1234",
-      "333",
-      "break hanya melewati iterasi saat ini.",
-      "while selalu menjalankan blok minimal satu kali.",
-      "do-while memeriksa kondisi sebelum blok dijalankan.",
-      "i++ mengurangi nilai penghitung satu angka."
-    ],
-    "answer": 0,
-    "explanation": "Nilai i yang ditampilkan adalah 1, 2, dan 3. Setelah i menjadi 4, kondisi false."
-  },
-  {
-    "id": "lp03",
-    "chapter": "C++ — Praktik Struktur, Pembuatan, dan Debugging",
-    "topicId": "perulangan",
-    "category": "PERULANGAN",
-    "difficulty": "susah",
-    "question": "Jika kondisi awal false, berapa kali blok do-while tetap dijalankan?",
-    "options": [
-      "0 kali",
-      "1 kali",
-      "2 kali",
-      "Tidak terbatas",
-      "while selalu menjalankan blok minimal satu kali.",
-      "do-while memeriksa kondisi sebelum blok dijalankan.",
-      "i++ mengurangi nilai penghitung satu angka.",
-      "i-- menambah nilai penghitung satu angka."
-    ],
-    "answer": 1,
-    "explanation": "Blok do dijalankan terlebih dahulu, baru kondisi diperiksa. Karena itu minimal satu kali."
-  },
-  {
-    "id": "lp04",
-    "chapter": "C++ — Praktik Struktur, Pembuatan, dan Debugging",
-    "topicId": "perulangan",
-    "category": "PERULANGAN",
-    "difficulty": "susah",
-    "question": "Apa hasil akhir variabel total?\nint total = 0;\nfor (int i = 1; i <= 4; i++) total += i;",
-    "options": [
-      "4",
-      "6",
-      "10",
-      "15",
-      "do-while memeriksa kondisi sebelum blok dijalankan.",
-      "i++ mengurangi nilai penghitung satu angka.",
-      "i-- menambah nilai penghitung satu angka.",
-      "for tidak membutuhkan kondisi perulangan."
-    ],
-    "answer": 2,
-    "explanation": "total menjumlahkan 1 + 2 + 3 + 4 sehingga hasil akhirnya 10."
-  },
-  {
-    "id": "lp05",
-    "chapter": "C++ — Praktik Struktur, Pembuatan, dan Debugging",
-    "topicId": "perulangan",
-    "category": "PERULANGAN",
-    "difficulty": "susah",
-    "question": "Berapa kali perintah cout dijalankan?\nfor (int i = 0; i < 10; i += 2) cout << i;",
-    "options": [
-      "4 kali",
-      "5 kali",
-      "9 kali",
-      "10 kali",
-      "i++ mengurangi nilai penghitung satu angka.",
-      "i-- menambah nilai penghitung satu angka.",
-      "for tidak membutuhkan kondisi perulangan.",
-      "Variabel kontrol tidak perlu diperbarui selama kondisi masih true."
-    ],
-    "answer": 1,
-    "explanation": "Nilai i adalah 0, 2, 4, 6, dan 8. Jadi cout dijalankan lima kali."
-  },
-  {
-    "id": "lp06",
-    "chapter": "C++ — Praktik Struktur, Pembuatan, dan Debugging",
-    "topicId": "perulangan",
-    "category": "PERULANGAN",
-    "difficulty": "susah",
-    "question": "Apa keluaran kode berikut?\nfor (int i = 3; i >= 1; i--) cout << i;",
-    "options": [
-      "123",
-      "321",
-      "012",
-      "333",
-      "i-- menambah nilai penghitung satu angka.",
-      "for tidak membutuhkan kondisi perulangan.",
-      "Variabel kontrol tidak perlu diperbarui selama kondisi masih true.",
-      "Kondisi while diperiksa setelah blok selesai."
-    ],
-    "answer": 1,
-    "explanation": "Perulangan dimulai dari 3 dan dikurangi satu sampai 1, sehingga tampil 321."
-  },
-  {
-    "id": "lp07",
-    "chapter": "C++ — Praktik Struktur, Pembuatan, dan Debugging",
-    "topicId": "perulangan",
-    "category": "PERULANGAN",
-    "difficulty": "susah",
-    "question": "Perhatikan kode:\nint x = 2;\nwhile (x < 8) {\n  cout << x << \" \";\n  x += 2;\n}\nApa hasilnya?",
-    "options": [
-      "2 4 6",
-      "2 4 6 8",
-      "4 6 8",
-      "2 3 4 5 6 7",
-      "for tidak membutuhkan kondisi perulangan.",
-      "Variabel kontrol tidak perlu diperbarui selama kondisi masih true.",
-      "Kondisi while diperiksa setelah blok selesai.",
-      "do-while tidak pernah berjalan jika kondisi awal false."
-    ],
-    "answer": 0,
-    "explanation": "x bernilai 2, 4, dan 6 saat kondisi x < 8 masih benar. Ketika menjadi 8, perulangan berhenti."
-  },
-  {
-    "id": "lp08",
-    "chapter": "C++ — Praktik Struktur, Pembuatan, dan Debugging",
-    "topicId": "perulangan",
-    "category": "PERULANGAN",
-    "difficulty": "susah",
-    "question": "Kode yang tepat untuk menjumlahkan semua bilangan genap dari 2 sampai 10 adalah ....",
-    "options": [
-      "int total = 0; for (int i = 2; i <= 10; i += 2) total += i;",
-      "int total = 0; for (int i = 2; i < 10; i++) total += i;",
-      "int total = 0; for (int i = 1; i <= 10; i += 2) total += i;",
-      "int total = 2; for (int i = 2; i <= 10; i += 2) total = i;",
-      "Variabel kontrol tidak perlu diperbarui selama kondisi masih true.",
-      "Kondisi while diperiksa setelah blok selesai.",
-      "do-while tidak pernah berjalan jika kondisi awal false.",
-      "break sama dengan continue."
-    ],
-    "answer": 0,
-    "explanation": "Perulangan dimulai dari 2, bertambah 2, dan berhenti setelah 10. Setiap nilai ditambahkan ke total."
-  },
-  {
-    "id": "lp09",
-    "chapter": "C++ — Praktik Struktur, Pembuatan, dan Debugging",
-    "topicId": "perulangan",
-    "category": "PERULANGAN",
-    "difficulty": "susah",
-    "question": "Berapa banyak tanda * yang ditampilkan?\nfor (int i = 1; i <= 3; i++) {\n  for (int j = 1; j <= 2; j++) cout << \"*\";\n}",
-    "options": [
-      "2",
-      "3",
-      "5",
-      "6",
-      "Kondisi while diperiksa setelah blok selesai.",
-      "do-while tidak pernah berjalan jika kondisi awal false.",
-      "break sama dengan continue.",
-      "continue sama dengan return 0."
-    ],
-    "answer": 3,
-    "explanation": "Perulangan luar berjalan tiga kali. Setiap putaran menjalankan perulangan dalam dua kali, sehingga total 3 × 2 = 6."
-  },
-  {
-    "id": "lp10",
-    "chapter": "C++ — Praktik Struktur, Pembuatan, dan Debugging",
-    "topicId": "perulangan",
-    "category": "PERULANGAN",
-    "difficulty": "susah",
-    "question": "Apa fungsi break pada kode perulangan?",
-    "options": [
-      "Menghentikan perulangan saat itu juga",
-      "Melewati satu putaran saja",
-      "Menambah nilai penghitung",
-      "Mengulang program dari awal",
-      "do-while tidak pernah berjalan jika kondisi awal false.",
-      "break sama dengan continue.",
-      "continue sama dengan return 0.",
-      "Loop bersarang selalu membuat perulangan dalam berjalan satu kali."
-    ],
-    "answer": 0,
-    "explanation": "break menghentikan perulangan yang sedang berjalan."
-  },
-  {
-    "id": "lp11",
-    "chapter": "C++ — Praktik Struktur, Pembuatan, dan Debugging",
-    "topicId": "perulangan",
-    "category": "PERULANGAN",
-    "difficulty": "susah",
-    "question": "Apa keluaran kode berikut?\nfor (int i = 1; i <= 4; i++) {\n  if (i == 2) continue;\n  cout << i;\n}",
-    "options": [
-      "1234",
-      "234",
-      "134",
-      "12",
-      "break sama dengan continue.",
-      "continue sama dengan return 0.",
-      "Loop bersarang selalu membuat perulangan dalam berjalan satu kali.",
-      "Perulangan for selalu berjalan tepat sepuluh kali."
-    ],
-    "answer": 2,
-    "explanation": "Ketika i bernilai 2, continue melewati cout. Nilai 1, 3, dan 4 tetap ditampilkan."
-  },
-  {
-    "id": "lp12",
-    "chapter": "C++ — Praktik Struktur, Pembuatan, dan Debugging",
-    "topicId": "perulangan",
-    "category": "PERULANGAN",
-    "difficulty": "susah",
-    "question": "Perhatikan kode:\nint i = 1;\nwhile (i <= 5) {\n  cout << i;\n}\nMengapa perulangan tidak berhenti secara normal?",
-    "options": [
-      "Nilai i tidak pernah bertambah sehingga kondisi i <= 5 selalu benar",
-      "while hanya boleh memakai string",
-      "cout menghentikan perulangan",
-      "Angka 5 tidak dapat digunakan pada kondisi",
-      "continue sama dengan return 0.",
-      "Loop bersarang selalu membuat perulangan dalam berjalan satu kali.",
-      "Perulangan for selalu berjalan tepat sepuluh kali.",
-      "i += 2 berarti nilai i dikurangi dua."
-    ],
-    "answer": 0,
-    "explanation": "Variabel penghitung i tidak berubah di dalam loop. Tambahkan i++ agar kondisi akhirnya menjadi false."
-  },
-  {
-    "id": "lp13",
-    "chapter": "C++ — Praktik Struktur, Pembuatan, dan Debugging",
-    "topicId": "perulangan",
-    "category": "PERULANGAN",
-    "difficulty": "susah",
-    "question": "Kamu ingin menampilkan angka 1 sampai 10. Apa kesalahan pada kode berikut?\nfor (int i = 1; i < 10; i++) cout << i << \" \";",
-    "options": [
-      "Kondisi i < 10 membuat angka 10 tidak ikut ditampilkan",
-      "Variabel i harus bertipe string",
-      "Operator ++ tidak boleh di for",
-      "cout tidak dapat berada di dalam for",
-      "Loop bersarang selalu membuat perulangan dalam berjalan satu kali.",
-      "Perulangan for selalu berjalan tepat sepuluh kali.",
-      "i += 2 berarti nilai i dikurangi dua.",
-      "Kondisi i < 5 mencakup nilai i sama dengan 5."
-    ],
-    "answer": 0,
-    "explanation": "Untuk memasukkan 10, gunakan kondisi i <= 10."
-  },
-  {
-    "id": "lp14",
-    "chapter": "C++ — Praktik Struktur, Pembuatan, dan Debugging",
-    "topicId": "perulangan",
-    "category": "PERULANGAN",
-    "difficulty": "susah",
-    "question": "Apa keluaran kode berikut?\nfor (int i = 1; i <= 3; i++) {\n  i++;\n  cout << i << \" \";\n}",
-    "options": [
-      "1 2 3",
-      "2 4",
-      "2 3 4",
-      "1 3",
-      "Perulangan for selalu berjalan tepat sepuluh kali.",
-      "i += 2 berarti nilai i dikurangi dua.",
-      "Kondisi i < 5 mencakup nilai i sama dengan 5.",
-      "Perintah cout di luar blok loop ikut diulang."
-    ],
-    "answer": 1,
-    "explanation": "Di dalam blok i bertambah satu sebelum dicetak. Setelah itu bagian perubahan for menambah satu lagi, sehingga yang dicetak 2 dan 4."
-  },
-  {
-    "id": "lp15",
-    "chapter": "C++ — Praktik Struktur, Pembuatan, dan Debugging",
-    "topicId": "perulangan",
-    "category": "PERULANGAN",
-    "difficulty": "susah",
-    "question": "Perhatikan kode:\nint i = 1;\ndo {\n  cout << i;\n  i++;\n} while (i <= 3);\nApa hasilnya?",
-    "options": [
-      "123",
-      "012",
-      "1234",
-      "234",
-      "i += 2 berarti nilai i dikurangi dua.",
-      "Kondisi i < 5 mencakup nilai i sama dengan 5.",
-      "Perintah cout di luar blok loop ikut diulang.",
-      "Titik koma setelah for selalu menjadi tanda pembuka blok berikutnya."
-    ],
-    "answer": 0,
-    "explanation": "Blok dijalankan untuk i = 1, 2, dan 3. Setelah menjadi 4, kondisi false."
-  },
-  {
-    "id": "lp16",
-    "chapter": "C++ — Praktik Struktur, Pembuatan, dan Debugging",
-    "topicId": "perulangan",
-    "category": "PERULANGAN",
-    "difficulty": "susah",
-    "question": "Apa hasil akhir variabel total?\nint total = 0;\nfor (int i = 1; i <= 3; i++) {\n  total += i * i;\n}\ncout << total;",
-    "options": [
-      "6",
-      "9",
-      "14",
-      "36",
-      "Kondisi i < 5 mencakup nilai i sama dengan 5.",
-      "Perintah cout di luar blok loop ikut diulang.",
-      "Titik koma setelah for selalu menjadi tanda pembuka blok berikutnya.",
-      "while (false) tetap menjalankan blok satu kali."
-    ],
-    "answer": 2,
-    "explanation": "Program menjumlahkan kuadrat 1, 2, dan 3: 1 + 4 + 9 = 14."
-  },
-  {
-    "id": "lp17",
-    "chapter": "C++ — Praktik Struktur, Pembuatan, dan Debugging",
-    "topicId": "perulangan",
-    "category": "PERULANGAN",
-    "difficulty": "susah",
-    "question": "Apa keluaran program berikut?\nint hasil = 1;\nfor (int i = 1; i <= 5; i++) hasil *= i;\ncout << hasil;",
-    "options": [
-      "15",
-      "20",
-      "100",
-      "120",
-      "Perintah cout di luar blok loop ikut diulang.",
-      "Titik koma setelah for selalu menjadi tanda pembuka blok berikutnya.",
-      "while (false) tetap menjalankan blok satu kali.",
-      "for (int i = 1; i <= 3; i--) selalu berhenti normal."
-    ],
-    "answer": 3,
-    "explanation": "hasil dikalikan berturut-turut dengan 1, 2, 3, 4, dan 5. Hasilnya 5 faktorial, yaitu 120."
-  },
-  {
-    "id": "lp18",
-    "chapter": "C++ — Praktik Struktur, Pembuatan, dan Debugging",
-    "topicId": "perulangan",
-    "category": "PERULANGAN",
-    "difficulty": "susah",
-    "question": "Berapa baris yang dihasilkan kode berikut?\nfor (int i = 1; i <= 4; i++) {\n  for (int j = 1; j <= 3; j++) cout << \"*\";\n  cout << endl;\n}",
-    "options": [
-      "3 baris",
-      "4 baris",
-      "7 baris",
-      "12 baris",
-      "Titik koma setelah for selalu menjadi tanda pembuka blok berikutnya.",
-      "while (false) tetap menjalankan blok satu kali.",
-      "for (int i = 1; i <= 3; i--) selalu berhenti normal.",
-      "Perubahan variabel kontrol tidak memengaruhi jumlah iterasi."
-    ],
-    "answer": 1,
-    "explanation": "Setiap satu putaran loop luar mencetak satu baris. Karena loop luar berjalan empat kali, ada empat baris."
-  },
-  {
-    "id": "lp19",
-    "chapter": "C++ — Praktik Struktur, Pembuatan, dan Debugging",
-    "topicId": "perulangan",
-    "category": "PERULANGAN",
-    "difficulty": "susah",
-    "question": "Perhatikan kode:\nfor (int i = 1; i <= 3; i++);\n{\n  cout << \"A\";\n}\nApa yang terjadi?",
-    "options": [
-      "Perintah cout dijalankan satu kali karena titik koma mengakhiri for dengan badan kosong",
-      "Perintah cout dijalankan tiga kali",
-      "Program tidak dapat dikompilasi karena for tidak boleh memakai titik koma",
-      "Perintah cout tidak pernah dijalankan",
-      "while (false) tetap menjalankan blok satu kali.",
-      "for (int i = 1; i <= 3; i--) selalu berhenti normal.",
-      "Perubahan variabel kontrol tidak memengaruhi jumlah iterasi.",
-      "Loop dalam selalu berjalan setelah loop luar selesai."
-    ],
-    "answer": 0,
-    "explanation": "Titik koma langsung setelah for menjadi badan loop yang kosong. Blok setelahnya berdiri sendiri dan dijalankan satu kali."
-  },
-  {
-    "id": "lp20",
-    "chapter": "C++ — Praktik Struktur, Pembuatan, dan Debugging",
-    "topicId": "perulangan",
-    "category": "PERULANGAN",
-    "difficulty": "susah",
-    "question": "Kamu ingin mencetak angka 5, 4, 3, 2, 1. Perulangan while yang benar adalah ....",
-    "options": [
-      "int i = 5; while (i >= 1) { cout << i; i--; }",
-      "int i = 1; while (i <= 5) { cout << i; i--; }",
-      "int i = 5; while (i <= 1) { cout << i; i--; }",
-      "int i = 5; while (i >= 1) { cout << i; i++; }",
-      "for (int i = 1; i <= 3; i--) selalu berhenti normal.",
-      "Perubahan variabel kontrol tidak memengaruhi jumlah iterasi.",
-      "Loop dalam selalu berjalan setelah loop luar selesai.",
-      "endl menghentikan perulangan."
-    ],
-    "answer": 0,
-    "explanation": "Penghitung dimulai dari 5, kondisi menjaga agar nilai minimal 1, dan i-- mengurangi nilai setiap putaran."
-  },
-  {
     "id": "db01",
     "chapter": "C++ — Praktik Struktur, Pembuatan, dan Debugging",
     "topicId": "debugging",
@@ -2059,5 +1659,405 @@ window.QUIZ_QUESTIONS = [
     ],
     "answer": 0,
     "explanation": "x ganjil benar; y genap dan x>y juga benar, maka P dicetak."
+  },
+  {
+    "id": "lp01",
+    "chapter": "C++ — Analisis Kode dan Debugging Lanjutan",
+    "topicId": "perulangan",
+    "category": "PERULANGAN",
+    "difficulty": "susah",
+    "question": "int total = 0;\nfor (int i = 1; i <= 4; i++) {\n  for (int j = 1; j <= i; j++) total += j;\n}\ncout << total;\nApa hasilnya?",
+    "options": [
+      "20",
+      "10",
+      "16",
+      "30",
+      "24",
+      "40",
+      "14",
+      "12"
+    ],
+    "answer": 0,
+    "explanation": "Jumlah tiap putaran luar adalah 1, 3, 6, dan 10. Totalnya 20."
+  },
+  {
+    "id": "lp02",
+    "chapter": "C++ — Analisis Kode dan Debugging Lanjutan",
+    "topicId": "perulangan",
+    "category": "PERULANGAN",
+    "difficulty": "susah",
+    "question": "int jumlah = 0;\nfor (int i = 1; i <= 8; i++) {\n  if (i % 2 == 0) continue;\n  jumlah += i;\n}\ncout << jumlah;\nApa hasilnya?",
+    "options": [
+      "16",
+      "20",
+      "36",
+      "8",
+      "12",
+      "15",
+      "18",
+      "24"
+    ],
+    "answer": 0,
+    "explanation": "continue melewati bilangan genap. Yang dijumlahkan 1+3+5+7=16."
+  },
+  {
+    "id": "lp03",
+    "chapter": "C++ — Analisis Kode dan Debugging Lanjutan",
+    "topicId": "perulangan",
+    "category": "PERULANGAN",
+    "difficulty": "susah",
+    "question": "int hitung = 0;\nfor (int i = 1; i <= 3; i++) {\n  for (int j = 1; j <= 4; j++) {\n    if (j == 3) break;\n    hitung++;\n  }\n}\ncout << hitung;\nApa hasil akhirnya?",
+    "options": [
+      "6",
+      "9",
+      "12",
+      "3",
+      "4",
+      "8",
+      "2",
+      "7"
+    ],
+    "answer": 0,
+    "explanation": "Pada setiap putaran luar, loop dalam hanya berjalan untuk j=1 dan j=2. Dua penambahan dikalikan tiga putaran menghasilkan 6."
+  },
+  {
+    "id": "lp04",
+    "chapter": "C++ — Analisis Kode dan Debugging Lanjutan",
+    "topicId": "perulangan",
+    "category": "PERULANGAN",
+    "difficulty": "susah",
+    "question": "int jumlah = 0;\nfor (int i = 1; i <= 5; i++) {\n  if (i == 3) continue;\n  jumlah += i;\n}\ncout << jumlah;\nApa outputnya?",
+    "options": [
+      "12",
+      "15",
+      "9",
+      "10",
+      "8",
+      "11",
+      "13",
+      "14"
+    ],
+    "answer": 0,
+    "explanation": "Angka 3 dilewati. Jumlahnya 1+2+4+5=12."
+  },
+  {
+    "id": "lp05",
+    "chapter": "C++ — Analisis Kode dan Debugging Lanjutan",
+    "topicId": "perulangan",
+    "category": "PERULANGAN",
+    "difficulty": "susah",
+    "question": "int n = 0;\nfor (int i = 1; i <= 5; i++) {\n  i++;\n  n += i;\n}\ncout << n;\nBerapa nilai n?",
+    "options": [
+      "9",
+      "12",
+      "15",
+      "6",
+      "8",
+      "10",
+      "14",
+      "18"
+    ],
+    "answer": 1,
+    "explanation": "Pada tiap putaran, i dinaikkan di dalam blok lalu dinaikkan lagi oleh bagian i++ for. Nilai yang dijumlahkan 2, 4, dan 6, total 12."
+  },
+  {
+    "id": "lp06",
+    "chapter": "C++ — Analisis Kode dan Debugging Lanjutan",
+    "topicId": "perulangan",
+    "category": "PERULANGAN",
+    "difficulty": "susah",
+    "question": "int x = 20;\nwhile (x > 3) {\n  x -= 6;\n}\ncout << x;\nApa nilai akhir x?",
+    "options": [
+      "2",
+      "8",
+      "14",
+      "0",
+      "4",
+      "6",
+      "3",
+      "-4"
+    ],
+    "answer": 0,
+    "explanation": "x berubah 20→14→8→2. Saat x=2, kondisi x>3 salah dan loop berhenti."
+  },
+  {
+    "id": "lp07",
+    "chapter": "C++ — Analisis Kode dan Debugging Lanjutan",
+    "topicId": "perulangan",
+    "category": "PERULANGAN",
+    "difficulty": "susah",
+    "question": "int i = 5;\nint jumlah = 0;\ndo {\n  jumlah += i;\n  i -= 2;\n} while (i > 0);\ncout << jumlah << \" \" << i;\nApa outputnya?",
+    "options": [
+      "9 -1",
+      "15 -1",
+      "9 1",
+      "5 -1",
+      "15 1",
+      "7 -1",
+      "9 0",
+      "5 0"
+    ],
+    "answer": 0,
+    "explanation": "Blok berjalan untuk i=5,3,1 sehingga jumlah=9. Setelah itu i menjadi -1 dan kondisi gagal."
+  },
+  {
+    "id": "lp08",
+    "chapter": "C++ — Analisis Kode dan Debugging Lanjutan",
+    "topicId": "perulangan",
+    "category": "PERULANGAN",
+    "difficulty": "susah",
+    "question": "int total = 0;\nfor (int i = 1; i <= 3; i++) {\n  for (int j = 1; j <= 3; j++) {\n    if (i == j) total++;\n  }\n}\ncout << total;\nBerapa nilai total?",
+    "options": [
+      "3",
+      "6",
+      "9",
+      "1",
+      "2",
+      "4",
+      "5",
+      "0"
+    ],
+    "answer": 0,
+    "explanation": "total bertambah untuk pasangan (1,1), (2,2), dan (3,3). Hasilnya 3."
+  },
+  {
+    "id": "lp09",
+    "chapter": "C++ — Analisis Kode dan Debugging Lanjutan",
+    "topicId": "perulangan",
+    "category": "PERULANGAN",
+    "difficulty": "susah",
+    "question": "for (int i = 1; i <= 3; i++) {\n  for (int j = 1; j <= 3; j++) cout << i + j << \" \";\n  cout << endl;\n}\nBerapa angka yang dicetak dan apa isi baris kedua?",
+    "options": [
+      "9 angka; baris kedua: 3 4 5",
+      "6 angka; baris kedua: 3 4 5",
+      "9 angka; baris kedua: 2 3 4",
+      "3 angka; baris kedua: 4 5 6",
+      "9 angka; baris kedua: 4 5 6",
+      "12 angka; baris kedua: 3 4 5",
+      "9 angka; baris kedua: 2 4 6",
+      "6 angka; baris kedua: 4 5 6"
+    ],
+    "answer": 0,
+    "explanation": "Loop luar 3 kali dan dalam 3 kali menghasilkan 9 angka. Pada i=2, hasilnya 3,4,5."
+  },
+  {
+    "id": "lp10",
+    "chapter": "C++ — Analisis Kode dan Debugging Lanjutan",
+    "topicId": "perulangan",
+    "category": "PERULANGAN",
+    "difficulty": "susah",
+    "question": "int hasil = 1;\nfor (int i = 1; i <= 4; i++) {\n  hasil = hasil * 2 + i;\n}\ncout << hasil;\nApa nilai akhir hasil?",
+    "options": [
+      "42",
+      "31",
+      "36",
+      "40",
+      "45",
+      "25",
+      "33",
+      "64"
+    ],
+    "answer": 0,
+    "explanation": "Perubahan hasil: 1→3→8→19→42."
+  },
+  {
+    "id": "lp11",
+    "chapter": "C++ — Analisis Kode dan Debugging Lanjutan",
+    "topicId": "perulangan",
+    "category": "PERULANGAN",
+    "difficulty": "susah",
+    "question": "int total = 0;\nfor (int i = 1; i <= 7; i++) {\n  if (i % 3 == 0) continue;\n  total += i;\n}\ncout << total;\nApa hasilnya?",
+    "options": [
+      "19",
+      "28",
+      "16",
+      "21",
+      "18",
+      "22",
+      "25",
+      "14"
+    ],
+    "answer": 0,
+    "explanation": "Bilangan 3 dan 6 dilewati. Jumlah 1+2+4+5+7=19."
+  },
+  {
+    "id": "lp12",
+    "chapter": "C++ — Analisis Kode dan Debugging Lanjutan",
+    "topicId": "perulangan",
+    "category": "PERULANGAN",
+    "difficulty": "susah",
+    "question": "int x = 0;\nfor (int i = 1; i <= 5; i++) {\n  x += i;\n  if (x >= 6) break;\n}\ncout << x;\nBerapa nilai x saat loop berhenti?",
+    "options": [
+      "6",
+      "10",
+      "15",
+      "3",
+      "5",
+      "8",
+      "9",
+      "11"
+    ],
+    "answer": 0,
+    "explanation": "Setelah i=1,2,3, x berturut-turut 1,3,6. Saat mencapai 6, break menghentikan loop."
+  },
+  {
+    "id": "lp13",
+    "chapter": "C++ — Analisis Kode dan Debugging Lanjutan",
+    "topicId": "perulangan",
+    "category": "PERULANGAN",
+    "difficulty": "susah",
+    "question": "int hasil = 0;\nfor (int i = 1; i <= 4; i++) {\n  for (int j = 1; j <= 4; j++) {\n    if (j > i) break;\n    hasil++;\n  }\n}\ncout << hasil;\nApa hasilnya?",
+    "options": [
+      "10",
+      "16",
+      "12",
+      "8",
+      "6",
+      "4",
+      "14",
+      "9"
+    ],
+    "answer": 0,
+    "explanation": "Loop dalam berjalan 1,2,3,dan 4 kali sesuai nilai i. Total 1+2+3+4=10."
+  },
+  {
+    "id": "lp14",
+    "chapter": "C++ — Analisis Kode dan Debugging Lanjutan",
+    "topicId": "perulangan",
+    "category": "PERULANGAN",
+    "difficulty": "susah",
+    "question": "int total = 0;\nfor (int i = 2; i <= 10; i += 2) {\n  total += i / 2;\n}\ncout << total;\nApa hasilnya?",
+    "options": [
+      "15",
+      "30",
+      "20",
+      "10",
+      "12",
+      "14",
+      "18",
+      "25"
+    ],
+    "answer": 0,
+    "explanation": "Nilai yang dijumlahkan adalah 1+2+3+4+5=15."
+  },
+  {
+    "id": "lp15",
+    "chapter": "C++ — Analisis Kode dan Debugging Lanjutan",
+    "topicId": "perulangan",
+    "category": "PERULANGAN",
+    "difficulty": "susah",
+    "question": "int i = 1, jumlah = 0;\nwhile (i <= 6) {\n  jumlah += i;\n  i += 2;\n}\ncout << jumlah << \" \" << i;\nApa outputnya?",
+    "options": [
+      "9 7",
+      "12 7",
+      "9 6",
+      "6 7",
+      "12 6",
+      "15 7",
+      "9 5",
+      "7 9"
+    ],
+    "answer": 0,
+    "explanation": "i yang diproses 1,3,5. Jumlah 9 dan setelah kenaikan terakhir i menjadi 7."
+  },
+  {
+    "id": "lp16",
+    "chapter": "C++ — Analisis Kode dan Debugging Lanjutan",
+    "topicId": "perulangan",
+    "category": "PERULANGAN",
+    "difficulty": "susah",
+    "question": "int hitung = 0;\nfor (int i = 1; i <= 4; i++) {\n  if (i == 2) continue;\n  for (int j = 1; j <= 2; j++) hitung++;\n}\ncout << hitung;\nApa hasilnya?",
+    "options": [
+      "6",
+      "8",
+      "4",
+      "5",
+      "7",
+      "2",
+      "3",
+      "10"
+    ],
+    "answer": 0,
+    "explanation": "Putaran i=2 dilewati seluruhnya. Tiga putaran lainnya masing-masing menambah hitung dua kali, jadi 6."
+  },
+  {
+    "id": "lp17",
+    "chapter": "C++ — Analisis Kode dan Debugging Lanjutan",
+    "topicId": "perulangan",
+    "category": "PERULANGAN",
+    "difficulty": "susah",
+    "question": "int n = 3;\nint total = 0;\ndo {\n  total += n;\n  n--;\n} while (n >= 1);\ncout << total << \" \" << n;\nApa hasilnya?",
+    "options": [
+      "6 0",
+      "9 0",
+      "6 1",
+      "3 0",
+      "9 -1",
+      "3 1",
+      "6 -1",
+      "0 0"
+    ],
+    "answer": 0,
+    "explanation": "Blok berjalan saat n=3,2,1. Total 6 dan setelah iterasi terakhir n menjadi 0."
+  },
+  {
+    "id": "lp18",
+    "chapter": "C++ — Analisis Kode dan Debugging Lanjutan",
+    "topicId": "perulangan",
+    "category": "PERULANGAN",
+    "difficulty": "susah",
+    "question": "int jumlah = 0;\nfor (int i = 0; i < 10; i += 3) {\n  if (i % 2 == 0) jumlah += i;\n  else jumlah -= i;\n}\ncout << jumlah;\nApa hasil akhirnya?",
+    "options": [
+      "-3",
+      "3",
+      "0",
+      "-6",
+      "6",
+      "9",
+      "-9",
+      "12"
+    ],
+    "answer": 3,
+    "explanation": "i bernilai 0,3,6,9. Perubahan jumlah +0,−3,+6,−9 menghasilkan −6."
+  },
+  {
+    "id": "lp19",
+    "chapter": "C++ — Analisis Kode dan Debugging Lanjutan",
+    "topicId": "perulangan",
+    "category": "PERULANGAN",
+    "difficulty": "susah",
+    "question": "int pola = 0;\nfor (int i = 1; i <= 4; i++) {\n  for (int j = 1; j <= i; j++) {\n    if ((i + j) % 2 == 0) pola++;\n  }\n}\ncout << pola;\nBerapa nilai pola?",
+    "options": [
+      "6",
+      "4",
+      "8",
+      "10",
+      "5",
+      "7",
+      "3",
+      "2"
+    ],
+    "answer": 0,
+    "explanation": "Jumlah pasangan dengan i+j genap untuk i=1..4 berturut-turut 1,1,2,2. Totalnya 6."
+  },
+  {
+    "id": "lp20",
+    "chapter": "C++ — Analisis Kode dan Debugging Lanjutan",
+    "topicId": "perulangan",
+    "category": "PERULANGAN",
+    "difficulty": "susah",
+    "question": "Kode berikut dimaksudkan menghitung jumlah bilangan ganjil 1 sampai 9, tetapi justru melewati bilangan ganjil:\nint total = 0;\nfor (int i = 1; i <= 9; i++) {\n  if (i % 2 != 0) continue;\n  total += i;\n}\ncout << total;\nPerbaikan agar hasilnya 25 adalah ....",
+    "options": [
+      "Mengubah kondisi continue menjadi i % 2 == 0",
+      "Mempertahankan kondisi i % 2 != 0",
+      "Mengganti total += i menjadi total = i",
+      "Mengganti i++ menjadi i += 2 tanpa mengubah kondisi",
+      "Mengubah batas loop menjadi i < 9",
+      "Mengganti continue menjadi break",
+      "Mengubah i % 2 menjadi i / 2",
+      "Menginisialisasi total dengan 5"
+    ],
+    "answer": 0,
+    "explanation": "Agar bilangan ganjil dijumlahkan, loop harus melewati bilangan genap. Kondisi continue harus benar saat i%2==0."
   }
 ];
