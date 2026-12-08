@@ -458,10 +458,12 @@
   }
 
   function setupHome() {
-    $('quiz-title').textContent = config.title || 'Kuis Interaktif';
+    const quizTitle = $('quiz-title');
+    if (quizTitle) quizTitle.textContent = config.title || 'Kuis Interaktif';
     $('active-quiz-title').textContent = config.title || 'Kuis Interaktif';
     $('summary-title').textContent = config.title || 'Kuis Interaktif';
-    $('quiz-description').textContent = config.description || 'Uji pemahamanmu melalui kuis interaktif.';
+    const quizDescription = $('quiz-description');
+    if (quizDescription) quizDescription.textContent = config.description || 'Uji pemahamanmu melalui kuis interaktif.';
     $('total-questions').textContent = questionBank.length;
     $('start-button').disabled = !ensureAccess() || Boolean(getQuestionSelectionIssue());
     updateTimeEstimate();
@@ -983,6 +985,7 @@
     $('result-rank').textContent = rank;
     $('result-message-title').textContent = title;
     $('result-message-text').textContent = message;
+    $('review-section').hidden = false;
     renderReview();
   }
 
@@ -1000,6 +1003,7 @@
 
       const details = document.createElement('details');
       details.className = 'review-item';
+      details.open = index === 0;
 
       const summary = document.createElement('summary');
       summary.innerHTML =
@@ -1074,7 +1078,10 @@
   $('finish-cancel-button').addEventListener('click', () => { $('finish-modal').hidden = true; });
   $('finish-submit-button').addEventListener('click', () => submitQuiz(false));
 
-  $('retry-button').addEventListener('click', () => showScreen('home'));
+  $('retry-button').addEventListener('click', () => {
+    $('player-name').value = state.player;
+    startQuiz();
+  });
   $('review-button').addEventListener('click', () => {
     $('review-section').hidden = false;
     $('review-section').scrollIntoView({ behavior: 'smooth', block: 'start' });
