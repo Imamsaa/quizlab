@@ -633,8 +633,8 @@ window.QUIZ_QUESTIONS = [
       "1 jam 35 menit",
       "135 jam 0 menit"
     ],
-    "answer": 0,
-    "explanation": "135 dibagi 60 menghasilkan 2? Pada pembagian integer, 135 / 60 = 2 dan sisanya 15. Jadi hasil yang benar adalah 2 jam 15 menit."
+    "answer": 1,
+    "explanation": "135 dibagi 60 menghasilkan 2 jam penuh, sedangkan 135 % 60 menghasilkan sisa 15 menit. Jadi hasilnya 2 jam 15 menit."
   },
   {
     "id": "io17",
@@ -945,7 +945,7 @@ window.QUIZ_QUESTIONS = [
     "chapter": "C++ — Praktik Struktur, Pembuatan, dan Debugging",
     "topicId": "operator-percabangan",
     "category": "OPERATOR & PERCABANGAN",
-    "difficulty": "sedang",
+    "difficulty": "sulit",
     "question": "Perhatikan kode:\nint a = 4;\nint b = 7;\nif (a < b)\n  if (b > 5) cout << \"X\";\n  else cout << \"Y\";\nApa hasilnya?",
     "options": [
       "X",
