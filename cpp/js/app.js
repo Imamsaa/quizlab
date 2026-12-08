@@ -205,7 +205,7 @@
     if (state.finished || !state.questions.length || !state.endTime) return;
 
     const snapshot = {
-      version: 1,
+      version: 2,
       player: state.player,
       questions: state.questions,
       currentIndex: state.currentIndex,
@@ -248,7 +248,8 @@
           typeof question.id === 'string' &&
           typeof question.question === 'string' &&
           Array.isArray(question.choices) &&
-          question.choices.length === 4 &&
+          question.choices.length >= 2 &&
+          question.choices.length <= 8 &&
           question.choices.every((choice) =>
             choice && typeof choice.text === 'string' && typeof choice.correct === 'boolean'
           ) &&
@@ -256,7 +257,7 @@
         );
 
       if (
-        snapshot.version !== 1 ||
+        snapshot.version !== 2 ||
         typeof snapshot.player !== 'string' ||
         !snapshot.player.trim() ||
         !validQuestions ||
@@ -273,12 +274,14 @@
         return null;
       }
 
-      const questionIds = new Set(snapshot.questions.map((question) => question.id));
+      const questionChoiceCounts = new Map(
+        snapshot.questions.map((question) => [question.id, question.choices.length])
+      );
       const answers = snapshot.answers.filter(([questionId, optionIndex]) =>
-        questionIds.has(questionId) &&
+        questionChoiceCounts.has(questionId) &&
         Number.isInteger(optionIndex) &&
         optionIndex >= 0 &&
-        optionIndex < 4
+        optionIndex < questionChoiceCounts.get(questionId)
       );
       const doubtful = snapshot.doubtful.filter((questionId) => questionIds.has(questionId));
 
@@ -651,6 +654,9 @@
     $('progress-fill').style.width = progress + '%';
     $('question-number').textContent = 'Soal nomor ' + current;
     $('question-category').textContent = question.category || 'KUIS';
+    const difficultyElement = $('question-difficulty');
+    difficultyElement.textContent = String(question.difficulty || 'mudah').toUpperCase();
+    difficultyElement.className = 'question-difficulty difficulty-' + (question.difficulty || 'mudah');
     renderQuestionContent(question.question);
     $('question-text').style.fontSize = state.questionFontSize + 'px';
 
@@ -885,6 +891,17 @@
     }
   }
 
+
+  function getQuestionScore(question, selectedIndex) {
+    if (selectedIndex === undefined || selectedIndex === null) return 0;
+    const choice = question.choices[selectedIndex];
+    if (!choice) return 0;
+
+    const scoring = config.scoring && config.scoring[question.difficulty];
+    if (!scoring) return choice.correct ? 1 : 0;
+    return choice.correct ? scoring.correct : scoring.incorrect;
+  }
+
   function submitQuiz(timeExpired) {
     if (!timeExpired && !ensureAccess()) return;
     if (state.finished) return;
@@ -907,9 +924,23 @@
       const selected = state.answers.get(question.id);
       return total + (selected !== undefined && question.choices[selected].correct ? 1 : 0);
     }, 0);
-    const score = Math.round((correct / state.questions.length) * 100);
+    const wrong = state.questions.reduce((total, question) => {
+      const selected = state.answers.get(question.id);
+      return total + (selected !== undefined && !question.choices[selected].correct ? 1 : 0);
+    }, 0);
+    const unanswered = state.questions.length - state.answers.size;
+    const points = state.questions.reduce((total, question) => {
+      return total + getQuestionScore(question, state.answers.get(question.id));
+    }, 0);
+    const maxPoints = state.questions.reduce((total, question) => {
+      const scoring = config.scoring && config.scoring[question.difficulty];
+      return total + (scoring ? scoring.correct : 1);
+    }, 0);
+    const score = maxPoints > 0
+      ? Math.max(0, Math.min(100, Math.round((points / maxPoints) * 100)))
+      : 0;
 
-    renderResults({ correct, score, elapsedSeconds, timeExpired });
+    renderResults({ correct, wrong, unanswered, points, maxPoints, score, elapsedSeconds, timeExpired });
     updateBestScore(score);
     showScreen('result');
     sendResultToGoogleSheets(state.player, score);
@@ -917,9 +948,10 @@
 
   function renderResults(result) {
     const total = state.questions.length;
-    const wrong = total - result.correct;
+    const wrong = Number.isInteger(result.wrong) ? result.wrong : total - result.correct;
 
     $('score-value').textContent = result.score;
+    $('weighted-score-detail').textContent = result.points + ' / ' + result.maxPoints + ' poin berbobot';
     $('score-orb').style.setProperty('--score-angle', (result.score * 3.6) + 'deg');
     $('result-exam-name').textContent = config.title || 'Kuis Interaktif';
     $('correct-count').textContent = result.correct;
@@ -928,7 +960,7 @@
     $('result-heading').textContent = result.timeExpired ? 'Waktu ujian habis' : 'Ujian selesai!';
     $('result-subtitle').textContent = state.player + ', berikut hasil pengerjaan ujianmu.';
     $('result-completion-status').textContent = result.timeExpired ? 'WAKTU HABIS' : 'SELESAI';
-    $('review-summary').textContent = result.correct + ' benar dari ' + total + ' soal';
+    $('review-summary').textContent = result.correct + ' benar · ' + wrong + ' salah · ' + result.unanswered + ' kosong · ' + result.points + ' poin';
 
     let rank = 'TERUS BERLATIH';
     let title = 'Perjalanan belajarmu berlanjut.';
@@ -963,6 +995,8 @@
       const selectedChoice = selectedIndex === undefined ? null : question.choices[selectedIndex];
       const correctChoice = question.choices.find((choice) => choice.correct);
       const isCorrect = Boolean(selectedChoice && selectedChoice.correct);
+      const questionPoints = getQuestionScore(question, selectedIndex);
+      const pointLabel = (questionPoints > 0 ? '+' : '') + questionPoints;
 
       const details = document.createElement('details');
       details.className = 'review-item';
@@ -972,7 +1006,8 @@
         '<span class="review-index">' + String(index + 1).padStart(2, '0') + '</span>' +
         '<span class="review-question">' + escapeHTML(question.question) + '</span>' +
         '<span class="review-status ' + (isCorrect ? 'good' : 'bad') + '">' +
-        (isCorrect ? '✓ BENAR' : '× PERLU DIPERBAIKI') + '</span>';
+        (selectedChoice ? (isCorrect ? '✓ BENAR' : '× SALAH') : '— KOSONG') +
+        ' (' + pointLabel + ' poin)</span>';
 
       const content = document.createElement('div');
       content.className = 'review-content';
@@ -1099,7 +1134,7 @@
 
     const active = document.activeElement;
     if (active && ['BUTTON', 'INPUT', 'SELECT', 'TEXTAREA'].includes(active.tagName)) return;
-    if (['a', 'b', 'c', 'd'].includes(key)) {
+    if ('abcdefgh'.includes(key)) {
       const index = key.charCodeAt(0) - 97;
       if (state.questions[state.currentIndex].choices[index]) {
         selectAnswer(state.questions[state.currentIndex].id, index);
