@@ -461,406 +461,6 @@ window.QUIZ_QUESTIONS = [
     "explanation": "Deklarasi nilai dan return 0 wajib diakhiri titik koma. std::cout sudah benar."
   },
   {
-    "id": "op01",
-    "chapter": "C++ — Praktik Struktur, Pembuatan, dan Debugging",
-    "topicId": "operator-percabangan",
-    "category": "OPERATOR & PERCABANGAN",
-    "difficulty": "susah",
-    "question": "Apa hasil ekspresi C++ berikut?\nint hasil = 2 + 3 * 4;",
-    "options": [
-      "20",
-      "14",
-      "24",
-      "9",
-      "Menggunakan = untuk membandingkan dua nilai.",
-      "Menggunakan == untuk memberikan nilai baru ke variabel.",
-      "Operator && berarti salah satu kondisi harus benar.",
-      "Operator || berarti semua kondisi harus benar."
-    ],
-    "answer": 1,
-    "explanation": "Perkalian dikerjakan lebih dahulu: 3 * 4 = 12, lalu ditambah 2 sehingga hasilnya 14."
-  },
-  {
-    "id": "op02",
-    "chapter": "C++ — Praktik Struktur, Pembuatan, dan Debugging",
-    "topicId": "operator-percabangan",
-    "category": "OPERATOR & PERCABANGAN",
-    "difficulty": "susah",
-    "question": "Apa hasil dari ekspresi 17 % 5?",
-    "options": [
-      "2",
-      "3",
-      "5",
-      "12",
-      "Menggunakan == untuk memberikan nilai baru ke variabel.",
-      "Operator && berarti salah satu kondisi harus benar.",
-      "Operator || berarti semua kondisi harus benar.",
-      "Operator ! tidak mengubah nilai boolean."
-    ],
-    "answer": 0,
-    "explanation": "Operator % menghasilkan sisa pembagian. Sisa 17 dibagi 5 adalah 2."
-  },
-  {
-    "id": "op03",
-    "chapter": "C++ — Praktik Struktur, Pembuatan, dan Debugging",
-    "topicId": "operator-percabangan",
-    "category": "OPERATOR & PERCABANGAN",
-    "difficulty": "susah",
-    "question": "Apa hasil ekspresi 10 >= 10?",
-    "options": [
-      "false",
-      "10",
-      "true",
-      "Error",
-      "Operator && berarti salah satu kondisi harus benar.",
-      "Operator || berarti semua kondisi harus benar.",
-      "Operator ! tidak mengubah nilai boolean.",
-      "Operator % menghasilkan hasil pembagian desimal."
-    ],
-    "answer": 2,
-    "explanation": "Operator >= berarti lebih besar atau sama dengan. Karena 10 sama dengan 10, hasilnya true."
-  },
-  {
-    "id": "op04",
-    "chapter": "C++ — Praktik Struktur, Pembuatan, dan Debugging",
-    "topicId": "operator-percabangan",
-    "category": "OPERATOR & PERCABANGAN",
-    "difficulty": "susah",
-    "question": "Perintah yang tepat untuk menampilkan Lulus ketika nilai minimal 75 adalah ....",
-    "options": [
-      "if (nilai >= 75) cout << \"Lulus\";",
-      "if nilai >= 75 cout << \"Lulus\";",
-      "if (nilai = 75) cout << \"Lulus\";",
-      "for (nilai >= 75) cout << \"Lulus\";",
-      "Operator || berarti semua kondisi harus benar.",
-      "Operator ! tidak mengubah nilai boolean.",
-      "Operator % menghasilkan hasil pembagian desimal.",
-      "Operator * digunakan untuk mendapatkan sisa pembagian."
-    ],
-    "answer": 0,
-    "explanation": "Kondisi if ditulis di dalam tanda kurung. Operator >= memeriksa apakah nilai minimal 75."
-  },
-  {
-    "id": "op05",
-    "chapter": "C++ — Praktik Struktur, Pembuatan, dan Debugging",
-    "topicId": "operator-percabangan",
-    "category": "OPERATOR & PERCABANGAN",
-    "difficulty": "susah",
-    "question": "Pada struktur if-else, kapan blok else dijalankan?",
-    "options": [
-      "Ketika kondisi if bernilai false",
-      "Ketika kondisi if bernilai true",
-      "Setiap kali program dikompilasi",
-      "Sebelum kondisi if diperiksa",
-      "Operator ! tidak mengubah nilai boolean.",
-      "Operator % menghasilkan hasil pembagian desimal.",
-      "Operator * digunakan untuk mendapatkan sisa pembagian.",
-      "Menggunakan || ketika kedua syarat harus terpenuhi."
-    ],
-    "answer": 0,
-    "explanation": "Blok else menjadi jalur alternatif ketika kondisi pada if tidak terpenuhi."
-  },
-  {
-    "id": "op06",
-    "chapter": "C++ — Praktik Struktur, Pembuatan, dan Debugging",
-    "topicId": "operator-percabangan",
-    "category": "OPERATOR & PERCABANGAN",
-    "difficulty": "susah",
-    "question": "Perhatikan kode:\nint nilai = 80;\nif (nilai >= 75 && nilai <= 100) cout << \"Lulus\";\nApa yang ditampilkan?",
-    "options": [
-      "Lulus",
-      "Tidak Lulus",
-      "80",
-      "Tidak ada keluaran",
-      "Operator % menghasilkan hasil pembagian desimal.",
-      "Operator * digunakan untuk mendapatkan sisa pembagian.",
-      "Menggunakan || ketika kedua syarat harus terpenuhi.",
-      "Menggunakan && ketika cukup salah satu syarat terpenuhi."
-    ],
-    "answer": 0,
-    "explanation": "Kedua kondisi bernilai true: 80 minimal 75 dan tidak lebih dari 100. Operator && memerlukan kedua kondisi benar."
-  },
-  {
-    "id": "op07",
-    "chapter": "C++ — Praktik Struktur, Pembuatan, dan Debugging",
-    "topicId": "operator-percabangan",
-    "category": "OPERATOR & PERCABANGAN",
-    "difficulty": "susah",
-    "question": "Perhatikan kode:\nint umur = 12;\nif (umur < 13 || umur > 17) cout << \"Di luar rentang\";\nApa hasilnya?",
-    "options": [
-      "Di luar rentang",
-      "Di dalam rentang",
-      "12",
-      "Tidak ada keluaran",
-      "Operator * digunakan untuk mendapatkan sisa pembagian.",
-      "Menggunakan || ketika kedua syarat harus terpenuhi.",
-      "Menggunakan && ketika cukup salah satu syarat terpenuhi.",
-      "Menempatkan titik koma setelah if agar baris berikutnya menjadi isi if."
-    ],
-    "answer": 0,
-    "explanation": "Umur 12 memenuhi kondisi umur < 13. Operator || cukup membutuhkan salah satu kondisi true."
-  },
-  {
-    "id": "op08",
-    "chapter": "C++ — Praktik Struktur, Pembuatan, dan Debugging",
-    "topicId": "operator-percabangan",
-    "category": "OPERATOR & PERCABANGAN",
-    "difficulty": "susah",
-    "question": "Apa hasil kondisi !(5 > 3)?",
-    "options": [
-      "true",
-      "false",
-      "5",
-      "Error",
-      "Menggunakan || ketika kedua syarat harus terpenuhi.",
-      "Menggunakan && ketika cukup salah satu syarat terpenuhi.",
-      "Menempatkan titik koma setelah if agar baris berikutnya menjadi isi if.",
-      "Memeriksa nilai >= 75 sebelum nilai >= 90 saat kategori tertinggi harus diuji lebih dahulu."
-    ],
-    "answer": 1,
-    "explanation": "5 > 3 bernilai true. Operator ! membalik nilai logika menjadi false."
-  },
-  {
-    "id": "op09",
-    "chapter": "C++ — Praktik Struktur, Pembuatan, dan Debugging",
-    "topicId": "operator-percabangan",
-    "category": "OPERATOR & PERCABANGAN",
-    "difficulty": "susah",
-    "question": "Sebuah program menerima nilai dari 60 sampai 100, termasuk 60 dan 100. Kondisi yang benar adalah ....",
-    "options": [
-      "nilai >= 60 && nilai <= 100",
-      "nilai > 60 || nilai < 100",
-      "nilai >= 60 || nilai <= 100",
-      "nilai == 60 && nilai == 100",
-      "Menggunakan && ketika cukup salah satu syarat terpenuhi.",
-      "Menempatkan titik koma setelah if agar baris berikutnya menjadi isi if.",
-      "Memeriksa nilai >= 75 sebelum nilai >= 90 saat kategori tertinggi harus diuji lebih dahulu.",
-      "break pada switch digunakan untuk melanjutkan ke case berikutnya."
-    ],
-    "answer": 0,
-    "explanation": "Rentang inklusif memerlukan dua kondisi sekaligus: nilai minimal 60 dan maksimal 100."
-  },
-  {
-    "id": "op10",
-    "chapter": "C++ — Praktik Struktur, Pembuatan, dan Debugging",
-    "topicId": "operator-percabangan",
-    "category": "OPERATOR & PERCABANGAN",
-    "difficulty": "susah",
-    "question": "Perhatikan kode kategori nilai berikut. Urutan kondisi yang paling tepat agar kategori tertinggi diperiksa lebih dahulu adalah ....",
-    "options": [
-      "if (nilai >= 90) A; else if (nilai >= 80) B; else if (nilai >= 70) C; else D;",
-      "if (nilai >= 70) C; else if (nilai >= 80) B; else if (nilai >= 90) A; else D;",
-      "if (nilai < 90) A; else if (nilai < 80) B; else D;",
-      "if (nilai == 90) A; else if (nilai == 80) B; else if (nilai == 70) C;",
-      "Menempatkan titik koma setelah if agar baris berikutnya menjadi isi if.",
-      "Memeriksa nilai >= 75 sebelum nilai >= 90 saat kategori tertinggi harus diuji lebih dahulu.",
-      "break pada switch digunakan untuk melanjutkan ke case berikutnya.",
-      "default selalu dijalankan meskipun sebuah case sudah cocok."
-    ],
-    "answer": 0,
-    "explanation": "Pemeriksaan dari batas tertinggi ke terendah mencegah nilai kategori tinggi tertangkap lebih dahulu oleh kondisi yang terlalu umum."
-  },
-  {
-    "id": "op11",
-    "chapter": "C++ — Praktik Struktur, Pembuatan, dan Debugging",
-    "topicId": "operator-percabangan",
-    "category": "OPERATOR & PERCABANGAN",
-    "difficulty": "susah",
-    "question": "Perhatikan kode:\nint menu = 2;\nswitch (menu) {\n  case 1: cout << \"Tambah\"; break;\n  case 2: cout << \"Hapus\"; break;\n  default: cout << \"Tidak ada\";\n}\nApa keluarannya?",
-    "options": [
-      "Tambah",
-      "Hapus",
-      "Tidak ada",
-      "HapusTidak ada",
-      "Memeriksa nilai >= 75 sebelum nilai >= 90 saat kategori tertinggi harus diuji lebih dahulu.",
-      "break pada switch digunakan untuk melanjutkan ke case berikutnya.",
-      "default selalu dijalankan meskipun sebuah case sudah cocok.",
-      "switch tidak dapat menggunakan nilai bertipe char."
-    ],
-    "answer": 1,
-    "explanation": "Nilai menu adalah 2, sehingga case 2 dijalankan dan break menghentikan switch."
-  },
-  {
-    "id": "op12",
-    "chapter": "C++ — Praktik Struktur, Pembuatan, dan Debugging",
-    "topicId": "operator-percabangan",
-    "category": "OPERATOR & PERCABANGAN",
-    "difficulty": "susah",
-    "question": "Perhatikan kode:\nint x = 1;\nswitch (x) {\n  case 1: cout << \"A\";\n  case 2: cout << \"B\"; break;\n  default: cout << \"C\";\n}\nApa keluaran program?",
-    "options": [
-      "A",
-      "B",
-      "AB",
-      "ABC",
-      "break pada switch digunakan untuk melanjutkan ke case berikutnya.",
-      "default selalu dijalankan meskipun sebuah case sudah cocok.",
-      "switch tidak dapat menggunakan nilai bertipe char.",
-      "case 1..5: merupakan bentuk rentang case standar pada C++."
-    ],
-    "answer": 2,
-    "explanation": "Tidak ada break setelah case 1, sehingga eksekusi berlanjut ke case 2. Hasilnya AB."
-  },
-  {
-    "id": "op13",
-    "chapter": "C++ — Praktik Struktur, Pembuatan, dan Debugging",
-    "topicId": "operator-percabangan",
-    "category": "OPERATOR & PERCABANGAN",
-    "difficulty": "susah",
-    "question": "Program seharusnya menampilkan Benar ketika angka sama dengan 10. Baris yang tepat adalah ....",
-    "options": [
-      "if (angka == 10) cout << \"Benar\";",
-      "if (angka = 10) cout << \"Benar\";",
-      "if (angka := 10) cout << \"Benar\";",
-      "if (angka != 10) cout << \"Benar\";",
-      "default selalu dijalankan meskipun sebuah case sudah cocok.",
-      "switch tidak dapat menggunakan nilai bertipe char.",
-      "case 1..5: merupakan bentuk rentang case standar pada C++.",
-      "Operator != berarti kedua nilai sama."
-    ],
-    "answer": 0,
-    "explanation": "Operator == membandingkan dua nilai. Operator = justru memberikan nilai ke variabel."
-  },
-  {
-    "id": "op14",
-    "chapter": "C++ — Praktik Struktur, Pembuatan, dan Debugging",
-    "topicId": "operator-percabangan",
-    "category": "OPERATOR & PERCABANGAN",
-    "difficulty": "susah",
-    "question": "Perhatikan kode:\nint nilai = 85;\nbool hadir = true;\nif (hadir) {\n  if (nilai >= 75) cout << \"Lulus\";\n  else cout << \"Remedial\";\n} else {\n  cout << \"Tidak hadir\";\n}\nApa hasilnya?",
-    "options": [
-      "Lulus",
-      "Remedial",
-      "Tidak hadir",
-      "Tidak ada keluaran",
-      "switch tidak dapat menggunakan nilai bertipe char.",
-      "case 1..5: merupakan bentuk rentang case standar pada C++.",
-      "Operator != berarti kedua nilai sama.",
-      "Operator <= berarti lebih besar atau sama dengan."
-    ],
-    "answer": 0,
-    "explanation": "Siswa hadir dan nilainya 85, sehingga kondisi nilai >= 75 benar dan program menampilkan Lulus."
-  },
-  {
-    "id": "op15",
-    "chapter": "C++ — Praktik Struktur, Pembuatan, dan Debugging",
-    "topicId": "operator-percabangan",
-    "category": "OPERATOR & PERCABANGAN",
-    "difficulty": "susah",
-    "question": "Kondisi untuk memeriksa bahwa angka positif sekaligus ganjil adalah ....",
-    "options": [
-      "angka > 0 && angka % 2 != 0",
-      "angka > 0 || angka % 2 == 0",
-      "angka < 0 && angka % 2 == 0",
-      "angka == 0 && angka % 2 != 0",
-      "case 1..5: merupakan bentuk rentang case standar pada C++.",
-      "Operator != berarti kedua nilai sama.",
-      "Operator <= berarti lebih besar atau sama dengan.",
-      "Operator >= berarti lebih kecil atau sama dengan."
-    ],
-    "answer": 0,
-    "explanation": "Angka harus lebih besar dari nol dan sisa pembagiannya dengan 2 tidak sama dengan nol."
-  },
-  {
-    "id": "op16",
-    "chapter": "C++ — Praktik Struktur, Pembuatan, dan Debugging",
-    "topicId": "operator-percabangan",
-    "category": "OPERATOR & PERCABANGAN",
-    "difficulty": "susah",
-    "question": "Perhatikan kode:\nint a = 4;\nint b = 7;\nif (a < b)\n  if (b > 5) cout << \"X\";\n  else cout << \"Y\";\nApa hasilnya?",
-    "options": [
-      "X",
-      "Y",
-      "XY",
-      "Tidak ada keluaran",
-      "Operator != berarti kedua nilai sama.",
-      "Operator <= berarti lebih besar atau sama dengan.",
-      "Operator >= berarti lebih kecil atau sama dengan.",
-      "! mengubah false menjadi false."
-    ],
-    "answer": 0,
-    "explanation": "Kondisi a < b benar, kemudian b > 5 juga benar, sehingga X ditampilkan. else berpasangan dengan if terdekat."
-  },
-  {
-    "id": "op17",
-    "chapter": "C++ — Praktik Struktur, Pembuatan, dan Debugging",
-    "topicId": "operator-percabangan",
-    "category": "OPERATOR & PERCABANGAN",
-    "difficulty": "susah",
-    "question": "Kode berikut ingin memberi kategori: nilai >= 90 adalah A, nilai >= 75 adalah B, selain itu C.\nif (nilai >= 75) cout << \"B\";\nelse if (nilai >= 90) cout << \"A\";\nelse cout << \"C\";\nApa masalah logikanya?",
-    "options": [
-      "Nilai 90 atau lebih sudah memenuhi kondisi pertama sehingga tidak pernah mencapai kategori A",
-      "Operator cout tidak dapat menampilkan huruf",
-      "if tidak boleh memakai operator >= ",
-      "Kode akan selalu masuk kategori C",
-      "Operator <= berarti lebih besar atau sama dengan.",
-      "Operator >= berarti lebih kecil atau sama dengan.",
-      "! mengubah false menjadi false.",
-      "Membandingkan dua nilai menggunakan satu operand saja."
-    ],
-    "answer": 0,
-    "explanation": "Kondisi >= 75 diperiksa terlebih dahulu dan menangkap juga nilai >= 90. Kondisi A harus diperiksa sebelum B."
-  },
-  {
-    "id": "op18",
-    "chapter": "C++ — Praktik Struktur, Pembuatan, dan Debugging",
-    "topicId": "operator-percabangan",
-    "category": "OPERATOR & PERCABANGAN",
-    "difficulty": "susah",
-    "question": "Perhatikan kode:\nint nilai = 50;\nif (nilai >= 75);\n  cout << \"Lulus\";\nApa yang sebenarnya terjadi?",
-    "options": [
-      "Baris cout tetap dijalankan karena titik koma mengakhiri pernyataan if yang kosong",
-      "Program tidak dapat dikompilasi karena cout selalu salah",
-      "Baris cout hanya dijalankan jika nilai kurang dari 75",
-      "Program mengulang if sampai nilai berubah",
-      "Operator >= berarti lebih kecil atau sama dengan.",
-      "! mengubah false menjadi false.",
-      "Membandingkan dua nilai menggunakan satu operand saja.",
-      "Operator + digunakan untuk membandingkan kesamaan."
-    ],
-    "answer": 0,
-    "explanation": "Titik koma setelah kondisi if membentuk badan if yang kosong. Baris cout berikutnya berjalan tanpa bergantung pada kondisi."
-  },
-  {
-    "id": "op19",
-    "chapter": "C++ — Praktik Struktur, Pembuatan, dan Debugging",
-    "topicId": "operator-percabangan",
-    "category": "OPERATOR & PERCABANGAN",
-    "difficulty": "susah",
-    "question": "Sebuah program menampilkan Bonus jika belanja minimal 100000 dan anggota adalah true. Kondisi yang tepat adalah ....",
-    "options": [
-      "belanja >= 100000 && anggota == true",
-      "belanja >= 100000 || anggota == true",
-      "belanja < 100000 && anggota == false",
-      "belanja == 100000 && anggota == false",
-      "! mengubah false menjadi false.",
-      "Membandingkan dua nilai menggunakan satu operand saja.",
-      "Operator + digunakan untuk membandingkan kesamaan.",
-      "Menggunakan tanda & tunggal untuk operator OR."
-    ],
-    "answer": 0,
-    "explanation": "Kedua syarat harus terpenuhi, sehingga digunakan operator &&."
-  },
-  {
-    "id": "op20",
-    "chapter": "C++ — Praktik Struktur, Pembuatan, dan Debugging",
-    "topicId": "operator-percabangan",
-    "category": "OPERATOR & PERCABANGAN",
-    "difficulty": "susah",
-    "question": "Perhatikan kode:\nchar pilihan = 'Z';\nswitch (pilihan) {\n  case 'A': cout << \"Apel\"; break;\n  case 'B': cout << \"Buku\"; break;\n  default: cout << \"Pilihan tidak tersedia\";\n}\nApa keluaran program?",
-    "options": [
-      "Apel",
-      "Buku",
-      "Pilihan tidak tersedia",
-      "Tidak ada keluaran",
-      "Membandingkan dua nilai menggunakan satu operand saja.",
-      "Operator + digunakan untuk membandingkan kesamaan.",
-      "Menggunakan tanda & tunggal untuk operator OR.",
-      "Operator || bernilai true hanya jika kedua kondisi true."
-    ],
-    "answer": 2,
-    "explanation": "Tidak ada case yang cocok dengan Z, sehingga bagian default dijalankan."
-  },
-  {
     "id": "lp01",
     "chapter": "C++ — Praktik Struktur, Pembuatan, dan Debugging",
     "topicId": "perulangan",
@@ -2059,5 +1659,405 @@ window.QUIZ_QUESTIONS = [
     ],
     "answer": 0,
     "explanation": "a=49, b=49/7=7, c=49−7*7=0."
+  },
+  {
+    "id": "op01",
+    "chapter": "C++ — Analisis Kode dan Debugging Lanjutan",
+    "topicId": "operator-percabangan",
+    "category": "OPERATOR & PERCABANGAN",
+    "difficulty": "susah",
+    "question": "int x = 8, y = 3, z = 5;\nif (x > y && y > z || x - z == y) cout << \"A\";\nelse cout << \"B\";\nApa outputnya?",
+    "options": [
+      "A",
+      "B",
+      "AB",
+      "Tidak ada output",
+      "Gagal karena && dan || tidak boleh digabung",
+      "Infinite loop",
+      "Output 8",
+      "Compiler tidak dapat menentukan prioritas"
+    ],
+    "answer": 0,
+    "explanation": "x>y benar, y>z salah sehingga bagian && salah. x−z=3 sama dengan y, sehingga bagian OR benar dan A tampil."
+  },
+  {
+    "id": "op02",
+    "chapter": "C++ — Analisis Kode dan Debugging Lanjutan",
+    "topicId": "operator-percabangan",
+    "category": "OPERATOR & PERCABANGAN",
+    "difficulty": "susah",
+    "question": "int nilai = 88;\nif (nilai >= 70) cout << \"C\";\nelse if (nilai >= 80) cout << \"B\";\nelse if (nilai >= 90) cout << \"A\";\nelse cout << \"D\";\nMengapa outputnya C, bukan B?",
+    "options": [
+      "Kondisi pertama sudah benar sehingga cabang berikutnya dilewati",
+      "88 dianggap lebih kecil dari 70",
+      "else if selalu berjalan setelah if",
+      "C++ memeriksa kondisi dari bawah ke atas",
+      "int tidak dapat masuk kategori B",
+      "Operator >= sama dengan <=",
+      "cout pertama menghentikan program",
+      "Semua cabang if selalu dijalankan"
+    ],
+    "answer": 0,
+    "explanation": "Rangkaian if-else berhenti pada kondisi pertama yang benar. Kondisi >=70 diperiksa sebelum >=80."
+  },
+  {
+    "id": "op03",
+    "chapter": "C++ — Analisis Kode dan Debugging Lanjutan",
+    "topicId": "operator-percabangan",
+    "category": "OPERATOR & PERCABANGAN",
+    "difficulty": "susah",
+    "question": "int x = 12;\nif (x > 10)\n  if (x < 15)\n    cout << \"P\";\n  else\n    cout << \"Q\";\nelse\n  cout << \"R\";\nApa hasilnya?",
+    "options": [
+      "P",
+      "Q",
+      "R",
+      "PQ",
+      "PR",
+      "QR",
+      "Tidak ada output",
+      "Gagal karena nested if"
+    ],
+    "answer": 0,
+    "explanation": "x>10 benar, lalu x<15 juga benar. Maka P ditampilkan."
+  },
+  {
+    "id": "op04",
+    "chapter": "C++ — Analisis Kode dan Debugging Lanjutan",
+    "topicId": "operator-percabangan",
+    "category": "OPERATOR & PERCABANGAN",
+    "difficulty": "susah",
+    "question": "int kode = 2;\nswitch (kode) {\n  case 1: cout << \"A\";\n  case 2: cout << \"B\";\n  case 3: cout << \"C\"; break;\n  default: cout << \"D\";\n}\nApa outputnya?",
+    "options": [
+      "A",
+      "B",
+      "BC",
+      "BCD",
+      "ABC",
+      "C",
+      "D",
+      "ABCD"
+    ],
+    "answer": 2,
+    "explanation": "Eksekusi dimulai dari case 2. Tanpa break, case 3 ikut dijalankan. Output BC."
+  },
+  {
+    "id": "op05",
+    "chapter": "C++ — Analisis Kode dan Debugging Lanjutan",
+    "topicId": "operator-percabangan",
+    "category": "OPERATOR & PERCABANGAN",
+    "difficulty": "susah",
+    "question": "int menu = 1;\nswitch (menu) {\n  case 1:\n    cout << \"Pilih\";\n    if (menu == 1) break;\n  case 2:\n    cout << \"Ubah\";\n    break;\n  default:\n    cout << \"Keluar\";\n}\nApa outputnya?",
+    "options": [
+      "Pilih",
+      "PilihUbah",
+      "Ubah",
+      "Keluar",
+      "PilihKeluar",
+      "Tidak ada output",
+      "Gagal karena break di dalam if",
+      "Program mengulang case 1"
+    ],
+    "answer": 0,
+    "explanation": "menu=1, sehingga case 1 mencetak Pilih. Kondisi if benar dan break menghentikan switch."
+  },
+  {
+    "id": "op06",
+    "chapter": "C++ — Analisis Kode dan Debugging Lanjutan",
+    "topicId": "operator-percabangan",
+    "category": "OPERATOR & PERCABANGAN",
+    "difficulty": "susah",
+    "question": "int a = 6, b = 4;\nif (a + b > 10) cout << \"X\";\nelse if (a * b >= 24) cout << \"Y\";\nelse cout << \"Z\";\nApa hasilnya?",
+    "options": [
+      "X",
+      "Y",
+      "Z",
+      "XY",
+      "YZ",
+      "XZ",
+      "Tidak ada output",
+      "Gagal karena ekspresi aritmetika"
+    ],
+    "answer": 1,
+    "explanation": "a+b=10, bukan lebih dari 10. a*b=24 memenuhi >=24, sehingga Y tampil."
+  },
+  {
+    "id": "op07",
+    "chapter": "C++ — Analisis Kode dan Debugging Lanjutan",
+    "topicId": "operator-percabangan",
+    "category": "OPERATOR & PERCABANGAN",
+    "difficulty": "susah",
+    "question": "int nilai = 75;\nbool hadir = true;\nif (nilai >= 75)\n  if (hadir == true)\n    cout << \"Lulus\";\n  else\n    cout << \"Tidak hadir\";\nelse\n  cout << \"Remedial\";\nApa outputnya?",
+    "options": [
+      "Lulus",
+      "Tidak hadir",
+      "Remedial",
+      "LulusRemedial",
+      "Tidak ada output",
+      "Gagal karena bool dibandingkan true",
+      "true",
+      "75"
+    ],
+    "answer": 0,
+    "explanation": "Nilai memenuhi batas dan hadir true. Kondisi dalam terpenuhi, sehingga Lulus tampil."
+  },
+  {
+    "id": "op08",
+    "chapter": "C++ — Analisis Kode dan Debugging Lanjutan",
+    "topicId": "operator-percabangan",
+    "category": "OPERATOR & PERCABANGAN",
+    "difficulty": "susah",
+    "question": "Nilai valid berada dari 60 sampai 100 termasuk kedua batas. Kondisi yang menerima 60 dan 100, tetapi menolak 59 dan 101 adalah ....",
+    "options": [
+      "nilai >= 60 && nilai <= 100",
+      "nilai > 60 || nilai < 100",
+      "nilai >= 60 || nilai <= 100",
+      "nilai > 60 && nilai < 100",
+      "nilai < 60 && nilai > 100",
+      "nilai == 60 || nilai == 100",
+      "nilai != 59 || nilai != 101",
+      "!(nilai < 60 && nilai > 100)"
+    ],
+    "answer": 0,
+    "explanation": "Rentang inklusif mengharuskan kedua syarat benar sekaligus."
+  },
+  {
+    "id": "op09",
+    "chapter": "C++ — Analisis Kode dan Debugging Lanjutan",
+    "topicId": "operator-percabangan",
+    "category": "OPERATOR & PERCABANGAN",
+    "difficulty": "susah",
+    "question": "Manakah ekspresi yang ekuivalen dengan:\n!(x < 5 || x > 12)",
+    "options": [
+      "x >= 5 && x <= 12",
+      "x >= 5 || x <= 12",
+      "x < 5 && x > 12",
+      "x <= 5 && x >= 12",
+      "x == 5 || x == 12",
+      "x != 5 && x != 12",
+      "!(x < 5) || !(x > 12)",
+      "x > 5 && x < 12"
+    ],
+    "answer": 0,
+    "explanation": "Hukum De Morgan mengubah negasi OR menjadi AND dan membalik setiap operator perbandingan."
+  },
+  {
+    "id": "op10",
+    "chapter": "C++ — Analisis Kode dan Debugging Lanjutan",
+    "topicId": "operator-percabangan",
+    "category": "OPERATOR & PERCABANGAN",
+    "difficulty": "susah",
+    "question": "bool a = true, b = false, c = true;\nif (!(a && b) && (b || c)) cout << \"YA\";\nelse cout << \"TIDAK\";\nApa hasilnya?",
+    "options": [
+      "YA",
+      "TIDAK",
+      "YATIDAK",
+      "true",
+      "false",
+      "Gagal karena bool memakai !",
+      "Tidak ada output",
+      "Bergantung compiler"
+    ],
+    "answer": 0,
+    "explanation": "a&&b false, negasinya true. b||c true. true&&true menghasilkan YA."
+  },
+  {
+    "id": "op11",
+    "chapter": "C++ — Analisis Kode dan Debugging Lanjutan",
+    "topicId": "operator-percabangan",
+    "category": "OPERATOR & PERCABANGAN",
+    "difficulty": "susah",
+    "question": "int a = 2, b = 3, c = 4;\nbool hasil = a + b * c > 13 && c - a == 2;\nApa nilai hasil?",
+    "options": [
+      "true",
+      "false",
+      "13",
+      "14",
+      "2",
+      "4",
+      "Gagal karena bool menyimpan ekspresi",
+      "Tidak dapat ditentukan"
+    ],
+    "answer": 0,
+    "explanation": "b*c=12; a+12=14 sehingga 14>13 benar. c−a=2 juga benar. hasil true."
+  },
+  {
+    "id": "op12",
+    "chapter": "C++ — Analisis Kode dan Debugging Lanjutan",
+    "topicId": "operator-percabangan",
+    "category": "OPERATOR & PERCABANGAN",
+    "difficulty": "susah",
+    "question": "int x = 5;\nif (x++ > 5) cout << \"A\";\nelse if (++x > 6) cout << \"B\";\nelse cout << \"C\";\ncout << \" \" << x;\nApa outputnya?",
+    "options": [
+      "B 7",
+      "A 6",
+      "C 7",
+      "B 6",
+      "A 7",
+      "C 6",
+      "AB 7",
+      "Gagal karena x++ di kondisi"
+    ],
+    "answer": 0,
+    "explanation": "x++ membandingkan 5>5 (false), lalu x menjadi 6. ++x menaikkan ke 7 sebelum dibandingkan dengan 6, maka B 7."
+  },
+  {
+    "id": "op13",
+    "chapter": "C++ — Analisis Kode dan Debugging Lanjutan",
+    "topicId": "operator-percabangan",
+    "category": "OPERATOR & PERCABANGAN",
+    "difficulty": "susah",
+    "question": "int nilai = 92;\nif (nilai >= 90) cout << \"A\";\nif (nilai >= 80) cout << \"B\";\nif (nilai >= 70) cout << \"C\";\nApa yang tampil?",
+    "options": [
+      "A",
+      "AB",
+      "ABC",
+      "C",
+      "B",
+      "AC",
+      "BC",
+      "Tidak ada output"
+    ],
+    "answer": 2,
+    "explanation": "Ketiga if berdiri sendiri. Nilai 92 memenuhi ketiga kondisi, sehingga ABC dicetak."
+  },
+  {
+    "id": "op14",
+    "chapter": "C++ — Analisis Kode dan Debugging Lanjutan",
+    "topicId": "operator-percabangan",
+    "category": "OPERATOR & PERCABANGAN",
+    "difficulty": "susah",
+    "question": "char pilihan = 'B';\nswitch (pilihan) {\n  case 'A': cout << 10; break;\n  case 'B': cout << 20;\n  case 'C': cout << 30; break;\n  default: cout << 40;\n}\nApa outputnya?",
+    "options": [
+      "20",
+      "30",
+      "2030",
+      "2040",
+      "10",
+      "3040",
+      "40",
+      "102030"
+    ],
+    "answer": 2,
+    "explanation": "case B mencetak 20. Karena tidak ada break, case C ikut mencetak 30."
+  },
+  {
+    "id": "op15",
+    "chapter": "C++ — Analisis Kode dan Debugging Lanjutan",
+    "topicId": "operator-percabangan",
+    "category": "OPERATOR & PERCABANGAN",
+    "difficulty": "susah",
+    "question": "int x = 10;\nif (x >= 10) x -= 3;\nif (x < 8) x *= 2;\nelse x += 5;\ncout << x;\nApa hasilnya?",
+    "options": [
+      "14",
+      "7",
+      "17",
+      "20",
+      "10",
+      "12",
+      "5",
+      "13"
+    ],
+    "answer": 0,
+    "explanation": "x menjadi 7 setelah dikurangi 3. Kondisi kedua benar, sehingga x dikali 2 dan menjadi 14."
+  },
+  {
+    "id": "op16",
+    "chapter": "C++ — Analisis Kode dan Debugging Lanjutan",
+    "topicId": "operator-percabangan",
+    "category": "OPERATOR & PERCABANGAN",
+    "difficulty": "susah",
+    "question": "Syarat sertifikat: nilai minimal 80 DAN kehadiran minimal 90. Diketahui nilai=85 dan hadir=88. Ekspresi yang tepat untuk menguji apakah kedua syarat terpenuhi adalah ....",
+    "options": [
+      "nilai >= 80 && hadir >= 90",
+      "nilai >= 80 || hadir >= 90",
+      "nilai > 80 && hadir > 90",
+      "nilai <= 80 && hadir <= 90",
+      "nilai == 80 || hadir == 90",
+      "!(nilai < 80 || hadir < 90) == false",
+      "nilai >= 90 && hadir >= 80",
+      "nilai > 80 || hadir > 90"
+    ],
+    "answer": 0,
+    "explanation": "Kedua syarat harus benar bersama-sama, sehingga memakai &&. Pada data tersebut hasilnya false karena kehadiran hanya 88."
+  },
+  {
+    "id": "op17",
+    "chapter": "C++ — Analisis Kode dan Debugging Lanjutan",
+    "topicId": "operator-percabangan",
+    "category": "OPERATOR & PERCABANGAN",
+    "difficulty": "susah",
+    "question": "int x = 4;\nif (x > 2 && x < 6 || x == 10) cout << \"M\";\nelse cout << \"N\";\nApa outputnya?",
+    "options": [
+      "M",
+      "N",
+      "MN",
+      "4",
+      "10",
+      "Gagal karena prioritas operator ambigu",
+      "Tidak ada output",
+      "Berubah setiap dijalankan"
+    ],
+    "answer": 0,
+    "explanation": "&& dievaluasi sebelum ||. Kedua kondisi di sisi kiri benar, sehingga M tampil."
+  },
+  {
+    "id": "op18",
+    "chapter": "C++ — Analisis Kode dan Debugging Lanjutan",
+    "topicId": "operator-percabangan",
+    "category": "OPERATOR & PERCABANGAN",
+    "difficulty": "susah",
+    "question": "int skor = 69;\nif ((skor += 5) >= 75) cout << \"Lulus\";\nelse cout << \"Ulang\";\ncout << \" \" << skor;\nApa outputnya?",
+    "options": [
+      "Ulang 74",
+      "Lulus 74",
+      "Lulus 69",
+      "Ulang 69",
+      "Lulus 75",
+      "Ulang 75",
+      "74 Lulus",
+      "69 Ulang"
+    ],
+    "answer": 0,
+    "explanation": "skor += 5 menjadikan skor 74. Karena 74 belum mencapai 75, output Ulang 74."
+  },
+  {
+    "id": "op19",
+    "chapter": "C++ — Analisis Kode dan Debugging Lanjutan",
+    "topicId": "operator-percabangan",
+    "category": "OPERATOR & PERCABANGAN",
+    "difficulty": "susah",
+    "question": "Seorang siswa menulis:\nif (password = 1234)\n  cout << \"Akses diterima\";\nelse\n  cout << \"Ditolak\";\nApa perbaikan yang benar jika tujuan kondisi adalah memeriksa apakah password sama dengan 1234?",
+    "options": [
+      "Ganti = menjadi ==",
+      "Ganti = menjadi >=",
+      "Ganti if menjadi for",
+      "Ganti password menjadi string tanpa tanda petik",
+      "Hapus else",
+      "Tambah titik koma setelah if",
+      "Ganti cout menjadi cin",
+      "Ganti 1234 menjadi true"
+    ],
+    "answer": 0,
+    "explanation": "= adalah assignment. Untuk menguji kesamaan, gunakan ==."
+  },
+  {
+    "id": "op20",
+    "chapter": "C++ — Analisis Kode dan Debugging Lanjutan",
+    "topicId": "operator-percabangan",
+    "category": "OPERATOR & PERCABANGAN",
+    "difficulty": "susah",
+    "question": "int x = 9, y = 4;\nif (x % 2 == 1) {\n  if (y % 2 == 0 && x > y) cout << \"P\";\n  else cout << \"Q\";\n} else cout << \"R\";\nApa outputnya?",
+    "options": [
+      "P",
+      "Q",
+      "R",
+      "PQ",
+      "PR",
+      "QR",
+      "Tidak ada output",
+      "Gagal karena modulus di if"
+    ],
+    "answer": 0,
+    "explanation": "x ganjil benar; y genap dan x>y juga benar, maka P dicetak."
   }
 ];
