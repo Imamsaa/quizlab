@@ -875,3 +875,76 @@ button:focus-visible, input:focus-visible, select:focus-visible {
   .review-status { margin-left: 41px; }
   .review-content { padding: 0 12px 13px; }
 }
+
+
+/* Scheduled opening notice for the C++ examination. */
+.opening-notice {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 19px 22px;
+  border-color: #cbdfea;
+  background: linear-gradient(110deg, #edf6fc 0%, #ffffff 78%);
+}
+.opening-notice-copy { min-width: 0; }
+.opening-notice-kicker {
+  margin: 0 0 6px;
+  color: #2d719d;
+  font-size: 9px;
+  font-weight: 850;
+  letter-spacing: 1.1px;
+}
+.opening-notice h2 {
+  margin: 0;
+  color: #26394d;
+  font-size: 19px;
+  font-weight: 850;
+}
+.opening-notice-copy > p:not(.opening-notice-kicker) {
+  margin: 7px 0 0;
+  color: #617588;
+  font-size: 12px;
+  line-height: 1.6;
+}
+.opening-notice-copy strong { color: #245a7f; }
+.opening-notice-note { color: #8293a2 !important; font-size: 10px !important; }
+.opening-countdown {
+  display: grid;
+  width: min(100%, 390px);
+  flex: 0 0 auto;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 7px;
+}
+.opening-countdown-unit {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  padding: 9px 5px 8px;
+  border: 1px solid #dce8ef;
+  border-radius: 8px;
+  background: rgba(255,255,255,.92);
+}
+.opening-countdown-unit strong {
+  color: #234f6d;
+  font-size: 23px;
+  font-weight: 850;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.1;
+}
+.opening-countdown-unit span {
+  color: #7890a2;
+  font-size: 8px;
+  font-weight: 850;
+  letter-spacing: .6px;
+  text-transform: uppercase;
+}
+@media (max-width: 680px) {
+  .opening-notice { align-items: stretch; flex-direction: column; gap: 14px; padding: 16px; }
+  .opening-countdown { width: 100%; }
+  .opening-notice h2 { font-size: 17px; }
+  .opening-countdown-unit strong { font-size: 21px; }
+}
