@@ -11,7 +11,6 @@ window.QUIZ_CONFIG = {
   "description": "Asesmen dasar pemrograman C++: program dasar, variabel dan operator, percabangan, serta perulangan.",
   "questionsPerSession": 50,
   "sessionDurationMinutes": 45,
-  "deadlineISO": "2026-11-17T14:50:00+07:00",
   "googleAppsScriptUrl": "https://script.google.com/macros/s/AKfycbzRAqVPOOe982Rozm6K--1n2ZvKUqx5gYnVYjqs-zFtvYrgVvWMzNDNn1NHO1UAKTll/exec",
   "shuffleQuestions": true,
   "shuffleOptions": true,
