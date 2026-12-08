@@ -796,3 +796,82 @@ button:focus-visible, input:focus-visible, select:focus-visible {
 .review-status {
   white-space: nowrap;
 }
+
+
+/* Result review cards: keep answer explanations readable after submission. */
+.review-item {
+  overflow: hidden;
+  border: 1px solid #dce4ee;
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: 0 2px 8px rgba(27, 45, 70, .04);
+}
+.review-item > summary {
+  display: flex;
+  align-items: flex-start;
+  gap: 11px;
+  padding: 14px 16px;
+  cursor: pointer;
+  list-style: none;
+}
+.review-item > summary::-webkit-details-marker { display: none; }
+.review-index {
+  display: inline-grid;
+  width: 30px;
+  height: 30px;
+  flex: 0 0 30px;
+  place-items: center;
+  border-radius: 9px;
+  background: #edf3fa;
+  color: #405875;
+  font-size: 11px;
+  font-weight: 800;
+}
+.review-question {
+  min-width: 0;
+  flex: 1;
+  color: #24364d;
+  font-size: 13px;
+  line-height: 1.65;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.review-status {
+  flex: 0 0 auto;
+  padding: 4px 7px;
+  border-radius: 99px;
+  font-size: 9px;
+  font-weight: 850;
+}
+.review-status.good { background: #eaf8f0; color: #19734b; }
+.review-status.bad { background: #fff0ee; color: #a34236; }
+.review-content {
+  padding: 0 16px 16px 57px;
+  color: #40516a;
+  font-size: 13px;
+  line-height: 1.7;
+}
+.review-answer {
+  margin: 0;
+  padding: 12px 14px;
+  border: 1px solid #e5ebf3;
+  border-radius: 9px;
+  background: #f7f9fc;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.review-explanation {
+  margin: 10px 0 0;
+  padding: 12px 14px;
+  border-left: 3px solid #4387cc;
+  border-radius: 0 8px 8px 0;
+  background: #f0f6fd;
+  color: #344b68;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+@media (max-width: 620px) {
+  .review-item > summary { flex-wrap: wrap; padding: 12px; }
+  .review-status { margin-left: 41px; }
+  .review-content { padding: 0 12px 13px; }
+}
