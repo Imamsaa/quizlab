@@ -63,6 +63,137 @@
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
 
+
+  const CPP_CODE_LINE_PATTERNS = [
+    /^(?:(?:std::)?(?:int|double|float|char|bool|string|long|short|unsigned|auto)\\b|using\\s+namespace\\b|#include\\b)/,
+    /^(?:if\\b|else\\b|for\\b|while\\b|do\\b|switch\\b|case\\b|default\\b|return\\b|break\\b|continue\\b)/,
+    /^(?:(?:std::)?(?:cout|cin)\\b|endl\\b)/,
+    /^[A-Za-z_]\\w*\\s*(?:=|\\+=|-=|\\*=|\\/=|\\+\\+|--|<<|>>)/,
+    /^(?:[{}]|}\\s*else\\b|\\/\\/)/
+  ];
+
+  function isCppCodeLine(line) {
+    const trimmed = line.trim();
+    return Boolean(trimmed) && CPP_CODE_LINE_PATTERNS.some((pattern) => pattern.test(trimmed));
+  }
+
+  function splitQuestionSegments(questionText) {
+    const segments = [];
+    String(questionText).split('\\n').forEach((line) => {
+      const type = isCppCodeLine(line) ? 'code' : 'text';
+      const last = segments[segments.length - 1];
+      if (last && last.type === type) {
+        last.lines.push(line);
+      } else {
+        segments.push({ type, lines: [line] });
+      }
+    });
+
+    return segments
+      .map((segment) => ({ type: segment.type, content: segment.lines.join('\\n') }))
+      .filter((segment) => segment.content.trim());
+  }
+
+  function appendHighlightedCodeLine(target, line) {
+    const tokenPattern = /(#include\\s*<[^>]+>|\\/\\/.*|"(?:\\\\.|[^"\\\\])*"|'(?:\\\\.|[^'\\\\])*'|\\b(?:int|double|float|char|bool|string|long|short|unsigned|auto|void|if|else|for|while|do|switch|case|default|return|break|continue|using|namespace|true|false)\\b|\\b(?:std|cout|cin|endl)\\b|\\b\\d+(?:\\.\\d+)?\\b|==|!=|<=|>=|&&|\\|\\||\\+\\+|--|<<|>>|[{}()[\\];,.])/g;
+    let cursor = 0;
+    let match;
+
+    while ((match = tokenPattern.exec(line)) !== null) {
+      if (match.index > cursor) {
+        target.appendChild(document.createTextNode(line.slice(cursor, match.index)));
+      }
+
+      const token = match[0];
+      const span = document.createElement('span');
+      let className = 'cpp-token-operator';
+      if (token.startsWith('//')) className = 'cpp-token-comment';
+      else if (token.startsWith('#include')) className = 'cpp-token-preprocessor';
+      else if (token.startsWith('"') || token.startsWith("'")) className = 'cpp-token-string';
+      else if (/^\\d/.test(token)) className = 'cpp-token-number';
+      else if (/^(?:std|cout|cin|endl)$/.test(token)) className = 'cpp-token-builtin';
+      else if (/^(?:int|double|float|char|bool|string|long|short|unsigned|auto|void|if|else|for|while|do|switch|case|default|return|break|continue|using|namespace|true|false)$/.test(token)) className = 'cpp-token-keyword';
+
+      span.className = className;
+      span.textContent = token;
+      target.appendChild(span);
+      cursor = tokenPattern.lastIndex;
+    }
+
+    if (cursor < line.length) {
+      target.appendChild(document.createTextNode(line.slice(cursor)));
+    }
+  }
+
+  function createQuestionCodeEditor(source) {
+    const editor = document.createElement('section');
+    editor.className = 'question-code-editor';
+    editor.setAttribute('aria-label', 'Potongan kode C++');
+
+    const toolbar = document.createElement('div');
+    toolbar.className = 'question-code-toolbar';
+
+    const dots = document.createElement('span');
+    dots.className = 'question-code-dots';
+    dots.setAttribute('aria-hidden', 'true');
+    ['dot-red', 'dot-yellow', 'dot-green'].forEach((dotClass) => {
+      const dot = document.createElement('span');
+      dot.className = dotClass;
+      dots.appendChild(dot);
+    });
+
+    const filename = document.createElement('span');
+    filename.className = 'question-code-filename';
+    filename.textContent = 'main.cpp';
+
+    const readonly = document.createElement('span');
+    readonly.className = 'question-code-readonly';
+    readonly.textContent = 'READ ONLY';
+
+    toolbar.append(dots, filename, readonly);
+
+    const body = document.createElement('div');
+    body.className = 'question-code-body';
+    const lines = String(source).split('\\n');
+
+    lines.forEach((line, index) => {
+      const row = document.createElement('div');
+      row.className = 'question-code-line';
+
+      const number = document.createElement('span');
+      number.className = 'question-code-number';
+      number.setAttribute('aria-hidden', 'true');
+      number.textContent = String(index + 1);
+
+      const code = document.createElement('code');
+      code.className = 'question-code-source';
+      appendHighlightedCodeLine(code, line);
+
+      row.append(number, code);
+      body.appendChild(row);
+    });
+
+    editor.append(toolbar, body);
+    return editor;
+  }
+
+  function renderQuestionContent(questionText) {
+    const container = $('question-text');
+    container.replaceChildren();
+
+    splitQuestionSegments(questionText).forEach((segment) => {
+      if (segment.type === 'code') {
+        container.appendChild(createQuestionCodeEditor(segment.content));
+        return;
+      }
+
+      const paragraph = document.createElement('p');
+      paragraph.className = 'question-prompt';
+      paragraph.textContent = segment.content;
+      container.appendChild(paragraph);
+    });
+  }
+
   function formatTime(totalSeconds) {
     const safe = Math.max(0, totalSeconds);
     const minutes = Math.floor(safe / 60).toString().padStart(2, '0');
@@ -520,7 +651,7 @@
     $('progress-fill').style.width = progress + '%';
     $('question-number').textContent = 'Soal nomor ' + current;
     $('question-category').textContent = question.category || 'KUIS';
-    $('question-text').textContent = question.question;
+    renderQuestionContent(question.question);
     $('question-text').style.fontSize = state.questionFontSize + 'px';
 
     const contextPanel = $('question-context');
