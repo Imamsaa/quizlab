@@ -461,406 +461,6 @@ window.QUIZ_QUESTIONS = [
     "explanation": "Deklarasi nilai dan return 0 wajib diakhiri titik koma. std::cout sudah benar."
   },
   {
-    "id": "db01",
-    "chapter": "C++ — Praktik Struktur, Pembuatan, dan Debugging",
-    "topicId": "debugging",
-    "category": "DEBUGGING KODE",
-    "difficulty": "susah",
-    "question": "Program berikut mengalami error:\nint nilai = 90\ncout << nilai;\nApa perbaikan paling tepat?",
-    "options": [
-      "Menambahkan titik koma setelah 90",
-      "Mengganti cout menjadi cin",
-      "Menghapus variabel nilai",
-      "Menambahkan tanda // di depan cout",
-      "Menghapus semua titik koma dari program.",
-      "Mengganti seluruh operator pembanding dengan operator assignment.",
-      "Memindahkan semua deklarasi variabel ke luar main tanpa alasan.",
-      "Menghapus seluruh kurung kurawal agar blok otomatis tertutup."
-    ],
-    "answer": 0,
-    "explanation": "Deklarasi int nilai = 90 harus diakhiri dengan titik koma."
-  },
-  {
-    "id": "db02",
-    "chapter": "C++ — Praktik Struktur, Pembuatan, dan Debugging",
-    "topicId": "debugging",
-    "category": "DEBUGGING KODE",
-    "difficulty": "susah",
-    "question": "Perhatikan kode:\nint jumlah = 5;\ncout << jmlah;\nMengapa compiler melaporkan nama yang tidak dikenal?",
-    "options": [
-      "Karena variabel ditulis jmlah, padahal dideklarasikan sebagai jumlah",
-      "Karena cout hanya untuk string",
-      "Karena angka 5 tidak boleh disimpan",
-      "Karena variabel harus selalu bernama angka",
-      "Mengganti seluruh operator pembanding dengan operator assignment.",
-      "Memindahkan semua deklarasi variabel ke luar main tanpa alasan.",
-      "Menghapus seluruh kurung kurawal agar blok otomatis tertutup.",
-      "Menambahkan titik koma setelah setiap if tanpa memeriksa strukturnya."
-    ],
-    "answer": 0,
-    "explanation": "Nama identifier harus konsisten. jmlah berbeda dari jumlah."
-  },
-  {
-    "id": "db03",
-    "chapter": "C++ — Praktik Struktur, Pembuatan, dan Debugging",
-    "topicId": "debugging",
-    "category": "DEBUGGING KODE",
-    "difficulty": "susah",
-    "question": "Program memakai cout tetapi tidak memiliki deklarasi header. Baris yang perlu ditambahkan di bagian atas adalah ....",
-    "options": [
-      "#include <iostream>",
-      "#include <picture>",
-      "#include <keyboard>",
-      "#include <website>",
-      "Memindahkan semua deklarasi variabel ke luar main tanpa alasan.",
-      "Menghapus seluruh kurung kurawal agar blok otomatis tertutup.",
-      "Menambahkan titik koma setelah setiap if tanpa memeriksa strukturnya.",
-      "Mengganti semua cin menjadi cout pada setiap input."
-    ],
-    "answer": 0,
-    "explanation": "Header iostream menyediakan fasilitas input dan output seperti cin dan cout."
-  },
-  {
-    "id": "db04",
-    "chapter": "C++ — Praktik Struktur, Pembuatan, dan Debugging",
-    "topicId": "debugging",
-    "category": "DEBUGGING KODE",
-    "difficulty": "susah",
-    "question": "Program tidak menggunakan using namespace std;. Manakah perbaikan untuk baris cout << \"Halo\";?",
-    "options": [
-      "std::cout << \"Halo\";",
-      "cout::std << \"Halo\";",
-      "iostream::cout >> \"Halo\";",
-      "system cout \"Halo\";",
-      "Menghapus seluruh kurung kurawal agar blok otomatis tertutup.",
-      "Menambahkan titik koma setelah setiap if tanpa memeriksa strukturnya.",
-      "Mengganti semua cin menjadi cout pada setiap input.",
-      "Mengubah semua nama variabel menjadi huruf besar tanpa memperbarui penggunaannya."
-    ],
-    "answer": 0,
-    "explanation": "Tanpa using namespace std, tulis cout dengan namespace lengkap std::cout."
-  },
-  {
-    "id": "db05",
-    "chapter": "C++ — Praktik Struktur, Pembuatan, dan Debugging",
-    "topicId": "debugging",
-    "category": "DEBUGGING KODE",
-    "difficulty": "susah",
-    "question": "Perhatikan kode:\nint angka;\ncin << angka;\nApa perbaikan yang benar untuk menerima input ke angka?",
-    "options": [
-      "cin >> angka;",
-      "cin == angka;",
-      "cout >> angka;",
-      "cout << angka;",
-      "Menambahkan titik koma setelah setiap if tanpa memeriksa strukturnya.",
-      "Mengganti semua cin menjadi cout pada setiap input.",
-      "Mengubah semua nama variabel menjadi huruf besar tanpa memperbarui penggunaannya.",
-      "Menghapus pembaruan variabel penghitung dari while."
-    ],
-    "answer": 0,
-    "explanation": "Operator >> digunakan bersama cin untuk membaca nilai dari input."
-  },
-  {
-    "id": "db06",
-    "chapter": "C++ — Praktik Struktur, Pembuatan, dan Debugging",
-    "topicId": "debugging",
-    "category": "DEBUGGING KODE",
-    "difficulty": "susah",
-    "question": "Kode ini seharusnya menampilkan Lulus jika nilai sama dengan 75.\nif (nilai = 75) cout << \"Lulus\";\nApa perbaikan logikanya?",
-    "options": [
-      "Mengganti = menjadi == pada kondisi if",
-      "Mengganti if menjadi for",
-      "Mengganti cout menjadi cin",
-      "Menghapus variabel nilai",
-      "Mengganti semua cin menjadi cout pada setiap input.",
-      "Mengubah semua nama variabel menjadi huruf besar tanpa memperbarui penggunaannya.",
-      "Menghapus pembaruan variabel penghitung dari while.",
-      "Mengganti && dengan || saat kedua syarat harus terpenuhi."
-    ],
-    "answer": 0,
-    "explanation": "Tanda = melakukan assignment. Untuk membandingkan nilai, gunakan ==."
-  },
-  {
-    "id": "db07",
-    "chapter": "C++ — Praktik Struktur, Pembuatan, dan Debugging",
-    "topicId": "debugging",
-    "category": "DEBUGGING KODE",
-    "difficulty": "susah",
-    "question": "Program ingin menghitung jumlah dua angka, tetapi hasil selalu berisi angka kedua saja.\nint total = 0;\ntotal = angka1;\ntotal = angka2;\nApa perbaikan agar keduanya dijumlahkan?",
-    "options": [
-      "total = angka1 + angka2;",
-      "total = angka1 * angka2;",
-      "total = angka1 - angka2;",
-      "total == angka1 + angka2;",
-      "Mengubah semua nama variabel menjadi huruf besar tanpa memperbarui penggunaannya.",
-      "Menghapus pembaruan variabel penghitung dari while.",
-      "Mengganti && dengan || saat kedua syarat harus terpenuhi.",
-      "Membalik kondisi if tanpa menyesuaikan isi else."
-    ],
-    "answer": 0,
-    "explanation": "Pernyataan total = angka2 menimpa nilai sebelumnya. Gunakan penjumlahan kedua variabel dalam satu ekspresi."
-  },
-  {
-    "id": "db08",
-    "chapter": "C++ — Praktik Struktur, Pembuatan, dan Debugging",
-    "topicId": "debugging",
-    "category": "DEBUGGING KODE",
-    "difficulty": "susah",
-    "question": "Program menghitung rata-rata:\nint a = 5, b = 6;\ndouble rata = (a + b) / 2;\nMengapa hasilnya dapat menjadi 5.0, bukan 5.5?",
-    "options": [
-      "Pembagian dilakukan sebagai integer karena kedua operand bertipe int",
-      "double tidak mendukung pecahan",
-      "Operator + menghapus nilai pecahan",
-      "Variabel a dan b harus bertipe string",
-      "Menghapus pembaruan variabel penghitung dari while.",
-      "Mengganti && dengan || saat kedua syarat harus terpenuhi.",
-      "Membalik kondisi if tanpa menyesuaikan isi else.",
-      "Menambahkan break di luar switch atau perulangan."
-    ],
-    "answer": 0,
-    "explanation": "Ekspresi int dibagi int menghasilkan pembagian integer. Ubah salah satu operand menjadi pecahan, misalnya / 2.0."
-  },
-  {
-    "id": "db09",
-    "chapter": "C++ — Praktik Struktur, Pembuatan, dan Debugging",
-    "topicId": "debugging",
-    "category": "DEBUGGING KODE",
-    "difficulty": "susah",
-    "question": "Program ingin mencetak angka 1 sampai 5, tetapi angka 5 tidak muncul.\nfor (int i = 1; i < 5; i++) cout << i;\nApa perbaikannya?",
-    "options": [
-      "Mengubah kondisi menjadi i <= 5",
-      "Mengubah i++ menjadi i--",
-      "Mengubah i = 1 menjadi i = 5",
-      "Menghapus kondisi for",
-      "Mengganti && dengan || saat kedua syarat harus terpenuhi.",
-      "Membalik kondisi if tanpa menyesuaikan isi else.",
-      "Menambahkan break di luar switch atau perulangan.",
-      "Menggunakan return sebelum baris program yang masih perlu dijalankan."
-    ],
-    "answer": 0,
-    "explanation": "Operator < menghentikan loop sebelum i mencapai 5. Gunakan <= agar angka 5 ikut dicetak."
-  },
-  {
-    "id": "db10",
-    "chapter": "C++ — Praktik Struktur, Pembuatan, dan Debugging",
-    "topicId": "debugging",
-    "category": "DEBUGGING KODE",
-    "difficulty": "susah",
-    "question": "Mengapa kode berikut bisa menjadi infinite loop?\nint i = 0;\nwhile (i < 3) {\n  cout << i;\n}",
-    "options": [
-      "Nilai i tidak pernah diperbarui di dalam perulangan",
-      "while harus selalu memakai i--",
-      "cout tidak boleh ada di while",
-      "Kondisi i < 3 selalu salah",
-      "Membalik kondisi if tanpa menyesuaikan isi else.",
-      "Menambahkan break di luar switch atau perulangan.",
-      "Menggunakan return sebelum baris program yang masih perlu dijalankan.",
-      "Menambahkan kurung buka tanpa kurung tutup pasangannya."
-    ],
-    "answer": 0,
-    "explanation": "Karena i tetap 0, kondisi i < 3 selalu benar. Tambahkan i++ di dalam loop."
-  },
-  {
-    "id": "db11",
-    "chapter": "C++ — Praktik Struktur, Pembuatan, dan Debugging",
-    "topicId": "debugging",
-    "category": "DEBUGGING KODE",
-    "difficulty": "susah",
-    "question": "Perhatikan kode:\nint nilai = 50;\nif (nilai >= 75);\n  cout << \"Lulus\";\nMengapa Lulus tetap tercetak?",
-    "options": [
-      "Titik koma setelah if membuat badan if kosong, sehingga cout berjalan terpisah",
-      "Nilai 50 lebih besar dari 75",
-      "cout otomatis mengubah nilai",
-      "Compiler mengabaikan semua kondisi",
-      "Menambahkan break di luar switch atau perulangan.",
-      "Menggunakan return sebelum baris program yang masih perlu dijalankan.",
-      "Menambahkan kurung buka tanpa kurung tutup pasangannya.",
-      "Menempatkan else sebelum if."
-    ],
-    "answer": 0,
-    "explanation": "Hapus titik koma setelah kondisi if agar cout menjadi perintah yang dikendalikan oleh kondisi."
-  },
-  {
-    "id": "db12",
-    "chapter": "C++ — Praktik Struktur, Pembuatan, dan Debugging",
-    "topicId": "debugging",
-    "category": "DEBUGGING KODE",
-    "difficulty": "susah",
-    "question": "Kode berikut tidak memiliki pasangan kurung kurawal yang benar:\nint main() {\n  if (true) {\n    cout << \"OK\";\n  return 0;\n}\nApa perbaikannya?",
-    "options": [
-      "Menambahkan } sebelum return 0 untuk menutup blok if",
-      "Menghapus int main()",
-      "Mengganti true menjadi 1.5",
-      "Menambahkan #include di akhir program",
-      "Menggunakan return sebelum baris program yang masih perlu dijalankan.",
-      "Menambahkan kurung buka tanpa kurung tutup pasangannya.",
-      "Menempatkan else sebelum if.",
-      "Menghapus header iostream walaupun program menggunakan cout."
-    ],
-    "answer": 0,
-    "explanation": "Blok if harus ditutup terlebih dahulu sebelum fungsi main dilanjutkan ke return 0."
-  },
-  {
-    "id": "db13",
-    "chapter": "C++ — Praktik Struktur, Pembuatan, dan Debugging",
-    "topicId": "debugging",
-    "category": "DEBUGGING KODE",
-    "difficulty": "susah",
-    "question": "Program menu menampilkan dua pilihan sekaligus padahal hanya satu yang dipilih. Penyebab paling mungkin pada switch adalah ....",
-    "options": [
-      "break tidak ditulis pada akhir case",
-      "case menggunakan angka",
-      "default diletakkan setelah case",
-      "switch menggunakan variabel int",
-      "Menambahkan kurung buka tanpa kurung tutup pasangannya.",
-      "Menempatkan else sebelum if.",
-      "Menghapus header iostream walaupun program menggunakan cout.",
-      "Mengubah string menjadi int untuk menyimpan teks."
-    ],
-    "answer": 0,
-    "explanation": "Tanpa break, eksekusi dapat berlanjut ke case berikutnya (fall-through)."
-  },
-  {
-    "id": "db14",
-    "chapter": "C++ — Praktik Struktur, Pembuatan, dan Debugging",
-    "topicId": "debugging",
-    "category": "DEBUGGING KODE",
-    "difficulty": "susah",
-    "question": "Program ingin mencetak angka dari 1 sampai 5, tetapi kondisi awalnya salah:\nint i = 1;\nwhile (i > 5) {\n  cout << i;\n  i++;\n}\nApa perbaikan kondisinya?",
-    "options": [
-      "i <= 5",
-      "i < 0",
-      "i == 0",
-      "i >= 10",
-      "Menempatkan else sebelum if.",
-      "Menghapus header iostream walaupun program menggunakan cout.",
-      "Mengubah string menjadi int untuk menyimpan teks.",
-      "Mengganti operator >> pada cin menjadi <<."
-    ],
-    "answer": 0,
-    "explanation": "Karena i dimulai dari 1, kondisi i > 5 langsung false. Gunakan i <= 5 untuk mengulang sampai 5."
-  },
-  {
-    "id": "db15",
-    "chapter": "C++ — Praktik Struktur, Pembuatan, dan Debugging",
-    "topicId": "debugging",
-    "category": "DEBUGGING KODE",
-    "difficulty": "susah",
-    "question": "Kamu ingin menyimpan teks Halo ke variabel string. Penulisan yang paling tepat adalah ....",
-    "options": [
-      "string pesan = \"Halo\";",
-      "string pesan = 'Halo';",
-      "char pesan = \"Halo\";",
-      "int pesan = \"Halo\";",
-      "Menghapus header iostream walaupun program menggunakan cout.",
-      "Mengubah string menjadi int untuk menyimpan teks.",
-      "Mengganti operator >> pada cin menjadi <<.",
-      "Menghapus titik koma pada deklarasi variabel."
-    ],
-    "answer": 0,
-    "explanation": "String menyimpan teks dan menggunakan tanda petik ganda. Tanda petik tunggal digunakan untuk satu karakter char."
-  },
-  {
-    "id": "db16",
-    "chapter": "C++ — Praktik Struktur, Pembuatan, dan Debugging",
-    "topicId": "debugging",
-    "category": "DEBUGGING KODE",
-    "difficulty": "susah",
-    "question": "Perhatikan kode:\nint main() {\n  int nilai = 80;\n  if (nilai >= 75) {\n    cout << \"Lulus\";\n  }\n  cout << nilai;\n}\nApa yang perlu ditambahkan agar fungsi main ditutup dengan rapi dan mengembalikan status sukses?",
-    "options": [
-      "return 0; sebelum kurung kurawal penutup fungsi",
-      "return 0; sebelum int nilai",
-      "break; setelah cout << nilai",
-      "continue; setelah if",
-      "Mengubah string menjadi int untuk menyimpan teks.",
-      "Mengganti operator >> pada cin menjadi <<.",
-      "Menghapus titik koma pada deklarasi variabel.",
-      "Menghapus kurung kurawal penutup dari fungsi main."
-    ],
-    "answer": 0,
-    "explanation": "return 0 diletakkan di akhir fungsi main, setelah pernyataan lain dan sebelum kurung kurawal penutup."
-  },
-  {
-    "id": "db17",
-    "chapter": "C++ — Praktik Struktur, Pembuatan, dan Debugging",
-    "topicId": "debugging",
-    "category": "DEBUGGING KODE",
-    "difficulty": "susah",
-    "question": "Perhatikan kode:\nint main() {\n  if (true) {\n    int skor = 90;\n  }\n  cout << skor;\n  return 0;\n}\nMengapa baris cout << skor; menyebabkan error?",
-    "options": [
-      "Variabel skor hanya berlaku di dalam blok if tempat variabel itu dideklarasikan",
-      "Variabel int tidak dapat ditampilkan",
-      "cout hanya dapat menampilkan variabel global",
-      "if tidak boleh memiliki variabel",
-      "Mengganti operator >> pada cin menjadi <<.",
-      "Menghapus titik koma pada deklarasi variabel.",
-      "Menghapus kurung kurawal penutup dari fungsi main.",
-      "Menambahkan titik koma setelah for sebelum blok yang harus diulang."
-    ],
-    "answer": 0,
-    "explanation": "Cakupan variabel lokal berakhir pada kurung kurawal blok tempat variabel dideklarasikan. Deklarasikan skor sebelum blok jika perlu digunakan sesudahnya."
-  },
-  {
-    "id": "db18",
-    "chapter": "C++ — Praktik Struktur, Pembuatan, dan Debugging",
-    "topicId": "debugging",
-    "category": "DEBUGGING KODE",
-    "difficulty": "susah",
-    "question": "Program ingin memeriksa apakah x berada di antara 5 dan 10. Kode yang salah adalah:\nif (x >= 5 || x <= 10) cout << \"Masuk\";\nMengapa kondisi tersebut salah untuk rentang?",
-    "options": [
-      "Operator || membuat hampir semua nilai memenuhi salah satu sisi; gunakan &&",
-      "Operator >= tidak dapat dipakai dalam if",
-      "cout harus berada sebelum if",
-      "x harus bertipe string",
-      "Menghapus titik koma pada deklarasi variabel.",
-      "Menghapus kurung kurawal penutup dari fungsi main.",
-      "Menambahkan titik koma setelah for sebelum blok yang harus diulang.",
-      "Mengganti == dengan = pada perbandingan."
-    ],
-    "answer": 0,
-    "explanation": "Untuk rentang 5 sampai 10 kedua syarat harus benar bersamaan, sehingga gunakan &&, bukan ||."
-  },
-  {
-    "id": "db19",
-    "chapter": "C++ — Praktik Struktur, Pembuatan, dan Debugging",
-    "topicId": "debugging",
-    "category": "DEBUGGING KODE",
-    "difficulty": "susah",
-    "question": "Perhatikan kode:\nint x = 4;\ncout; << x;\nApa perbaikan sintaksnya?",
-    "options": [
-      "cout << x;",
-      "cout >> x;",
-      "cin << x;",
-      "cout == x;",
-      "Menghapus kurung kurawal penutup dari fungsi main.",
-      "Menambahkan titik koma setelah for sebelum blok yang harus diulang.",
-      "Mengganti == dengan = pada perbandingan.",
-      "Menghapus seluruh deklarasi variabel yang digunakan."
-    ],
-    "answer": 0,
-    "explanation": "Tanda titik koma mengakhiri pernyataan. Dalam perintah output, cout dan << harus berada dalam satu pernyataan."
-  },
-  {
-    "id": "db20",
-    "chapter": "C++ — Praktik Struktur, Pembuatan, dan Debugging",
-    "topicId": "debugging",
-    "category": "DEBUGGING KODE",
-    "difficulty": "susah",
-    "question": "Perhatikan kode:\nfor (int i = 1; i <= 3; i++)\n  cout << \"A\";\n  cout << \"B\";\nProgram ingin mencetak AB sebanyak tiga kali (ABABAB). Apa perbaikannya?",
-    "options": [
-      "Menambahkan kurung kurawal agar kedua cout menjadi isi perulangan",
-      "Menghapus i++",
-      "Mengganti for menjadi switch",
-      "Menghapus cout << \"A\";",
-      "Menambahkan titik koma setelah for sebelum blok yang harus diulang.",
-      "Mengganti == dengan = pada perbandingan.",
-      "Menghapus seluruh deklarasi variabel yang digunakan.",
-      "Memindahkan cout ke luar fungsi main."
-    ],
-    "answer": 0,
-    "explanation": "Tanpa kurung kurawal, hanya cout << \"A\"; yang menjadi badan for. Perintah cout << \"B\"; berjalan sekali setelah loop selesai. Bungkus kedua perintah dalam { }."
-  },
-  {
     "id": "io01",
     "chapter": "C++ — Analisis Kode dan Debugging Lanjutan",
     "topicId": "input-output",
@@ -2059,5 +1659,405 @@ window.QUIZ_QUESTIONS = [
     ],
     "answer": 0,
     "explanation": "Agar bilangan ganjil dijumlahkan, loop harus melewati bilangan genap. Kondisi continue harus benar saat i%2==0."
+  },
+  {
+    "id": "db01",
+    "chapter": "C++ — Analisis Kode dan Debugging Lanjutan",
+    "topicId": "debugging",
+    "category": "DEBUGGING KODE",
+    "difficulty": "susah",
+    "question": "Program dimaksudkan menghitung luas persegi panjang:\nint panjang = 8;\nint lebar = 5;\nint luas = panjang + lebar;\ncout << luas;\nProgram berjalan tanpa error tetapi hasilnya salah. Perbaikan tepat adalah ....",
+    "options": [
+      "Mengganti + menjadi * pada perhitungan luas",
+      "Mengganti int luas menjadi string",
+      "Mengganti cout menjadi cin",
+      "Mengganti panjang menjadi 5",
+      "Mengganti lebar menjadi 8",
+      "Menghapus deklarasi luas",
+      "Mengganti ; setelah luas menjadi :",
+      "Menambahkan endl sebelum luas"
+    ],
+    "answer": 0,
+    "explanation": "Rumus luas persegi panjang adalah panjang dikali lebar, bukan dijumlahkan."
+  },
+  {
+    "id": "db02",
+    "chapter": "C++ — Analisis Kode dan Debugging Lanjutan",
+    "topicId": "debugging",
+    "category": "DEBUGGING KODE",
+    "difficulty": "susah",
+    "question": "Program dimaksudkan menampilkan Lulus jika nilai minimal 75:\nint nilai = 80;\nif (nilai = 75) cout << \"Lulus\";\nelse cout << \"Remedial\";\nApa diagnosis dan perbaikan tepat?",
+    "options": [
+      "Operator assignment mengubah nilai menjadi 75; ganti = menjadi >= untuk memeriksa batas minimal",
+      "Kode benar karena = berarti lebih besar atau sama dengan",
+      "Ganti cout menjadi cin",
+      "Ubah nilai menjadi string",
+      "Hapus else karena if tidak boleh memakainya",
+      "Ganti 75 menjadi 80",
+      "Tambahkan titik koma setelah if",
+      "Ganti if menjadi while"
+    ],
+    "answer": 0,
+    "explanation": "Tanda = memberi nilai ke variabel, bukan membandingkan. Untuk syarat minimal 75, gunakan nilai >= 75."
+  },
+  {
+    "id": "db03",
+    "chapter": "C++ — Analisis Kode dan Debugging Lanjutan",
+    "topicId": "debugging",
+    "category": "DEBUGGING KODE",
+    "difficulty": "susah",
+    "question": "Program menerima nilai valid dari 60 sampai 100:\nif (nilai >= 60 || nilai <= 100) cout << \"Valid\";\nMengapa nilai di luar rentang juga diterima dan apa perbaikannya?",
+    "options": [
+      "Operator || membuat salah satu syarat cukup benar; ganti dengan &&",
+      "Operator || harus diganti dengan !=",
+      "Nilai 60 dan 100 harus dihapus",
+      "Gunakan |||| agar kedua kondisi diperiksa",
+      "Gunakan = agar nilai ditetapkan",
+      "Balik pembanding tetapi pertahankan ||",
+      "Hapus kurung kondisi if",
+      "Ganti int nilai menjadi bool"
+    ],
+    "answer": 0,
+    "explanation": "Rentang membutuhkan dua syarat sekaligus: nilai>=60 dan nilai<=100. Gunakan &&."
+  },
+  {
+    "id": "db04",
+    "chapter": "C++ — Analisis Kode dan Debugging Lanjutan",
+    "topicId": "debugging",
+    "category": "DEBUGGING KODE",
+    "difficulty": "susah",
+    "question": "int nilai = 50;\nif (nilai >= 75);\n  cout << \"Lulus\";\nHasil selalu menampilkan Lulus. Perbaikan paling kecil adalah ....",
+    "options": [
+      "Menghapus titik koma tepat setelah kondisi if",
+      "Mengganti >= menjadi <=",
+      "Mengganti cout menjadi cin",
+      "Menambahkan titik koma setelah cout",
+      "Menghapus nilai=50",
+      "Mengganti if menjadi switch",
+      "Menambah else setelah cout",
+      "Menambahkan kurung siku pada kondisi"
+    ],
+    "answer": 0,
+    "explanation": "Titik koma mengakhiri if dengan badan kosong. Hapus agar cout menjadi badan if."
+  },
+  {
+    "id": "db05",
+    "chapter": "C++ — Analisis Kode dan Debugging Lanjutan",
+    "topicId": "debugging",
+    "category": "DEBUGGING KODE",
+    "difficulty": "susah",
+    "question": "Program dimaksudkan menampilkan 1 sampai 5 tetapi tidak pernah berhenti:\nint i = 1;\nwhile (i <= 5) {\n  cout << i;\n}\nApa perbaikan yang benar?",
+    "options": [
+      "Menambahkan i++ di dalam loop agar penghitung berubah",
+      "Mengganti <= menjadi ==",
+      "Menghapus cout agar kondisi berubah",
+      "Mengganti while menjadi if",
+      "Menambahkan break sebelum cout",
+      "Mengubah int i menjadi double",
+      "Menambahkan return 0 di setiap iterasi",
+      "Mengganti i=1 menjadi i=5 saja"
+    ],
+    "answer": 0,
+    "explanation": "i tidak pernah berubah sehingga i<=5 selalu benar. Tambahkan i++ setiap putaran."
+  },
+  {
+    "id": "db06",
+    "chapter": "C++ — Analisis Kode dan Debugging Lanjutan",
+    "topicId": "debugging",
+    "category": "DEBUGGING KODE",
+    "difficulty": "susah",
+    "question": "Program menampilkan 1 sampai 5, tetapi angka 5 tidak muncul:\nfor (int i = 1; i < 5; i++) cout << i;\nApa penyebab dan perbaikannya?",
+    "options": [
+      "Kondisi berhenti sebelum 5; ubah i<5 menjadi i<=5",
+      "i++ membuat 5 dilewati; ganti i--",
+      "Nilai awal harus 0 dan kondisi tetap <5",
+      "cout harus sebelum for",
+      "Operator < tidak boleh dipakai di for",
+      "Ubah int menjadi string",
+      "Tambahkan break setelah cout",
+      "Ganti for dengan switch"
+    ],
+    "answer": 0,
+    "explanation": "Kondisi i<5 berhenti ketika i mencapai 5. Gunakan i<=5 agar 5 ikut dicetak."
+  },
+  {
+    "id": "db07",
+    "chapter": "C++ — Analisis Kode dan Debugging Lanjutan",
+    "topicId": "debugging",
+    "category": "DEBUGGING KODE",
+    "difficulty": "susah",
+    "question": "int main() {\n  if (true) {\n    int skor = 90;\n  }\n  cout << skor;\n  return 0;\n}\nApa solusi agar skor bisa dipakai pada cout setelah blok if?",
+    "options": [
+      "Deklarasikan skor pada scope luar sebelum blok if",
+      "Ganti cout menjadi cin",
+      "Ganti int skor menjadi bool",
+      "Pindahkan return 0 ke dalam if",
+      "Hapus kurung kurawal penutup main",
+      "Tambahkan endl setelah deklarasi",
+      "Ganti if menjadi for",
+      "Gunakan skor sebelum dideklarasikan"
+    ],
+    "answer": 0,
+    "explanation": "skor hanya tersedia di blok if. Deklarasikan pada scope yang mencakup baris cout."
+  },
+  {
+    "id": "db08",
+    "chapter": "C++ — Analisis Kode dan Debugging Lanjutan",
+    "topicId": "debugging",
+    "category": "DEBUGGING KODE",
+    "difficulty": "susah",
+    "question": "Program ingin menampilkan pasangan A dan B sebanyak tiga kali:\nfor (int i = 1; i <= 3; i++)\n  cout << \"A\";\n  cout << \"B\";\nPerbaikan yang tepat adalah ....",
+    "options": [
+      "Memasukkan kedua perintah cout ke dalam satu blok { } milik for",
+      "Menghapus i++ agar loop menampilkan kedua huruf",
+      "Mengubah for menjadi if",
+      "Menambahkan break setelah cout A",
+      "Mengganti cout B menjadi cin B",
+      "Menambahkan titik koma setelah kurung kurawal pembuka",
+      "Menghapus kondisi i<=3",
+      "Memindahkan kedua cout ke luar for"
+    ],
+    "answer": 0,
+    "explanation": "Tanpa kurung kurawal, hanya cout A menjadi badan loop. cout B berjalan sekali setelah loop."
+  },
+  {
+    "id": "db09",
+    "chapter": "C++ — Analisis Kode dan Debugging Lanjutan",
+    "topicId": "debugging",
+    "category": "DEBUGGING KODE",
+    "difficulty": "susah",
+    "question": "Menu program seharusnya menampilkan hanya satu tindakan:\nswitch (menu) {\n  case 1: cout << \"Tambah\";\n  case 2: cout << \"Ubah\"; break;\n  default: cout << \"Keluar\";\n}\nJika menu=1 menghasilkan TambahUbah, perbaikannya adalah ....",
+    "options": [
+      "Menambahkan break setelah cout pada case 1",
+      "Menghapus break pada case 2",
+      "Memindahkan default sebelum case 1",
+      "Mengganti switch menjadi while",
+      "Mengubah menu menjadi string",
+      "Menambahkan continue setelah case 1",
+      "Mengganti case 2 menjadi default",
+      "Menghapus kurung kurawal switch"
+    ],
+    "answer": 0,
+    "explanation": "Tanpa break, alur dari case 1 jatuh ke case 2. Tambahkan break setelah Tambah."
+  },
+  {
+    "id": "db10",
+    "chapter": "C++ — Analisis Kode dan Debugging Lanjutan",
+    "topicId": "debugging",
+    "category": "DEBUGGING KODE",
+    "difficulty": "susah",
+    "question": "int a = 5, b = 6;\ndouble rata = (a + b) / 2;\ncout << rata;\nMengapa hasilnya 5, bukan 5.5, dan apa perbaikan tepat?",
+    "options": [
+      "Pembagian integer terjadi sebelum disimpan; gunakan pembagi 2.0",
+      "double tidak mendukung pecahan",
+      "Kurung pada a+b menyebabkan pembulatan",
+      "Operator + harus diganti *",
+      "a dan b harus string",
+      "cout membulatkan semua double ke bawah",
+      "Gunakan modulus agar desimal muncul",
+      "Ubah rata menjadi int"
+    ],
+    "answer": 0,
+    "explanation": "Kedua operand pembagian adalah int. Pembagi 2.0 memaksa ekspresi floating-point."
+  },
+  {
+    "id": "db11",
+    "chapter": "C++ — Analisis Kode dan Debugging Lanjutan",
+    "topicId": "debugging",
+    "category": "DEBUGGING KODE",
+    "difficulty": "susah",
+    "question": "Program harus membaca angka dari keyboard:\nint angka;\ncout >> angka;\nApa perubahan yang benar?",
+    "options": [
+      "Mengganti cout >> angka menjadi cin >> angka",
+      "Mengganti >> menjadi << tetapi tetap cout",
+      "Mengganti angka menjadi cout",
+      "Menghapus deklarasi int angka",
+      "Mengganti cout menjadi endl",
+      "Menggunakan return angka untuk membaca input",
+      "Mengganti >> menjadi ==",
+      "Mengganti int menjadi bool"
+    ],
+    "answer": 0,
+    "explanation": "cin digunakan untuk membaca input dan operator >> menyimpan input ke variabel."
+  },
+  {
+    "id": "db12",
+    "chapter": "C++ — Analisis Kode dan Debugging Lanjutan",
+    "topicId": "debugging",
+    "category": "DEBUGGING KODE",
+    "difficulty": "susah",
+    "question": "int jumlah = 10;\ncout << jmlah;\nApa perbaikan paling tepat tanpa mengubah maksud program?",
+    "options": [
+      "Mengganti jmlah menjadi jumlah pada cout",
+      "Mengganti jumlah menjadi jmlah pada deklarasi dan semua pemakaian",
+      "Mengubah int menjadi double",
+      "Mengganti cout menjadi cin",
+      "Menambah using namespace std di bawah cout",
+      "Mengganti titik koma menjadi koma",
+      "Menambahkan return jumlah sebelum cout",
+      "Mengganti semua huruf menjadi kapital"
+    ],
+    "answer": 0,
+    "explanation": "Nama variabel pada cout salah ketik. Gunakan identifier yang dideklarasikan, yaitu jumlah."
+  },
+  {
+    "id": "db13",
+    "chapter": "C++ — Analisis Kode dan Debugging Lanjutan",
+    "topicId": "debugging",
+    "category": "DEBUGGING KODE",
+    "difficulty": "susah",
+    "question": "#include <iostream>\nusing namespace std;\nint main() {\n  cout << \"Selesai\";\n  return 0;\nApa kesalahan struktur yang membuat program belum lengkap?",
+    "options": [
+      "Kurung kurawal penutup fungsi main belum ada",
+      "Header iostream harus setelah main",
+      "return 0 harus dihapus",
+      "cout harus diganti cin",
+      "String harus memakai petik tunggal",
+      "main harus diganti start",
+      "Kurung kurawal pembuka diganti kurung siku",
+      "using namespace std harus setelah return"
+    ],
+    "answer": 0,
+    "explanation": "Fungsi main dibuka dengan { tetapi belum ditutup dengan }. Tambahkan } setelah return 0;."
+  },
+  {
+    "id": "db14",
+    "chapter": "C++ — Analisis Kode dan Debugging Lanjutan",
+    "topicId": "debugging",
+    "category": "DEBUGGING KODE",
+    "difficulty": "susah",
+    "question": "Kode dimaksudkan menampilkan Remedial jika nilai<75, selain itu Lulus:\nif (nilai < 75);\n  cout << \"Remedial\";\nelse\n  cout << \"Lulus\";\nApa perbaikan terbaik?",
+    "options": [
+      "Menghapus titik koma setelah kondisi if agar else memiliki pasangan",
+      "Mengganti < menjadi > dan mempertahankan titik koma",
+      "Memindahkan else sebelum cout Remedial",
+      "Mengganti if menjadi switch tanpa case",
+      "Menambahkan return 0 sebelum if",
+      "Menghapus cout Lulus",
+      "Mengganti nilai menjadi string",
+      "Menambahkan titik koma setelah else"
+    ],
+    "answer": 0,
+    "explanation": "Titik koma mengakhiri if terlalu awal, sehingga else tidak memiliki pasangan if. Hapus titik koma tersebut."
+  },
+  {
+    "id": "db15",
+    "chapter": "C++ — Analisis Kode dan Debugging Lanjutan",
+    "topicId": "debugging",
+    "category": "DEBUGGING KODE",
+    "difficulty": "susah",
+    "question": "Program dimaksudkan mencetak angka 1 sampai 5 kecuali 3:\nint i = 1;\nwhile (i <= 5) {\n  if (i == 3) continue;\n  cout << i << \" \";\n  i++;\n}\nMengapa program macet pada i=3 dan bagaimana memperbaikinya?",
+    "options": [
+      "continue melewati i++; pindahkan kenaikan sebelum kondisi continue atau gunakan kenaikan pada bagian for",
+      "continue menghentikan seluruh program; ganti dengan break",
+      "cout menyebabkan loop terkunci; hapus cout",
+      "i harus double",
+      "Ubah kondisi menjadi i<3",
+      "Tambahkan i-- setelah continue",
+      "Ubah while menjadi switch",
+      "Ganti i==3 menjadi i=3"
+    ],
+    "answer": 0,
+    "explanation": "Saat i=3, continue melompati i++. Nilai tetap 3 dan loop terus mengulang. Pastikan penghitung tetap naik sebelum continue."
+  },
+  {
+    "id": "db16",
+    "chapter": "C++ — Analisis Kode dan Debugging Lanjutan",
+    "topicId": "debugging",
+    "category": "DEBUGGING KODE",
+    "difficulty": "susah",
+    "question": "Kode dimaksudkan menjumlahkan 1 sampai 5:\nint total;\nfor (int i = 1; i <= 5; i++) total += i;\ncout << total;\nApa masalah utama dan perbaikannya?",
+    "options": [
+      "total belum diinisialisasi; deklarasikan int total = 0",
+      "Variabel i harus dideklarasikan sebelum total",
+      "for tidak boleh menjumlahkan variabel",
+      "cout harus di dalam loop",
+      "Ubah total menjadi bool",
+      "Ubah += menjadi ==",
+      "Hapus kondisi i<=5",
+      "Tambahkan return total di awal"
+    ],
+    "answer": 0,
+    "explanation": "Variabel lokal total belum memiliki nilai awal. Accumulator harus dimulai dari 0."
+  },
+  {
+    "id": "db17",
+    "chapter": "C++ — Analisis Kode dan Debugging Lanjutan",
+    "topicId": "debugging",
+    "category": "DEBUGGING KODE",
+    "difficulty": "susah",
+    "question": "Program ingin menukar nilai a dan b:\nint a = 4, b = 9, temp;\ntemp = a;\na = b;\nb = a;\ncout << a << \" \" << b;\nMengapa hasilnya 9 9 dan bukan 9 4?",
+    "options": [
+      "Nilai lama a tersimpan di temp, tetapi langkah terakhir harus b = temp",
+      "temp harus diisi setelah a=b",
+      "Nilai a dan b tidak dapat ditukar dengan int",
+      "cout menampilkan variabel terakhir dua kali",
+      "Langkah pertama harus temp=b",
+      "temp harus string",
+      "Gunakan == untuk menukar nilai",
+      "Hapus deklarasi temp"
+    ],
+    "answer": 0,
+    "explanation": "Setelah a=b, nilai lama a masih ada di temp. b harus menerima temp, bukan nilai a yang sudah berubah."
+  },
+  {
+    "id": "db18",
+    "chapter": "C++ — Analisis Kode dan Debugging Lanjutan",
+    "topicId": "debugging",
+    "category": "DEBUGGING KODE",
+    "difficulty": "susah",
+    "question": "Program dimaksudkan menampilkan hasil bagi lalu sisa:\nint a = 20, b = 6;\ncout << a / b << \" \" << a % b;\nSiswa justru menulis cout << a % b << \" \" << a / b;. Apa masalahnya?",
+    "options": [
+      "Urutan output tertukar; yang diharapkan 3 lalu 2, bukan 2 lalu 3",
+      "Operator % tidak dapat digunakan pada int",
+      "20/6 menghasilkan 6",
+      "cout tidak dapat memuat dua ekspresi",
+      "Operator / dan % menghasilkan nilai sama",
+      "b harus double",
+      "Program mencetak 20 dan 6",
+      "cout wajib memakai endl di antara dua nilai"
+    ],
+    "answer": 0,
+    "explanation": "20/6 menghasilkan 3 dan 20%6 menghasilkan 2. Urutan ekspresi yang ditukar menghasilkan output 2 3."
+  },
+  {
+    "id": "db19",
+    "chapter": "C++ — Analisis Kode dan Debugging Lanjutan",
+    "topicId": "debugging",
+    "category": "DEBUGGING KODE",
+    "difficulty": "susah",
+    "question": "Pengguna memasukkan nama lengkap Siti Aminah. Program harus menyimpan seluruh nama:\nstring nama;\ncin >> nama;\ncout << nama;\nMengapa hanya Siti yang tersimpan dan apa perbaikannya?",
+    "options": [
+      "cin >> berhenti pada spasi; gunakan getline(cin, nama)",
+      "string hanya menyimpan satu kata; gunakan dua char",
+      "cout menghapus kata kedua; gunakan endl",
+      "cin hanya menerima huruf kapital",
+      "Pengguna harus mengetik tanda petik",
+      "Ubah string menjadi int",
+      "Gunakan cin << nama",
+      "Gunakan return nama untuk membaca baris"
+    ],
+    "answer": 0,
+    "explanation": "cin>> membaca satu token sampai whitespace. getline membaca seluruh baris termasuk spasi."
+  },
+  {
+    "id": "db20",
+    "chapter": "C++ — Analisis Kode dan Debugging Lanjutan",
+    "topicId": "debugging",
+    "category": "DEBUGGING KODE",
+    "difficulty": "susah",
+    "question": "int nilai = 80;\nif (nilai >= 75)\n  cout << \"Lulus\";\n  cout << \"Sertifikat\";\nelse\n  cout << \"Remedial\";\nCompiler bermasalah pada else. Perbaikan agar Lulus dan Sertifikat tampil hanya jika nilai memenuhi syarat adalah ....",
+    "options": [
+      "Menambahkan kurung kurawal pada if untuk membungkus kedua perintah cout",
+      "Menghapus cout Sertifikat karena if hanya boleh satu cout",
+      "Memindahkan else ke awal program",
+      "Mengganti if menjadi dua if terpisah",
+      "Menambahkan titik koma setelah else",
+      "Mengganti >= menjadi =",
+      "Menghapus kurung kurawal penutup main",
+      "Mengubah kedua cout menjadi cin"
+    ],
+    "answer": 0,
+    "explanation": "Tanpa kurung kurawal hanya cout Lulus menjadi badan if. cout Sertifikat berdiri sendiri dan membuat else tidak memiliki pasangan. Bungkus dua cout dengan { }."
   }
 ];
