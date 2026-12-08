@@ -6,6 +6,8 @@
   const SESSION_STORAGE_KEY = 'quizlab-active-session-' + (config.id || 'default');
   const VIOLATION_PENALTY_SECONDS = 5 * 60;
   const TAB_SWITCH_MIN_DURATION_MS = 700;
+  const antiCheatEnabled = config.antiCheatEnabled !== false;
+  let openingCountdownId = null;
   let awaySince = null;
   let lastSecurityViolation = { type: '', at: 0 };
   const $ = (id) => document.getElementById(id);
@@ -371,7 +373,7 @@
   }
 
   function registerSecurityViolation(type) {
-    if (!ensureAccess() || !isQuizActive()) return;
+    if (!antiCheatEnabled || !ensureAccess() || !isQuizActive()) return;
 
     const now = Date.now();
     if (lastSecurityViolation.type === type && now - lastSecurityViolation.at < 300) return;
@@ -395,7 +397,7 @@
   }
 
   function beginAwayPeriod() {
-    if (!isQuizActive() || awaySince !== null) return;
+    if (!antiCheatEnabled || !isQuizActive() || awaySince !== null) return;
     awaySince = Date.now();
     persistSession();
   }
@@ -408,7 +410,7 @@
   }
 
   function handleClipboardAttempt(event) {
-    if (!isQuizActive()) return;
+    if (!antiCheatEnabled || !isQuizActive()) return;
     event.preventDefault();
     registerSecurityViolation(event.type);
   }
@@ -1130,7 +1132,7 @@
     if ($('quiz-screen').hidden || state.finished) return;
 
     const key = event.key.toLowerCase();
-    if ((event.ctrlKey || event.metaKey) && ['c', 'x', 'v'].includes(key)) {
+    if (antiCheatEnabled && (event.ctrlKey || event.metaKey) && ['c', 'x', 'v'].includes(key)) {
       event.preventDefault();
       const violationType = key === 'c' ? 'copy' : key === 'x' ? 'cut' : 'paste';
       registerSecurityViolation(violationType);
@@ -1153,28 +1155,30 @@
     }
   });
 
-  ['copy', 'cut', 'paste'].forEach((eventName) => {
-    document.addEventListener(eventName, handleClipboardAttempt, true);
-  });
+  if (antiCheatEnabled) {
+    ['copy', 'cut', 'paste'].forEach((eventName) => {
+      document.addEventListener(eventName, handleClipboardAttempt, true);
+    });
 
-  document.addEventListener('contextmenu', (event) => {
-    if (isQuizActive()) event.preventDefault();
-  });
+    document.addEventListener('contextmenu', (event) => {
+      if (isQuizActive()) event.preventDefault();
+    });
+
+    window.addEventListener('blur', beginAwayPeriod);
+    window.addEventListener('focus', () => {
+      if (!ensureAccess()) return;
+      endAwayPeriod();
+    });
+  }
 
   document.addEventListener('visibilitychange', () => {
     if (document.visibilityState === 'hidden') {
-      beginAwayPeriod();
+      if (antiCheatEnabled) beginAwayPeriod();
       persistSession();
     } else {
       if (!ensureAccess()) return;
-      endAwayPeriod();
+      if (antiCheatEnabled) endAwayPeriod();
     }
-  });
-
-  window.addEventListener('blur', beginAwayPeriod);
-  window.addEventListener('focus', () => {
-    if (!ensureAccess()) return;
-    endAwayPeriod();
   });
   window.addEventListener('pagehide', persistSession);
   $('security-warning-ack').addEventListener('click', acknowledgeSecurityWarning);
@@ -1188,7 +1192,79 @@
     return Date.now() >= getDeadlineTimestamp();
   }
 
+  function getOpeningTimestamp() {
+    const timestamp = Date.parse(config.availableFromISO || '');
+    return Number.isFinite(timestamp) ? timestamp : Number.NEGATIVE_INFINITY;
+  }
+
+  function isBeforeOpeningTime() {
+    return Date.now() < getOpeningTimestamp();
+  }
+
+  function updateOpeningCountdown() {
+    const notice = $('opening-notice');
+    const openingTimestamp = getOpeningTimestamp();
+    if (!notice || !Number.isFinite(openingTimestamp)) {
+      if (notice) notice.hidden = true;
+      return false;
+    }
+
+    const remainingMs = openingTimestamp - Date.now();
+    if (remainingMs <= 0) {
+      notice.hidden = true;
+      $('player-name').disabled = false;
+      $('start-button').disabled = Boolean(getQuestionSelectionIssue());
+      $('begin-exam-button').disabled = false;
+      if (openingCountdownId !== null) {
+        window.clearInterval(openingCountdownId);
+        openingCountdownId = null;
+      }
+      return false;
+    }
+
+    notice.hidden = false;
+    $('player-name').disabled = true;
+    $('start-button').disabled = true;
+    $('begin-exam-button').disabled = true;
+
+    const totalSeconds = Math.ceil(remainingMs / 1000);
+    const values = {
+      days: Math.floor(totalSeconds / 86400),
+      hours: Math.floor((totalSeconds % 86400) / 3600),
+      minutes: Math.floor((totalSeconds % 3600) / 60),
+      seconds: totalSeconds % 60
+    };
+    Object.entries(values).forEach(([unit, value]) => {
+      const element = $('opening-' + unit);
+      if (element) element.textContent = String(value).padStart(2, '0');
+    });
+
+    const openingDate = new Date(openingTimestamp);
+    const dateText = new Intl.DateTimeFormat('id-ID', {
+      weekday: 'long', day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Asia/Jakarta'
+    }).format(openingDate);
+    const timeText = new Intl.DateTimeFormat('id-ID', {
+      hour: '2-digit', minute: '2-digit', hourCycle: 'h23', timeZone: 'Asia/Jakarta'
+    }).format(openingDate);
+    $('opening-date').textContent = dateText + ', pukul ' + timeText + ' WIB';
+    return true;
+  }
+
+  function startOpeningCountdown() {
+    if (!updateOpeningCountdown()) return;
+    openingCountdownId = window.setInterval(() => {
+      if (!updateOpeningCountdown() && openingCountdownId !== null) {
+        window.clearInterval(openingCountdownId);
+        openingCountdownId = null;
+      }
+    }, 1000);
+  }
+
   function ensureAccess() {
+    if (isBeforeOpeningTime()) {
+      updateOpeningCountdown();
+      return false;
+    }
     if (deadlineExpired || isDeadlinePassed()) {
       closeAccess();
       return false;
@@ -1203,6 +1279,10 @@
     if (deadlineCountdownId !== null) {
       window.clearInterval(deadlineCountdownId);
       deadlineCountdownId = null;
+    }
+    if (openingCountdownId !== null) {
+      window.clearInterval(openingCountdownId);
+      openingCountdownId = null;
     }
 
     $('start-button').disabled = true;
@@ -1263,6 +1343,7 @@
   }
 
   startDeadlineCountdown();
+  startOpeningCountdown();
   setupHome();
   if (!deadlineExpired) restoreActiveSession();
 })();
