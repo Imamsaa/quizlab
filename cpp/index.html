@@ -9,9 +9,9 @@
 
 
   <link rel="stylesheet" href="css/tailwind.css?v=cpp-v1">
-  <link rel="stylesheet" href="css/style.css?v=cpp-v2">
-  <script src="js/questions.js?v=cpp-v5" defer></script>
-  <script src="js/app.js?v=cpp-v2" defer></script>
+  <link rel="stylesheet" href="css/style.css?v=cpp-v3">
+  <script src="js/questions.js?v=cpp-v6" defer></script>
+  <script src="js/app.js?v=cpp-v3" defer></script>
 </head>
 
 <body class="min-h-screen bg-slate-100 font-sans text-slate-800 antialiased">
@@ -211,6 +211,7 @@
               </div>
               <div>
                 <span id="question-category" class="inline-flex rounded-full bg-slate-100 px-2.5 py-1 text-[10px] font-bold uppercase tracking-wide text-slate-600">INFORMATIKA</span>
+                <span id="question-difficulty" class="question-difficulty difficulty-mudah">MUDAH</span>
                 <div id="question-text" class="question-content mt-4 text-ink-900" role="group" aria-label="Pertanyaan dan kode program"><p class="question-prompt">Pertanyaan akan muncul di sini.</p></div>
                 <p class="mt-2 text-xs text-slate-500">Pilih satu jawaban yang paling tepat.</p>
               </div>
@@ -271,6 +272,7 @@
           <div class="flex flex-col items-center gap-2">
             <div id="score-orb" class="score-ring"><div class="score-ring-inner"><span>SKOR AKHIR</span><strong id="score-value">0</strong><small>dari 100</small></div></div>
             <span class="text-[10px] font-bold uppercase tracking-wider text-slate-500">Nilai Peserta</span>
+            <p id="weighted-score-detail" class="weighted-score-detail">0 / 1400 poin berbobot</p>
           </div>
           <div class="min-w-0">
             <span id="result-rank" class="inline-flex rounded-full bg-primary-50 px-3 py-1.5 text-[10px] font-bold tracking-wide text-primary-800 ring-1 ring-inset ring-primary-100">TERUS BERLATIH</span>
