@@ -461,406 +461,6 @@ window.QUIZ_QUESTIONS = [
     "explanation": "Deklarasi nilai dan return 0 wajib diakhiri titik koma. std::cout sudah benar."
   },
   {
-    "id": "io01",
-    "chapter": "C++ — Praktik Struktur, Pembuatan, dan Debugging",
-    "topicId": "input-output",
-    "category": "INPUT & OUTPUT",
-    "difficulty": "susah",
-    "question": "Perintah yang tepat untuk membaca bilangan dari keyboard ke variabel umur adalah ....",
-    "options": [
-      "cin >> umur;",
-      "cout << umur;",
-      "cin << umur;",
-      "input(umur);",
-      "cout >> nilai;",
-      "cin << nilai;",
-      "int nama = \"Budi\";",
-      "char nama = \"Budi Santoso\";"
-    ],
-    "answer": 0,
-    "explanation": "cin >> digunakan untuk membaca input dan menyimpannya ke variabel."
-  },
-  {
-    "id": "io02",
-    "chapter": "C++ — Praktik Struktur, Pembuatan, dan Debugging",
-    "topicId": "input-output",
-    "category": "INPUT & OUTPUT",
-    "difficulty": "susah",
-    "question": "Perhatikan kode:\nint angka = 12;\ncout << angka;\nApa yang ditampilkan?",
-    "options": [
-      "angka",
-      "12",
-      "int",
-      "Tidak ada",
-      "cin << nilai;",
-      "int nama = \"Budi\";",
-      "char nama = \"Budi Santoso\";",
-      "getline(nama, cin);"
-    ],
-    "answer": 1,
-    "explanation": "cout menampilkan nilai yang tersimpan pada variabel angka, yaitu 12."
-  },
-  {
-    "id": "io03",
-    "chapter": "C++ — Praktik Struktur, Pembuatan, dan Debugging",
-    "topicId": "input-output",
-    "category": "INPUT & OUTPUT",
-    "difficulty": "susah",
-    "question": "Perhatikan kode:\nstring nama = \"Dina\";\ncout << \"Halo \" << nama;\nApa hasilnya?",
-    "options": [
-      "Halo nama",
-      "Halo Dina",
-      "Dina Halo",
-      "string Dina",
-      "int nama = \"Budi\";",
-      "char nama = \"Budi Santoso\";",
-      "getline(nama, cin);",
-      "cin >> \"Halo\";"
-    ],
-    "answer": 1,
-    "explanation": "Teks Halo diikuti spasi lalu nilai variabel nama, sehingga hasilnya Halo Dina."
-  },
-  {
-    "id": "io04",
-    "chapter": "C++ — Praktik Struktur, Pembuatan, dan Debugging",
-    "topicId": "input-output",
-    "category": "INPUT & OUTPUT",
-    "difficulty": "susah",
-    "question": "Jika pengguna memasukkan 8 5, apa isi variabel setelah kode berikut dijalankan?\nint a, b;\ncin >> a >> b;",
-    "options": [
-      "a = 8 dan b = 5",
-      "a = 5 dan b = 8",
-      "a = 85 dan b tidak terisi",
-      "a = 8 dan b = 8",
-      "char nama = \"Budi Santoso\";",
-      "getline(nama, cin);",
-      "cin >> \"Halo\";",
-      "Menggunakan bool untuk menyimpan nama lengkap."
-    ],
-    "answer": 0,
-    "explanation": "Operator >> membaca nilai secara berurutan. Input pertama masuk ke a dan input kedua ke b."
-  },
-  {
-    "id": "io05",
-    "chapter": "C++ — Praktik Struktur, Pembuatan, dan Debugging",
-    "topicId": "input-output",
-    "category": "INPUT & OUTPUT",
-    "difficulty": "susah",
-    "question": "Tipe data yang sesuai untuk menyimpan tinggi badan 152.5 adalah ....",
-    "options": [
-      "int",
-      "double",
-      "bool",
-      "char",
-      "getline(nama, cin);",
-      "cin >> \"Halo\";",
-      "Menggunakan bool untuk menyimpan nama lengkap.",
-      "Menggunakan char untuk menyimpan paragraf panjang."
-    ],
-    "answer": 1,
-    "explanation": "double dapat menyimpan bilangan pecahan seperti 152.5."
-  },
-  {
-    "id": "io06",
-    "chapter": "C++ — Praktik Struktur, Pembuatan, dan Debugging",
-    "topicId": "input-output",
-    "category": "INPUT & OUTPUT",
-    "difficulty": "susah",
-    "question": "Perhatikan program:\nint a = 7, b = 4;\nint hasil = a + b;\ncout << hasil;\nApa yang ditampilkan?",
-    "options": [
-      "3",
-      "11",
-      "74",
-      "28",
-      "cin >> \"Halo\";",
-      "Menggunakan bool untuk menyimpan nama lengkap.",
-      "Menggunakan char untuk menyimpan paragraf panjang.",
-      "Menggunakan int untuk menyimpan 152.5 tanpa bagian pecahan."
-    ],
-    "answer": 1,
-    "explanation": "Variabel hasil menyimpan penjumlahan 7 + 4, yaitu 11."
-  },
-  {
-    "id": "io07",
-    "chapter": "C++ — Praktik Struktur, Pembuatan, dan Debugging",
-    "topicId": "input-output",
-    "category": "INPUT & OUTPUT",
-    "difficulty": "susah",
-    "question": "Kamu membuat program menghitung luas persegi panjang. Jika panjang disimpan di p dan lebar di l, rumus yang benar adalah ....",
-    "options": [
-      "luas = p + l;",
-      "luas = p * l;",
-      "luas = p / l;",
-      "luas = p - l;",
-      "Menggunakan bool untuk menyimpan nama lengkap.",
-      "Menggunakan char untuk menyimpan paragraf panjang.",
-      "Menggunakan int untuk menyimpan 152.5 tanpa bagian pecahan.",
-      "Menggunakan % sebagai operator penggabung teks."
-    ],
-    "answer": 1,
-    "explanation": "Luas persegi panjang dihitung dengan panjang dikalikan lebar."
-  },
-  {
-    "id": "io08",
-    "chapter": "C++ — Praktik Struktur, Pembuatan, dan Debugging",
-    "topicId": "input-output",
-    "category": "INPUT & OUTPUT",
-    "difficulty": "susah",
-    "question": "Perhatikan kode:\nint a = 80, b = 90;\ndouble rata = (a + b) / 2.0;\ncout << rata;\nApa hasilnya?",
-    "options": [
-      "85",
-      "170",
-      "80",
-      "90",
-      "Menggunakan char untuk menyimpan paragraf panjang.",
-      "Menggunakan int untuk menyimpan 152.5 tanpa bagian pecahan.",
-      "Menggunakan % sebagai operator penggabung teks.",
-      "Menggunakan endl untuk membaca input keyboard."
-    ],
-    "answer": 0,
-    "explanation": "Jumlahnya 170. Pembagian dengan 2.0 menghasilkan 85 sebagai bilangan pecahan bertipe double."
-  },
-  {
-    "id": "io09",
-    "chapter": "C++ — Praktik Struktur, Pembuatan, dan Debugging",
-    "topicId": "input-output",
-    "category": "INPUT & OUTPUT",
-    "difficulty": "susah",
-    "question": "Perintah berikut digunakan untuk membaca satu kata nama:\nstring nama;\ncin >> nama;\nJika input yang diberikan adalah Budi Santoso, nilai nama yang dibaca adalah ....",
-    "options": [
-      "Budi Santoso",
-      "Budi",
-      "Santoso",
-      "Input ditolak",
-      "Menggunakan int untuk menyimpan 152.5 tanpa bagian pecahan.",
-      "Menggunakan % sebagai operator penggabung teks.",
-      "Menggunakan endl untuk membaca input keyboard.",
-      "Membagi harga satuan dengan jumlah barang untuk menghitung total harga."
-    ],
-    "answer": 1,
-    "explanation": "cin >> untuk string berhenti membaca ketika menemukan spasi. Untuk membaca seluruh nama, gunakan getline."
-  },
-  {
-    "id": "io10",
-    "chapter": "C++ — Praktik Struktur, Pembuatan, dan Debugging",
-    "topicId": "input-output",
-    "category": "INPUT & OUTPUT",
-    "difficulty": "susah",
-    "question": "Manakah deklarasi variabel karakter yang benar untuk menyimpan huruf A?",
-    "options": [
-      "char huruf = 'A';",
-      "char huruf = \"A\";",
-      "string huruf = 'A';",
-      "int huruf = A;",
-      "Menggunakan % sebagai operator penggabung teks.",
-      "Menggunakan endl untuk membaca input keyboard.",
-      "Membagi harga satuan dengan jumlah barang untuk menghitung total harga.",
-      "Menggunakan tanda petik tunggal untuk menyimpan beberapa kata dalam string."
-    ],
-    "answer": 0,
-    "explanation": "char menyimpan satu karakter dan karakter ditulis menggunakan tanda petik tunggal."
-  },
-  {
-    "id": "io11",
-    "chapter": "C++ — Praktik Struktur, Pembuatan, dan Debugging",
-    "topicId": "input-output",
-    "category": "INPUT & OUTPUT",
-    "difficulty": "susah",
-    "question": "Apa hasil program berikut?\nint x = 5;\nx = x + 2;\ncout << x * 2;",
-    "options": [
-      "7",
-      "10",
-      "14",
-      "12",
-      "Menggunakan endl untuk membaca input keyboard.",
-      "Membagi harga satuan dengan jumlah barang untuk menghitung total harga.",
-      "Menggunakan tanda petik tunggal untuk menyimpan beberapa kata dalam string.",
-      "Menggunakan operator / untuk menggabungkan dua teks."
-    ],
-    "answer": 2,
-    "explanation": "x berubah dari 5 menjadi 7. Kemudian 7 dikalikan 2 menghasilkan 14."
-  },
-  {
-    "id": "io12",
-    "chapter": "C++ — Praktik Struktur, Pembuatan, dan Debugging",
-    "topicId": "input-output",
-    "category": "INPUT & OUTPUT",
-    "difficulty": "susah",
-    "question": "Kamu ingin menukar isi variabel a dan b menggunakan variabel bantuan sementara. Urutan yang benar adalah ....",
-    "options": [
-      "temp = a; a = b; b = temp;",
-      "a = b; temp = b; b = a;",
-      "b = a; a = b; temp = a;",
-      "temp = a; b = temp; a = b;",
-      "Membagi harga satuan dengan jumlah barang untuk menghitung total harga.",
-      "Menggunakan tanda petik tunggal untuk menyimpan beberapa kata dalam string.",
-      "Menggunakan operator / untuk menggabungkan dua teks.",
-      "Mengubah nilai hasil menjadi string sebelum melakukan penjumlahan angka."
-    ],
-    "answer": 0,
-    "explanation": "Nilai a disimpan dahulu ke temp, kemudian a diisi nilai b, lalu b diisi nilai lama a dari temp."
-  },
-  {
-    "id": "io13",
-    "chapter": "C++ — Praktik Struktur, Pembuatan, dan Debugging",
-    "topicId": "input-output",
-    "category": "INPUT & OUTPUT",
-    "difficulty": "susah",
-    "question": "Perhatikan kode:\nint nilai = 10;\nnilai++;\ncout << nilai;\nApa yang tampil?",
-    "options": [
-      "9",
-      "10",
-      "11",
-      "101",
-      "Menggunakan tanda petik tunggal untuk menyimpan beberapa kata dalam string.",
-      "Menggunakan operator / untuk menggabungkan dua teks.",
-      "Mengubah nilai hasil menjadi string sebelum melakukan penjumlahan angka.",
-      "Menggunakan cout untuk menyimpan nilai ke dalam variabel."
-    ],
-    "answer": 2,
-    "explanation": "Operator ++ menaikkan nilai variabel satu angka, dari 10 menjadi 11."
-  },
-  {
-    "id": "io14",
-    "chapter": "C++ — Praktik Struktur, Pembuatan, dan Debugging",
-    "topicId": "input-output",
-    "category": "INPUT & OUTPUT",
-    "difficulty": "susah",
-    "question": "Agar input Budi Santoso dapat disimpan utuh dalam satu variabel string nama, perintah yang tepat adalah ....",
-    "options": [
-      "getline(cin, nama);",
-      "cin >> nama;",
-      "cout << nama;",
-      "getline(nama, cin);",
-      "Menggunakan operator / untuk menggabungkan dua teks.",
-      "Mengubah nilai hasil menjadi string sebelum melakukan penjumlahan angka.",
-      "Menggunakan cout untuk menyimpan nilai ke dalam variabel.",
-      "Menulis cin >> nilai di dalam tanda petik agar input dibaca."
-    ],
-    "answer": 0,
-    "explanation": "getline membaca satu baris penuh termasuk spasi dan menyimpannya ke variabel string."
-  },
-  {
-    "id": "io15",
-    "chapter": "C++ — Praktik Struktur, Pembuatan, dan Debugging",
-    "topicId": "input-output",
-    "category": "INPUT & OUTPUT",
-    "difficulty": "susah",
-    "question": "Harga satu buku adalah 5000. Jika jumlah buku disimpan pada variabel jumlah, perintah untuk menghitung total harga adalah ....",
-    "options": [
-      "total = 5000 + jumlah;",
-      "total = 5000 * jumlah;",
-      "total = jumlah / 5000;",
-      "total = 5000 - jumlah;",
-      "Mengubah nilai hasil menjadi string sebelum melakukan penjumlahan angka.",
-      "Menggunakan cout untuk menyimpan nilai ke dalam variabel.",
-      "Menulis cin >> nilai di dalam tanda petik agar input dibaca.",
-      "Menggunakan int sebagai tipe data untuk true atau false."
-    ],
-    "answer": 1,
-    "explanation": "Total harga diperoleh dari harga satuan dikalikan jumlah barang."
-  },
-  {
-    "id": "io16",
-    "chapter": "C++ — Praktik Struktur, Pembuatan, dan Debugging",
-    "topicId": "input-output",
-    "category": "INPUT & OUTPUT",
-    "difficulty": "susah",
-    "question": "Perhatikan kode:\nint menit = 135;\nint jam = menit / 60;\nint sisa = menit % 60;\ncout << jam << \" jam \" << sisa << \" menit\";\nApa hasilnya?",
-    "options": [
-      "1 jam 15 menit",
-      "2 jam 15 menit",
-      "1 jam 35 menit",
-      "135 jam 0 menit",
-      "Menggunakan cout untuk menyimpan nilai ke dalam variabel.",
-      "Menulis cin >> nilai di dalam tanda petik agar input dibaca.",
-      "Menggunakan int sebagai tipe data untuk true atau false.",
-      "Menggunakan double untuk menyimpan satu karakter tanpa konversi."
-    ],
-    "answer": 1,
-    "explanation": "135 dibagi 60 menghasilkan 2 jam penuh, sedangkan 135 % 60 menghasilkan sisa 15 menit. Jadi hasilnya 2 jam 15 menit."
-  },
-  {
-    "id": "io17",
-    "chapter": "C++ — Praktik Struktur, Pembuatan, dan Debugging",
-    "topicId": "input-output",
-    "category": "INPUT & OUTPUT",
-    "difficulty": "susah",
-    "question": "Program menghitung rata-rata tiga nilai. Potongan kode yang paling tepat adalah ....",
-    "options": [
-      "double rata = (n1 + n2 + n3) / 3.0;",
-      "int rata = n1 + n2 + n3 * 3;",
-      "double rata = n1 + n2 + n3 / 3;",
-      "double rata = (n1 * n2 * n3) / 3.0;",
-      "Menulis cin >> nilai di dalam tanda petik agar input dibaca.",
-      "Menggunakan int sebagai tipe data untuk true atau false.",
-      "Menggunakan double untuk menyimpan satu karakter tanpa konversi.",
-      "Menukar urutan parameter menjadi getline(nama, cin)."
-    ],
-    "answer": 0,
-    "explanation": "Jumlah ketiga nilai harus dikelompokkan dengan tanda kurung dan dibagi 3.0 agar hasil pembagian dapat memiliki pecahan."
-  },
-  {
-    "id": "io18",
-    "chapter": "C++ — Praktik Struktur, Pembuatan, dan Debugging",
-    "topicId": "input-output",
-    "category": "INPUT & OUTPUT",
-    "difficulty": "susah",
-    "question": "Perhatikan program:\nint a = 9, b = 12;\nint terbesar = a;\nif (b > terbesar) {\n  terbesar = b;\n}\ncout << terbesar;\nApa hasilnya?",
-    "options": [
-      "9",
-      "12",
-      "21",
-      "0",
-      "Menggunakan int sebagai tipe data untuk true atau false.",
-      "Menggunakan double untuk menyimpan satu karakter tanpa konversi.",
-      "Menukar urutan parameter menjadi getline(nama, cin).",
-      "Menggunakan operator << pada cin."
-    ],
-    "answer": 1,
-    "explanation": "Nilai b yaitu 12 lebih besar daripada 9, sehingga variabel terbesar diperbarui menjadi 12."
-  },
-  {
-    "id": "io19",
-    "chapter": "C++ — Praktik Struktur, Pembuatan, dan Debugging",
-    "topicId": "input-output",
-    "category": "INPUT & OUTPUT",
-    "difficulty": "susah",
-    "question": "Perhatikan kode:\nint total = 0;\nint jumlah = 3;\ndouble rata = total / jumlah;\nJika total kemudian bernilai 10, mengapa hasil pembagian dapat menjadi 3.0, bukan 3.333...?",
-    "options": [
-      "Karena kedua operand pada ekspresi total / jumlah bertipe int, sehingga pembagian integer dilakukan lebih dahulu",
-      "Karena double tidak dapat menyimpan pecahan",
-      "Karena operator / selalu membulatkan ke atas",
-      "Karena variabel total otomatis menjadi string",
-      "Menggunakan double untuk menyimpan satu karakter tanpa konversi.",
-      "Menukar urutan parameter menjadi getline(nama, cin).",
-      "Menggunakan operator << pada cin.",
-      "Menyimpan input angka ke variabel bertipe char."
-    ],
-    "answer": 0,
-    "explanation": "Tipe hasil pembagian ditentukan oleh tipe operand. Pembagian int dengan int membuang bagian pecahan sebelum hasil disimpan ke double."
-  },
-  {
-    "id": "io20",
-    "chapter": "C++ — Praktik Struktur, Pembuatan, dan Debugging",
-    "topicId": "input-output",
-    "category": "INPUT & OUTPUT",
-    "difficulty": "susah",
-    "question": "Pengguna memasukkan nilai 6 dan 9. Apa keluaran kode berikut?\nint a, b;\ncin >> a >> b;\ncout << \"Jumlah=\" << a + b << \", Kali=\" << a * b;",
-    "options": [
-      "Jumlah=15, Kali=54",
-      "Jumlah=69, Kali=15",
-      "Jumlah=15 Kali=54",
-      "Jumlah=54, Kali=15",
-      "Menukar urutan parameter menjadi getline(nama, cin).",
-      "Menggunakan operator << pada cin.",
-      "Menyimpan input angka ke variabel bertipe char.",
-      "Menggunakan return untuk menerima input."
-    ],
-    "answer": 0,
-    "explanation": "a + b menghasilkan 15 dan a * b menghasilkan 54. Teks tanda baca ditampilkan sesuai perintah cout."
-  },
-  {
     "id": "op01",
     "chapter": "C++ — Praktik Struktur, Pembuatan, dan Debugging",
     "topicId": "operator-percabangan",
@@ -2059,5 +1659,405 @@ window.QUIZ_QUESTIONS = [
     ],
     "answer": 0,
     "explanation": "Tanpa kurung kurawal, hanya cout << \"A\"; yang menjadi badan for. Perintah cout << \"B\"; berjalan sekali setelah loop selesai. Bungkus kedua perintah dalam { }."
+  },
+  {
+    "id": "io01",
+    "chapter": "C++ — Analisis Kode dan Debugging Lanjutan",
+    "topicId": "input-output",
+    "category": "INPUT & OUTPUT",
+    "difficulty": "susah",
+    "question": "Pengguna memasukkan 8 3 5.\nint a, b, c;\ncin >> a >> b >> c;\na = a + b;\nb = a - c;\nc = a + b + c;\ncout << a << \" \" << b << \" \" << c;\nApa outputnya?",
+    "options": [
+      "11 6 22",
+      "11 3 19",
+      "8 6 22",
+      "11 8 24",
+      "11 6 19",
+      "8 3 16",
+      "16 6 22",
+      "11 14 30"
+    ],
+    "answer": 0,
+    "explanation": "Input awal a=8,b=3,c=5. a menjadi 11; b=11−5=6; c=11+6+5=22."
+  },
+  {
+    "id": "io02",
+    "chapter": "C++ — Analisis Kode dan Debugging Lanjutan",
+    "topicId": "input-output",
+    "category": "INPUT & OUTPUT",
+    "difficulty": "susah",
+    "question": "int a = 17, b = 5;\nint q = a / b;\nint r = a % b;\ncout << q * 10 + r;\nApa nilai yang tampil?",
+    "options": [
+      "35",
+      "32",
+      "25",
+      "17",
+      "27",
+      "22",
+      "30",
+      "37"
+    ],
+    "answer": 1,
+    "explanation": "17/5 menghasilkan 3 dan 17%5 menghasilkan 2. Jadi 3*10+2=32."
+  },
+  {
+    "id": "io03",
+    "chapter": "C++ — Analisis Kode dan Debugging Lanjutan",
+    "topicId": "input-output",
+    "category": "INPUT & OUTPUT",
+    "difficulty": "susah",
+    "question": "int a = 5, b = 2;\ndouble x = a / b;\ndouble y = a / 2.0;\ncout << x << \" \" << y;\nApa hasil secara konsep?",
+    "options": [
+      "2.5 2.5",
+      "2 2.5",
+      "2.5 2",
+      "2 2",
+      "3 2.5",
+      "2 3",
+      "5 2.5",
+      "Error karena int dan double tidak dapat digabung"
+    ],
+    "answer": 1,
+    "explanation": "a/b adalah pembagian integer sehingga menghasilkan 2. a/2.0 melibatkan double sehingga menghasilkan 2.5."
+  },
+  {
+    "id": "io04",
+    "chapter": "C++ — Analisis Kode dan Debugging Lanjutan",
+    "topicId": "input-output",
+    "category": "INPUT & OUTPUT",
+    "difficulty": "susah",
+    "question": "Pengguna memasukkan 70 80 90.\nint a, b, c;\ncin >> a >> b >> c;\ndouble rata = (a + b + c) / 3;\ncout << rata;\nBerapakah nilai rata?",
+    "options": [
+      "80",
+      "80.5",
+      "240",
+      "70",
+      "90",
+      "26",
+      "80.333",
+      "Program gagal karena rata bertipe double"
+    ],
+    "answer": 0,
+    "explanation": "Jumlah nilai 240 dan dibagi 3 menghasilkan 80. Bentuk cetak dapat berupa 80 atau 80.0 bergantung format, tetapi nilainya 80."
+  },
+  {
+    "id": "io05",
+    "chapter": "C++ — Analisis Kode dan Debugging Lanjutan",
+    "topicId": "input-output",
+    "category": "INPUT & OUTPUT",
+    "difficulty": "susah",
+    "question": "int a = 14, b = 9, temp;\ntemp = a;\na = b;\nb = temp;\ncout << a << \" \" << b;\nApa outputnya?",
+    "options": [
+      "14 9",
+      "9 14",
+      "14 14",
+      "9 9",
+      "23 14",
+      "5 9",
+      "9 5",
+      "Gagal karena temp belum memiliki nilai awal"
+    ],
+    "answer": 1,
+    "explanation": "temp menyimpan a=14, a diisi 9, lalu b diisi nilai lama a dari temp, yaitu 14."
+  },
+  {
+    "id": "io06",
+    "chapter": "C++ — Analisis Kode dan Debugging Lanjutan",
+    "topicId": "input-output",
+    "category": "INPUT & OUTPUT",
+    "difficulty": "susah",
+    "question": "Pengguna memasukkan 4 7 2.\nint a, b;\ncin >> a >> b >> a;\ncout << a << \" \" << b;\nApa hasilnya?",
+    "options": [
+      "4 7",
+      "2 7",
+      "4 2",
+      "7 2",
+      "2 4",
+      "7 7",
+      "472",
+      "Gagal karena a dibaca dua kali"
+    ],
+    "answer": 1,
+    "explanation": "Input pertama mengisi a=4, kedua b=7, dan input ketiga menimpa a menjadi 2."
+  },
+  {
+    "id": "io07",
+    "chapter": "C++ — Analisis Kode dan Debugging Lanjutan",
+    "topicId": "input-output",
+    "category": "INPUT & OUTPUT",
+    "difficulty": "susah",
+    "question": "Pengguna memasukkan Budi Santoso 8A.\nstring nama;\ncin >> nama;\ncout << nama;\nApa yang tampil?",
+    "options": [
+      "Budi Santoso 8A",
+      "Budi",
+      "Santoso",
+      "8A",
+      "Budi Santoso",
+      "Input gagal karena ada spasi",
+      "Seluruh teks tanpa spasi",
+      "Nama"
+    ],
+    "answer": 1,
+    "explanation": "cin >> pada string berhenti di whitespace pertama, sehingga hanya Budi yang tersimpan."
+  },
+  {
+    "id": "io08",
+    "chapter": "C++ — Analisis Kode dan Debugging Lanjutan",
+    "topicId": "input-output",
+    "category": "INPUT & OUTPUT",
+    "difficulty": "susah",
+    "question": "int x = 6;\nx += 4;\nx *= 2;\nx -= 5;\nx /= 3;\ncout << x;\nApa hasil akhirnya?",
+    "options": [
+      "5",
+      "6",
+      "7",
+      "10",
+      "15",
+      "3",
+      "9",
+      "4"
+    ],
+    "answer": 0,
+    "explanation": "x berubah 6→10→20→15→5. Pembagian terakhir adalah pembagian integer."
+  },
+  {
+    "id": "io09",
+    "chapter": "C++ — Analisis Kode dan Debugging Lanjutan",
+    "topicId": "input-output",
+    "category": "INPUT & OUTPUT",
+    "difficulty": "susah",
+    "question": "int a = 4, b = 3;\nint c = a++ + b;\nint d = ++a + b;\ncout << a << \" \" << c << \" \" << d;\nApa outputnya?",
+    "options": [
+      "6 7 9",
+      "5 7 8",
+      "6 8 9",
+      "5 8 9",
+      "6 7 8",
+      "4 7 8",
+      "6 9 9",
+      "5 7 9"
+    ],
+    "answer": 0,
+    "explanation": "a++ memakai nilai lama 4 lalu menaikkan a menjadi 5, jadi c=7. ++a menaikkan a menjadi 6 lebih dahulu, sehingga d=9."
+  },
+  {
+    "id": "io10",
+    "chapter": "C++ — Analisis Kode dan Debugging Lanjutan",
+    "topicId": "input-output",
+    "category": "INPUT & OUTPUT",
+    "difficulty": "susah",
+    "question": "int x = 19;\nint a = x / 4;\nint b = x % 4;\nint c = a * b + x;\ncout << a << \" \" << b << \" \" << c;\nApa outputnya?",
+    "options": [
+      "4 3 31",
+      "4 3 12",
+      "3 4 31",
+      "4 4 35",
+      "5 3 34",
+      "3 1 22",
+      "4 3 19",
+      "4 2 27"
+    ],
+    "answer": 0,
+    "explanation": "19/4=4 dan 19%4=3. c=4*3+19=31."
+  },
+  {
+    "id": "io11",
+    "chapter": "C++ — Analisis Kode dan Debugging Lanjutan",
+    "topicId": "input-output",
+    "category": "INPUT & OUTPUT",
+    "difficulty": "susah",
+    "question": "Pengguna memasukkan 9 4.\nint x, y;\ncin >> x >> y;\nx = x - y;\ny = x + y;\nx = y - x;\ncout << x << \" \" << y;\nApa hasilnya?",
+    "options": [
+      "9 4",
+      "4 9",
+      "5 13",
+      "13 5",
+      "4 4",
+      "9 9",
+      "13 9",
+      "5 4"
+    ],
+    "answer": 1,
+    "explanation": "x=5, y=9, kemudian x=4. Output akhirnya 4 9."
+  },
+  {
+    "id": "io12",
+    "chapter": "C++ — Analisis Kode dan Debugging Lanjutan",
+    "topicId": "input-output",
+    "category": "INPUT & OUTPUT",
+    "difficulty": "susah",
+    "question": "int total = 0;\nint nilai = 7;\ntotal = total + nilai / 2;\ntotal = total + nilai % 2;\ncout << total;\nApa hasilnya?",
+    "options": [
+      "3",
+      "4",
+      "5",
+      "7",
+      "8",
+      "3.5",
+      "2",
+      "1"
+    ],
+    "answer": 1,
+    "explanation": "7/2 menghasilkan 3 dan 7%2 menghasilkan 1. Total akhir 4."
+  },
+  {
+    "id": "io13",
+    "chapter": "C++ — Analisis Kode dan Debugging Lanjutan",
+    "topicId": "input-output",
+    "category": "INPUT & OUTPUT",
+    "difficulty": "susah",
+    "question": "int harga = 12500;\nint jumlah = 3;\nint bayar = harga * jumlah;\nint diskon = bayar / 10;\nint akhir = bayar - diskon;\ncout << akhir;\nBerapa nilai akhir?",
+    "options": [
+      "33750",
+      "37500",
+      "35000",
+      "32500",
+      "30000",
+      "36250",
+      "11250",
+      "12500"
+    ],
+    "answer": 0,
+    "explanation": "bayar=37.500; diskon=3.750; akhir=33.750."
+  },
+  {
+    "id": "io14",
+    "chapter": "C++ — Analisis Kode dan Debugging Lanjutan",
+    "topicId": "input-output",
+    "category": "INPUT & OUTPUT",
+    "difficulty": "susah",
+    "question": "int a = 3, b = 8;\nint hasil = a * b - a - b;\na = hasil % 5;\nb = hasil / 5;\ncout << a << \" \" << b;\nApa outputnya?",
+    "options": [
+      "3 2",
+      "4 3",
+      "1 4",
+      "4 5",
+      "2 3",
+      "3 5",
+      "5 4",
+      "0 4"
+    ],
+    "answer": 0,
+    "explanation": "hasil=24−3−8=13. a=13%5=3 dan b=13/5=2."
+  },
+  {
+    "id": "io15",
+    "chapter": "C++ — Analisis Kode dan Debugging Lanjutan",
+    "topicId": "input-output",
+    "category": "INPUT & OUTPUT",
+    "difficulty": "susah",
+    "question": "Pengguna memasukkan 6 4.\nint p, l;\ncin >> p >> l;\nint luas = p * l;\nint keliling = 2 * (p + l);\ncout << luas << \" \" << keliling;\nApa outputnya?",
+    "options": [
+      "24 20",
+      "20 24",
+      "10 20",
+      "24 10",
+      "12 20",
+      "24 12",
+      "20 10",
+      "10 24"
+    ],
+    "answer": 0,
+    "explanation": "Luas=6*4=24 dan keliling=2*(6+4)=20."
+  },
+  {
+    "id": "io16",
+    "chapter": "C++ — Analisis Kode dan Debugging Lanjutan",
+    "topicId": "input-output",
+    "category": "INPUT & OUTPUT",
+    "difficulty": "susah",
+    "question": "int a = 10, b = 3;\ndouble hasil = (a + b) / 2;\ncout << hasil;\nAgar hasil menyimpan rata-rata tepat termasuk pecahan, perubahan paling tepat adalah ....",
+    "options": [
+      "Mengubah pembagi menjadi 2.0",
+      "Mengubah hasil menjadi int",
+      "Mengganti / menjadi %",
+      "Menghapus kurung a+b",
+      "Mengubah a dan b menjadi string",
+      "Mengganti cout menjadi cin",
+      "Menggunakan == sebagai pembagian",
+      "Menambahkan endl setelah deklarasi"
+    ],
+    "answer": 0,
+    "explanation": "a dan b bertipe int, sehingga pembagian dilakukan sebagai integer. Pembagi 2.0 membuat ekspresi floating-point."
+  },
+  {
+    "id": "io17",
+    "chapter": "C++ — Analisis Kode dan Debugging Lanjutan",
+    "topicId": "input-output",
+    "category": "INPUT & OUTPUT",
+    "difficulty": "susah",
+    "question": "int x = 2, y = 5, z = 3;\nx = x + y * z;\ny = x - y;\nz = y - z;\ncout << x << \" \" << y << \" \" << z;\nApa outputnya?",
+    "options": [
+      "17 12 9",
+      "21 16 13",
+      "17 15 12",
+      "15 10 7",
+      "17 12 7",
+      "10 5 2",
+      "21 12 9",
+      "17 10 7"
+    ],
+    "answer": 0,
+    "explanation": "y*z=15, x menjadi 17; y=17−5=12; z=12−3=9."
+  },
+  {
+    "id": "io18",
+    "chapter": "C++ — Analisis Kode dan Debugging Lanjutan",
+    "topicId": "input-output",
+    "category": "INPUT & OUTPUT",
+    "difficulty": "susah",
+    "question": "int nilai = 86;\nint bonus = nilai / 10;\nnilai = nilai + bonus;\nbonus = nilai % 10;\ncout << nilai << \" \" << bonus;\nApa outputnya?",
+    "options": [
+      "94 4",
+      "94 6",
+      "86 8",
+      "92 2",
+      "95 5",
+      "94 8",
+      "86 6",
+      "96 4"
+    ],
+    "answer": 0,
+    "explanation": "bonus awal=8, nilai menjadi 94, lalu bonus diperbarui menjadi 94%10=4."
+  },
+  {
+    "id": "io19",
+    "chapter": "C++ — Analisis Kode dan Debugging Lanjutan",
+    "topicId": "input-output",
+    "category": "INPUT & OUTPUT",
+    "difficulty": "susah",
+    "question": "int a = 20, b = 6;\nint hasil = (a / b) * b + (a % b);\ncout << hasil;\nApa yang ditampilkan?",
+    "options": [
+      "20 karena hasil bagi dikali kembali lalu ditambah sisa",
+      "18 karena bagian sisa diabaikan",
+      "24 karena 3*6+6",
+      "3 karena hanya hasil bagi dipakai",
+      "2 karena hanya sisa dipakai",
+      "120 karena a dikali b",
+      "26 karena a ditambah b",
+      "0 karena pembagian integer selalu dibulatkan ke nol"
+    ],
+    "answer": 0,
+    "explanation": "20/6=3 dan 20%6=2. Maka 3*6+2=20."
+  },
+  {
+    "id": "io20",
+    "chapter": "C++ — Analisis Kode dan Debugging Lanjutan",
+    "topicId": "input-output",
+    "category": "INPUT & OUTPUT",
+    "difficulty": "susah",
+    "question": "Pengguna memasukkan 7.\nint x;\ncin >> x;\nint a = x * x;\nint b = a / x;\nint c = a - b * x;\ncout << a << \" \" << b << \" \" << c;\nApa outputnya?",
+    "options": [
+      "49 7 0",
+      "49 0 7",
+      "7 49 0",
+      "49 7 7",
+      "14 7 0",
+      "49 1 42",
+      "7 7 7",
+      "0 7 49"
+    ],
+    "answer": 0,
+    "explanation": "a=49, b=49/7=7, c=49−7*7=0."
   }
 ];
