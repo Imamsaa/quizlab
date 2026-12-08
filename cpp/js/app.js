@@ -65,11 +65,11 @@
 
 
   const CPP_CODE_LINE_PATTERNS = [
-    /^(?:(?:std::)?(?:int|double|float|char|bool|string|long|short|unsigned|auto)\\b|using\\s+namespace\\b|#include\\b)/,
-    /^(?:if\\b|else\\b|for\\b|while\\b|do\\b|switch\\b|case\\b|default\\b|return\\b|break\\b|continue\\b)/,
-    /^(?:(?:std::)?(?:cout|cin)\\b|endl\\b)/,
-    /^[A-Za-z_]\\w*\\s*(?:=|\\+=|-=|\\*=|\\/=|\\+\\+|--|<<|>>)/,
-    /^(?:[{}]|}\\s*else\\b|\\/\\/)/
+    /^(?:(?:std::)?(?:int|double|float|char|bool|string|long|short|unsigned|auto)\b|using\s+namespace\b|#include\b)/,
+    /^(?:if\b|else\b|for\b|while\b|do\b|switch\b|case\b|default\b|return\b|break\b|continue\b)/,
+    /^(?:(?:std::)?(?:cout|cin)\b|endl\b)/,
+    /^[A-Za-z_]\w*\s*(?:=|\+=|-=|\*=|\/=|\+\+|--|<<|>>)/,
+    /^(?:[{}]|}\s*else\b|\/\/)/
   ];
 
   function isCppCodeLine(line) {
@@ -79,7 +79,7 @@
 
   function splitQuestionSegments(questionText) {
     const segments = [];
-    String(questionText).split('\\n').forEach((line) => {
+    String(questionText).split('\n').forEach((line) => {
       const type = isCppCodeLine(line) ? 'code' : 'text';
       const last = segments[segments.length - 1];
       if (last && last.type === type) {
@@ -90,12 +90,12 @@
     });
 
     return segments
-      .map((segment) => ({ type: segment.type, content: segment.lines.join('\\n') }))
+      .map((segment) => ({ type: segment.type, content: segment.lines.join('\n') }))
       .filter((segment) => segment.content.trim());
   }
 
   function appendHighlightedCodeLine(target, line) {
-    const tokenPattern = /(#include\\s*<[^>]+>|\\/\\/.*|"(?:\\\\.|[^"\\\\])*"|'(?:\\\\.|[^'\\\\])*'|\\b(?:int|double|float|char|bool|string|long|short|unsigned|auto|void|if|else|for|while|do|switch|case|default|return|break|continue|using|namespace|true|false)\\b|\\b(?:std|cout|cin|endl)\\b|\\b\\d+(?:\\.\\d+)?\\b|==|!=|<=|>=|&&|\\|\\||\\+\\+|--|<<|>>|[{}()[\\];,.])/g;
+    const tokenPattern = /(#include\s*<[^>]+>|\/\/.*|"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|\b(?:int|double|float|char|bool|string|long|short|unsigned|auto|void|if|else|for|while|do|switch|case|default|return|break|continue|using|namespace|true|false)\b|\b(?:std|cout|cin|endl)\b|\b\d+(?:\.\d+)?\b|==|!=|<=|>=|&&|\|\||\+\+|--|<<|>>|[{}()[\];,.])/g;
     let cursor = 0;
     let match;
 
@@ -110,7 +110,7 @@
       if (token.startsWith('//')) className = 'cpp-token-comment';
       else if (token.startsWith('#include')) className = 'cpp-token-preprocessor';
       else if (token.startsWith('"') || token.startsWith("'")) className = 'cpp-token-string';
-      else if (/^\\d/.test(token)) className = 'cpp-token-number';
+      else if (/^\d/.test(token)) className = 'cpp-token-number';
       else if (/^(?:std|cout|cin|endl)$/.test(token)) className = 'cpp-token-builtin';
       else if (/^(?:int|double|float|char|bool|string|long|short|unsigned|auto|void|if|else|for|while|do|switch|case|default|return|break|continue|using|namespace|true|false)$/.test(token)) className = 'cpp-token-keyword';
 
@@ -154,7 +154,7 @@
 
     const body = document.createElement('div');
     body.className = 'question-code-body';
-    const lines = String(source).split('\\n');
+    const lines = String(source).split('\n');
 
     lines.forEach((line, index) => {
       const row = document.createElement('div');
