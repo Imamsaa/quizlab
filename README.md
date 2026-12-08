@@ -7,7 +7,7 @@ QuizLab adalah katalog kuis statis berbasis HTML, Tailwind CSS, CSS, dan JavaScr
 Halaman root (`index.html`) berfungsi sebagai katalog. Siswa dapat memilih salah satu modul berikut:
 
 - **Informatika** — `/informatika/` (bank 105 soal, 30 soal per sesi).
-- **C++** — `/cpp/` (bank 60 soal, 50 soal per sesi).
+- **C++** — `/cpp/` (bank 100 soal, 100 soal per sesi, 120 menit).
 - **Microsoft Word** — `/word/` (bank 60 soal, 30 soal per sesi).
 
 Halaman kuis Informatika yang sebelumnya berada di root dipertahankan di `informatika/index.html`. Halaman tersebut tetap menggunakan file mesin dan aset yang sudah ada di root (`js/`, `css/`, dan `assets/`). Modul C++ dan Word tetap berada di folder masing-masing dan tidak diubah alur ujiannya.
