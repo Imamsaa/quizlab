@@ -1,6 +1,6 @@
 # QuizLab C++
 
-Varian QuizLab untuk latihan dasar pemrograman C++ tingkat SMP.
+Varian QuizLab untuk latihan praktik pemrograman C++ tingkat SMP, dengan fokus membaca struktur, menyusun program, menelusuri alur kode, dan melakukan debugging.
 
 ## Materi
 
@@ -20,9 +20,9 @@ Buka folder `cpp/` melalui GitHub Pages atau jalankan `cpp/index.html` dengan Li
 
 ## Konfigurasi ujian
 
-Bank berisi 60 soal (15 per kelompok materi). Satu sesi berisi 50 soal dengan durasi maksimal 45 menit, dipilih secara acak dengan komposisi 12 mudah, 26 sedang, dan 12 sulit.
+Bank berisi 100 soal yang dibagi menjadi lima fokus: struktur program, input/output dan variabel, operator dan percabangan, perulangan, serta debugging. Satu sesi menggunakan seluruh 100 soal dengan durasi maksimal 120 menit. Urutan soal dan pilihan jawaban diacak.
 
-Tidak ada batas tanggal atau jadwal penutupan akses. Peserta dapat membuka dan mengerjakan kuis kapan saja. Setiap sesi tetap memiliki timer maksimal **45 menit** sejak tombol Mulai Ujian ditekan.
+Tidak ada batas tanggal atau jadwal penutupan akses. Peserta dapat membuka dan mengerjakan kuis kapan saja. Setiap sesi memiliki timer maksimal **120 menit** sejak tombol Mulai Ujian ditekan.
 
 ## Google Sheets
 
