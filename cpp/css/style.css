@@ -753,3 +753,46 @@ button:focus-visible, input:focus-visible, select:focus-visible {
   .question-code-number { width: 35px; flex-basis: 35px; padding-right: 9px; }
   .question-code-source { padding-left: 11px; }
 }
+
+
+/* Difficulty and weighted-score UI for the C++ question bank. */
+.question-difficulty {
+  display: inline-flex;
+  align-items: center;
+  min-height: 22px;
+  margin-left: 6px;
+  padding: 3px 9px;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  font-size: 9px;
+  font-weight: 850;
+  letter-spacing: .055em;
+  line-height: 1.2;
+  vertical-align: middle;
+}
+.question-difficulty.difficulty-mudah {
+  border-color: #bde8d2;
+  background: #eaf8f0;
+  color: #19734b;
+}
+.question-difficulty.difficulty-medium {
+  border-color: #c8def7;
+  background: #edf5ff;
+  color: #285f9a;
+}
+.question-difficulty.difficulty-susah {
+  border-color: #edc9c5;
+  background: #fff0ee;
+  color: #a34236;
+}
+.weighted-score-detail {
+  margin: 0;
+  color: #718096;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1.5;
+  text-align: center;
+}
+.review-status {
+  white-space: nowrap;
+}
