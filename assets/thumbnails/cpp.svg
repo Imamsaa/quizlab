@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="680" viewBox="0 0 1200 680" fill="none">
+<defs>
+ <linearGradient id="bg" x1="80" y1="40" x2="1100" y2="650" gradientUnits="userSpaceOnUse"><stop stop-color="#18264D"/><stop offset="1" stop-color="#473D85"/></linearGradient>
+ <linearGradient id="code" x1="340" y1="145" x2="850" y2="510" gradientUnits="userSpaceOnUse"><stop stop-color="#25385F"/><stop offset="1" stop-color="#152544"/></linearGradient>
+ <linearGradient id="cpp" x1="815" y1="105" x2="1020" y2="320" gradientUnits="userSpaceOnUse"><stop stop-color="#85B8FF"/><stop offset="1" stop-color="#4B77DC"/></linearGradient>
+ <filter id="shadow" x="250" y="100" width="780" height="520" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse"><feGaussianBlur stdDeviation="25"/></filter>
+</defs>
+<rect width="1200" height="680" rx="36" fill="url(#bg)"/>
+<circle cx="1040" cy="110" r="210" fill="#9E9BFF" fill-opacity=".12"/>
+<circle cx="130" cy="600" r="250" fill="#60C8FF" fill-opacity=".10"/>
+<path d="M0 506C212 438 346 605 560 539C800 465 1000 470 1200 348V680H0V506Z" fill="#0C1530" fill-opacity=".28"/>
+<g opacity=".12" stroke="#CDD7FF"><path d="M0 140H1200M0 220H1200M0 300H1200M0 380H1200M0 460H1200M0 540H1200M0 620H1200"/><path d="M120 0V680M240 0V680M360 0V680M480 0V680M600 0V680M720 0V680M840 0V680M960 0V680M1080 0V680"/></g>
+<ellipse cx="620" cy="550" rx="350" ry="36" fill="#090F26" fill-opacity=".5" filter="url(#shadow)"/>
+<rect x="292" y="122" width="640" height="414" rx="25" fill="#0E1932" stroke="#A9B8FA" stroke-opacity=".6" stroke-width="6"/>
+<path d="M317 146H907V195H317V146Z" fill="#314268"/>
+<circle cx="347" cy="170" r="8" fill="#FF7B8D"/><circle cx="376" cy="170" r="8" fill="#FFD16B"/><circle cx="405" cy="170" r="8" fill="#76D8B5"/>
+<rect x="328" y="210" width="568" height="301" rx="12" fill="url(#code)"/>
+<g font-family="monospace" font-size="25" font-weight="600">
+ <text x="360" y="260" fill="#A4B7D8">01</text><text x="414" y="260" fill="#C8A8FF">#include</text><text x="550" y="260" fill="#8EE2D2">&lt;iostream&gt;</text>
+ <text x="360" y="307" fill="#A4B7D8">02</text><text x="414" y="307" fill="#E6B8FF">int</text><text x="458" y="307" fill="#FFFFFF"> main() {</text>
+ <text x="360" y="354" fill="#A4B7D8">03</text><text x="466" y="354" fill="#91D5FF">std::cout</text><text x="590" y="354" fill="#FFFFFF"> &lt;&lt; </text><text x="660" y="354" fill="#A8E6B8">"Hello, world!"</text><text x="843" y="354" fill="#FFFFFF">;</text>
+ <text x="360" y="401" fill="#A4B7D8">04</text><text x="466" y="401" fill="#E6B8FF">return</text><text x="560" y="401" fill="#FFD38A"> 0;</text>
+ <text x="360" y="448" fill="#A4B7D8">05</text><text x="414" y="448" fill="#FFFFFF">}</text>
+</g>
+<rect x="332" y="475" width="560" height="29" rx="8" fill="#0D1B35"/>
+<circle cx="352" cy="490" r="5" fill="#72D5B3"/><rect x="370" y="485" width="152" height="10" rx="5" fill="#657DA8"/>
+<g transform="translate(835 80)">
+ <rect width="172" height="172" rx="38" fill="url(#cpp)" stroke="#E0EDFF" stroke-opacity=".75" stroke-width="4"/>
+ <path d="M54 55 28 86 54 117M118 55 144 86 118 117" stroke="#14295D" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+ <path d="M100 44 74 128" stroke="#14295D" stroke-width="10" stroke-linecap="round"/>
+</g>
+<g transform="translate(196 354) rotate(-10)">
+ <rect width="126" height="126" rx="28" fill="#FFD36F"/>
+ <path d="M38 39H88M38 63H88M38 87H74" stroke="#77521D" stroke-width="9" stroke-linecap="round"/>
+</g>
+<g transform="translate(934 398)">
+ <circle cx="74" cy="74" r="74" fill="#79D5BB"/>
+ <path d="M52 55C43 55 36 62 36 71V77C36 86 43 93 52 93H63M96 55C105 55 112 62 112 71V77C112 86 105 93 96 93H85M74 45V103" stroke="#154E4A" stroke-width="9" stroke-linecap="round"/>
+</g>
+</svg>
