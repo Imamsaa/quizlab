@@ -37,3 +37,7 @@ Poin maksimum sesi adalah **2.100**. Nilai akhir dikonversi ke skala 0–100 den
 ## Google Sheets
 
 QuizLab C++ menggunakan URL Google Apps Script yang sama dengan QuizLab utama dan QuizLab Word. Data yang dikirim tetap nama peserta, waktu submit server, dan nilai akhir. Tidak ada Apps Script baru dan tidak ada perubahan pada `../apps-script/Code.gs`.
+
+## Hasil dan pembahasan
+
+Setelah ujian selesai, bagian pembahasan ditampilkan langsung pada halaman hasil. Peserta dapat melihat jawaban yang dipilih, jawaban yang benar, poin tiap soal, serta penjelasan. Tombol **Ulangi Lagi** memulai sesi baru secara langsung dengan nama peserta yang sama.
