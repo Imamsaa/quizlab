@@ -1,9 +1,4 @@
-/*
- * BANK SOAL QUIZLAB C++
- * Fokus: struktur program, input/output, operator dan percabangan, perulangan, serta debugging.
- * Semua 100 soal berkategori SUSAH dan memiliki delapan pilihan A-H.
- * Jawaban benar +21, salah -3, dan kosong 0.
- */
+/* QuizLab C++ — Tantangan lanjutan. Semua soal SUSAH dengan opsi A-H. Benar +21, salah -3, kosong 0. */
 window.QUIZ_CONFIG = {
   "id": "quizlab-cpp",
   "title": "Kuis Praktik C++",
@@ -67,403 +62,403 @@ window.QUIZ_CONFIG = {
 window.QUIZ_QUESTIONS = [
   {
     "id": "st01",
-    "chapter": "C++ — Praktik Struktur, Pembuatan, dan Debugging",
+    "chapter": "C++ — Analisis Kode dan Debugging Lanjutan",
     "topicId": "struktur-program",
     "category": "STRUKTUR PROGRAM",
     "difficulty": "susah",
-    "question": "Manakah susunan program C++ paling tepat untuk menampilkan teks Halo?",
+    "question": "Perhatikan program:\n#include <iostream>\nint main() {\n  int nilai = 7;\n  std::cout << nilai + 5;\n  return 0;\n}\nManakah pernyataan yang tepat?",
     "options": [
-      "#include <iostream>\nusing namespace std;\nint main() {\n  cout << \"Halo\";\n  return 0;\n}",
-      "int main() {\n#include <iostream>\n  cout << \"Halo\";\n}",
-      "using namespace std;\ncout << \"Halo\";\n#include <iostream>",
-      "#include <iostream>\nmain {\n  cout << \"Halo\";\n  return 0;\n}",
-      "Menggunakan cin untuk menampilkan teks ke layar.",
-      "Menulis int main; tanpa tanda kurung.",
-      "Menggunakan tanda kurung siku [ ] untuk membatasi blok fungsi.",
-      "Menempatkan return 0; sebelum perintah output."
+      "Gagal karena cout harus ditulis tanpa std::",
+      "Berhasil dikompilasi dan menampilkan 12",
+      "Gagal karena using namespace std wajib",
+      "Berhasil tetapi tidak menampilkan apa pun",
+      "Gagal karena main harus bertipe void",
+      "Menampilkan 7 lalu 5 pada baris berbeda",
+      "Gagal karena return harus sebelum cout",
+      "Menampilkan teks literal nilai + 5"
     ],
-    "answer": 0,
-    "explanation": "Program dasar memuat header iostream, fungsi main(), blok kurung kurawal, perintah cout, dan penutup return 0."
+    "answer": 1,
+    "explanation": "std::cout sudah menyebut namespace secara lengkap. Nilai 7 ditambah 5, sehingga outputnya 12."
   },
   {
     "id": "st02",
-    "chapter": "C++ — Praktik Struktur, Pembuatan, dan Debugging",
+    "chapter": "C++ — Analisis Kode dan Debugging Lanjutan",
     "topicId": "struktur-program",
     "category": "STRUKTUR PROGRAM",
     "difficulty": "susah",
-    "question": "Perhatikan kode berikut:\nint main() {\n  cout << \"ICT\";\n  return 0;\n}\nApa yang perlu ditambahkan agar cout dikenali oleh compiler?",
+    "question": "Perhatikan program:\nint nilai = 12;\n{\n  int bonus = 4;\n  cout << nilai + bonus << \" \";\n}\ncout << nilai;\nApa keluarannya jika potongan tersebut berada di dalam main?",
     "options": [
-      "#include <iostream> dan using namespace std;",
-      "#include <photo.h>",
-      "return 0 di bagian paling atas",
-      "tanda // sebelum cout",
-      "Menulis int main; tanpa tanda kurung.",
-      "Menggunakan tanda kurung siku [ ] untuk membatasi blok fungsi.",
-      "Menempatkan return 0; sebelum perintah output.",
-      "Menulis teks keluaran tanpa tanda petik."
+      "12 16",
+      "16 16",
+      "16 12",
+      "12 12",
+      "4 12",
+      "16 4",
+      "12 4",
+      "Gagal karena nilai tidak dapat dipakai di blok dalam"
     ],
-    "answer": 0,
-    "explanation": "cout disediakan oleh pustaka iostream. Dengan using namespace std, cout dapat ditulis tanpa awalan std::."
+    "answer": 2,
+    "explanation": "Di dalam blok, nilai+bonus adalah 16. Setelah blok berakhir, nilai tetap 12. Output 16 12."
   },
   {
     "id": "st03",
-    "chapter": "C++ — Praktik Struktur, Pembuatan, dan Debugging",
+    "chapter": "C++ — Analisis Kode dan Debugging Lanjutan",
     "topicId": "struktur-program",
     "category": "STRUKTUR PROGRAM",
     "difficulty": "susah",
-    "question": "Baris berikut menyebabkan error saat dikompilasi:\nint umur = 13\nPerbaikan yang tepat adalah ....",
+    "question": "Perhatikan kode:\nint a = 4;\nint b = 7;\nif (a < b)\n  if (b < 5)\n    cout << \"X\";\n  else\n    cout << \"Y\";\nApa yang tampil?",
     "options": [
-      "int umur = 13;",
-      "int umur == 13;",
-      "int umur : 13;",
-      "int umur",
-      "Menggunakan tanda kurung siku [ ] untuk membatasi blok fungsi.",
-      "Menempatkan return 0; sebelum perintah output.",
-      "Menulis teks keluaran tanpa tanda petik.",
-      "Menggunakan #include <cout> untuk menyediakan cout."
+      "X",
+      "Y",
+      "XY",
+      "Tidak ada keluaran karena else milik if pertama",
+      "Program gagal dikompilasi",
+      "X dan Y pada baris berbeda",
+      "Y lalu X",
+      "Program masuk infinite loop"
     ],
-    "answer": 0,
-    "explanation": "Deklarasi variabel merupakan pernyataan yang diakhiri titik koma."
+    "answer": 1,
+    "explanation": "a<b benar. Kondisi b<5 salah. else berpasangan dengan if terdekat, sehingga Y tampil."
   },
   {
     "id": "st04",
-    "chapter": "C++ — Praktik Struktur, Pembuatan, dan Debugging",
+    "chapter": "C++ — Analisis Kode dan Debugging Lanjutan",
     "topicId": "struktur-program",
     "category": "STRUKTUR PROGRAM",
     "difficulty": "susah",
-    "question": "Bagian program yang menjadi titik awal eksekusi program C++ adalah ....",
+    "question": "Perhatikan:\nint main() {\n  cout << \"A\";\n  return 0;\n  cout << \"B\";\n}\nPernyataan yang tepat adalah ....",
     "options": [
-      "int main()",
-      "#include",
-      "cout",
-      "return",
-      "Menempatkan return 0; sebelum perintah output.",
-      "Menulis teks keluaran tanpa tanda petik.",
-      "Menggunakan #include <cout> untuk menyediakan cout.",
-      "Menulis cout >> \"Halo\"; untuk menampilkan teks."
+      "Output AB",
+      "Output B",
+      "Program gagal dikompilasi karena cout setelah return dilarang",
+      "Hanya A yang tampil karena return mengakhiri fungsi",
+      "Hanya B yang tampil",
+      "Program menampilkan A dan B dua kali",
+      "Output tidak dapat ditentukan",
+      "Program mengulang fungsi main"
     ],
-    "answer": 0,
-    "explanation": "Eksekusi program C++ dimulai dari fungsi main()."
+    "answer": 3,
+    "explanation": "return 0 mengakhiri fungsi main. Pernyataan cout setelahnya tidak dieksekusi."
   },
   {
     "id": "st05",
-    "chapter": "C++ — Praktik Struktur, Pembuatan, dan Debugging",
+    "chapter": "C++ — Analisis Kode dan Debugging Lanjutan",
     "topicId": "struktur-program",
     "category": "STRUKTUR PROGRAM",
     "difficulty": "susah",
-    "question": "Perhatikan kode:\nint main() {\n  // cout << \"A\";\n  cout << \"B\";\n  return 0;\n}\nApa yang tampil?",
+    "question": "Perhatikan program:\nint main() {\n  int skor = 80;\n  int skor = 90;\n  cout << skor;\n  return 0;\n}\nApa penyebab utama gagal dikompilasi?",
     "options": [
-      "A",
-      "B",
-      "AB",
-      "Tidak ada keluaran",
-      "Menulis teks keluaran tanpa tanda petik.",
-      "Menggunakan #include <cout> untuk menyediakan cout.",
-      "Menulis cout >> \"Halo\"; untuk menampilkan teks.",
-      "Menaruh perintah cout di luar fungsi main tanpa fungsi pembungkus."
+      "int tidak boleh berisi 80",
+      "Variabel skor dideklarasikan dua kali pada scope yang sama",
+      "cout tidak dapat menampilkan int",
+      "Nama variabel harus kapital",
+      "Variabel wajib bertipe double",
+      "Nilai 90 harus string",
+      "return 0 harus sebelum deklarasi",
+      "Variabel lokal tidak boleh dibuat di main"
     ],
     "answer": 1,
-    "explanation": "Baris yang diawali // adalah komentar, sehingga tidak dieksekusi. Hanya B yang ditampilkan."
+    "explanation": "Dua deklarasi bernama skor berada pada scope yang sama, sehingga deklarasi kedua tidak sah."
   },
   {
     "id": "st06",
-    "chapter": "C++ — Praktik Struktur, Pembuatan, dan Debugging",
+    "chapter": "C++ — Analisis Kode dan Debugging Lanjutan",
     "topicId": "struktur-program",
     "category": "STRUKTUR PROGRAM",
     "difficulty": "susah",
-    "question": "Urutan yang benar untuk membuat program sederhana yang memakai cin dan cout adalah ....",
+    "question": "Perhatikan:\ncout << \"Mulai\";\n// cout << \"Rahasia\";\ncout << \"Selesai\";\nApa keluaran persisnya?",
     "options": [
-      "Header iostream → using namespace std → int main() → pernyataan → return 0",
-      "int main() → return 0 → header iostream → pernyataan",
-      "cout → #include → using namespace std → main",
-      "return 0 → cin → int main() → header",
-      "Menggunakan #include <cout> untuk menyediakan cout.",
-      "Menulis cout >> \"Halo\"; untuk menampilkan teks.",
-      "Menaruh perintah cout di luar fungsi main tanpa fungsi pembungkus.",
-      "Menutup blok fungsi dengan tanda kurung biasa )."
+      "Mulai Rahasia Selesai",
+      "Mulai lalu Selesai pada baris baru",
+      "MulaiSelesai",
+      "Rahasia",
+      "SelesaiMulai",
+      "MulaiSelesaiRahasia",
+      "Tidak ada keluaran",
+      "Gagal karena komentar berada di main"
     ],
-    "answer": 0,
-    "explanation": "Header ditulis sebelum fungsi yang menggunakannya. Pernyataan program berada di dalam main(), lalu fungsi diakhiri dengan return 0."
+    "answer": 2,
+    "explanation": "Baris Rahasia adalah komentar. cout tidak menambahkan spasi otomatis, sehingga hasilnya MulaiSelesai."
   },
   {
     "id": "st07",
-    "chapter": "C++ — Praktik Struktur, Pembuatan, dan Debugging",
+    "chapter": "C++ — Analisis Kode dan Debugging Lanjutan",
     "topicId": "struktur-program",
     "category": "STRUKTUR PROGRAM",
     "difficulty": "susah",
-    "question": "Perhatikan kode:\n#include <iostream>\nusing namespace std;\nint main() {\n  cout << \"Mulai\";\n  return 0;\nBaris apa yang kurang agar blok main tertutup dengan benar?",
+    "question": "Perhatikan struktur:\nint nilai = 90;\nif (nilai >= 75) {\n  cout << \"Lulus\";\nelse {\n  cout << \"Remedial\";\n}\nApa perbaikan strukturnya?",
     "options": [
-      "}",
-      ";",
-      "endl",
-      "#include <main>",
-      "Menulis cout >> \"Halo\"; untuk menampilkan teks.",
-      "Menaruh perintah cout di luar fungsi main tanpa fungsi pembungkus.",
-      "Menutup blok fungsi dengan tanda kurung biasa ).",
-      "Mengganti main() dengan start() sebagai titik masuk standar."
+      "Menambahkan } sebelum else untuk menutup blok if",
+      "Menghapus { setelah if dan mengganti else menjadi for",
+      "Memindahkan return 0 di antara if dan else",
+      "Mengganti >= menjadi =",
+      "Menambahkan ; setelah else",
+      "Menghapus kurung penutup main",
+      "Memindahkan cout Remedial sebelum else",
+      "Mengganti nilai menjadi string"
     ],
     "answer": 0,
-    "explanation": "Kurung kurawal penutup } diperlukan untuk menutup blok fungsi main()."
+    "explanation": "Blok if harus ditutup sebelum else. Tambahkan kurung kurawal penutup setelah cout Lulus."
   },
   {
     "id": "st08",
-    "chapter": "C++ — Praktik Struktur, Pembuatan, dan Debugging",
+    "chapter": "C++ — Analisis Kode dan Debugging Lanjutan",
     "topicId": "struktur-program",
     "category": "STRUKTUR PROGRAM",
     "difficulty": "susah",
-    "question": "Apa keluaran kode berikut?\nint main() {\n  cout << \"Satu\" << endl;\n  cout << \"Dua\";\n  return 0;\n}",
+    "question": "Perhatikan:\nint angka = 5;\n{\n  int angka = 9;\n  cout << angka;\n}\ncout << angka;\nApa outputnya jika seluruh potongan berada dalam main?",
     "options": [
-      "SatuDua pada satu baris",
-      "Satu dan Dua pada baris berbeda",
-      "Dua lalu Satu",
-      "Tidak ada keluaran",
-      "Menaruh perintah cout di luar fungsi main tanpa fungsi pembungkus.",
-      "Menutup blok fungsi dengan tanda kurung biasa ).",
-      "Mengganti main() dengan start() sebagai titik masuk standar.",
-      "Menghapus kurung kurawal pembuka setelah main()."
+      "55",
+      "99",
+      "95",
+      "59",
+      "Gagal karena angka dideklarasikan dua kali",
+      "Menampilkan 5 saja",
+      "Menampilkan 9 saja",
+      "Blok tambahan tidak boleh dibuat"
     ],
-    "answer": 1,
-    "explanation": "endl memindahkan keluaran ke baris baru. Karena itu Satu dan Dua tampil pada baris berbeda."
+    "answer": 2,
+    "explanation": "Variabel angka lokal bernilai 9 hanya di dalam blok. Setelah blok ditutup, angka luar bernilai 5. Output 95."
   },
   {
     "id": "st09",
-    "chapter": "C++ — Praktik Struktur, Pembuatan, dan Debugging",
+    "chapter": "C++ — Analisis Kode dan Debugging Lanjutan",
     "topicId": "struktur-program",
     "category": "STRUKTUR PROGRAM",
     "difficulty": "susah",
-    "question": "Perhatikan perintah:\ncout << \"Nilai\" << 85 << \"A\";\nApa hasil tampilannya?",
+    "question": "Perhatikan:\ncout << \"A\";\ncout << \"B\" << endl;\ncout << \"C\";\ncout << \"D\";\nBagaimana susunan outputnya?",
     "options": [
-      "Nilai 85 A",
-      "Nilai85A",
-      "85NilaiA",
-      "Nilai\n85\nA",
-      "Menutup blok fungsi dengan tanda kurung biasa ).",
-      "Mengganti main() dengan start() sebagai titik masuk standar.",
-      "Menghapus kurung kurawal pembuka setelah main().",
-      "Menempatkan #include <iostream> setelah baris yang menggunakan cout."
+      "ABCD dalam satu baris",
+      "A lalu B pada baris kedua, CD pada baris ketiga",
+      "AB pada baris pertama dan CD pada baris kedua",
+      "A pada baris pertama, BCD pada baris kedua",
+      "AB, C, dan D masing-masing baris baru",
+      "DCBA",
+      "Hanya ABC",
+      "Hanya AB"
     ],
-    "answer": 1,
-    "explanation": "cout tidak menambahkan spasi atau baris baru secara otomatis. Hasilnya adalah Nilai85A."
+    "answer": 2,
+    "explanation": "A dan B dicetak sebelum endl; C dan D dicetak pada baris berikutnya. Jadi AB lalu CD."
   },
   {
     "id": "st10",
-    "chapter": "C++ — Praktik Struktur, Pembuatan, dan Debugging",
+    "chapter": "C++ — Analisis Kode dan Debugging Lanjutan",
     "topicId": "struktur-program",
     "category": "STRUKTUR PROGRAM",
     "difficulty": "susah",
-    "question": "Kamu ingin membuat variabel bilangan bulat bernama jumlah dengan nilai awal 0. Baris yang benar adalah ....",
+    "question": "Perhatikan:\nint x = 3;\n{\n  int y = x + 2;\n  x = y * 2;\n}\ncout << x;\nApa hasilnya?",
     "options": [
-      "int jumlah = 0;",
-      "jumlah int = 0;",
-      "int = jumlah 0;",
-      "jumlah = int(0);",
-      "Mengganti main() dengan start() sebagai titik masuk standar.",
-      "Menghapus kurung kurawal pembuka setelah main().",
-      "Menempatkan #include <iostream> setelah baris yang menggunakan cout.",
-      "Menggunakan satu garis miring / untuk komentar satu baris."
+      "3",
+      "5",
+      "7",
+      "10",
+      "6",
+      "13",
+      "Gagal karena y hanya lokal",
+      "5 lalu 10"
     ],
-    "answer": 0,
-    "explanation": "Tipe data ditulis sebelum nama variabel, kemudian nilai awal diberikan menggunakan tanda =."
+    "answer": 3,
+    "explanation": "y=5. Nilai x diubah menjadi y*2=10. Perubahan x tetap berlaku setelah blok berakhir."
   },
   {
     "id": "st11",
-    "chapter": "C++ — Praktik Struktur, Pembuatan, dan Debugging",
+    "chapter": "C++ — Analisis Kode dan Debugging Lanjutan",
     "topicId": "struktur-program",
     "category": "STRUKTUR PROGRAM",
     "difficulty": "susah",
-    "question": "Jika program tidak menggunakan baris using namespace std;, bagaimana cara menulis perintah untuk menampilkan teks?",
+    "question": "Perhatikan:\nint nilai = 80;\ncout << Nilai;\nMengapa compiler melaporkan identifier tidak dikenal?",
     "options": [
-      "std::cout << \"Halo\";",
-      "system::cout << \"Halo\";",
-      "cout::std << \"Halo\";",
-      "iostream << \"Halo\";",
-      "Menghapus kurung kurawal pembuka setelah main().",
-      "Menempatkan #include <iostream> setelah baris yang menggunakan cout.",
-      "Menggunakan satu garis miring / untuk komentar satu baris.",
-      "Menggunakan titik koma ; sebagai pembuka blok fungsi."
+      "nilai dan Nilai dianggap dua identifier berbeda",
+      "int harus dicetak memakai cin",
+      "cout hanya menerima huruf kecil",
+      "Nama variabel maksimal lima karakter",
+      "Nilai harus bertipe string",
+      "Identifier harus diawali angka",
+      "C++ tidak mendukung variabel lokal",
+      "return 0 harus sebelum cout"
     ],
     "answer": 0,
-    "explanation": "Tanpa using namespace std, anggota namespace std harus ditulis dengan awalan std::, misalnya std::cout."
+    "explanation": "C++ case-sensitive. Variabel dideklarasikan sebagai nilai, tetapi dipanggil sebagai Nilai."
   },
   {
     "id": "st12",
-    "chapter": "C++ — Praktik Struktur, Pembuatan, dan Debugging",
+    "chapter": "C++ — Analisis Kode dan Debugging Lanjutan",
     "topicId": "struktur-program",
     "category": "STRUKTUR PROGRAM",
     "difficulty": "susah",
-    "question": "Perhatikan kode:\nint main() {\n  int nilai = 80;\n  {\n    int bonus = 5;\n    cout << nilai + bonus;\n  }\n  return 0;\n}\nApa keluaran program?",
+    "question": "Perhatikan:\nint a = 2;\ncout << a;\n{\n  int b = 3;\n  cout << b;\n}\ncout << a;\nApa urutan output?",
     "options": [
-      "80",
-      "5",
-      "85",
-      "Error karena nilai tidak dapat dibaca",
-      "Menempatkan #include <iostream> setelah baris yang menggunakan cout.",
-      "Menggunakan satu garis miring / untuk komentar satu baris.",
-      "Menggunakan titik koma ; sebagai pembuka blok fungsi.",
-      "Menulis return 0; setelah kurung kurawal penutup main."
+      "232",
+      "223",
+      "323",
+      "233",
+      "23",
+      "32",
+      "Gagal karena blok terpisah",
+      "Gagal karena dua cout"
     ],
-    "answer": 2,
-    "explanation": "Variabel nilai dapat diakses di blok dalam, begitu juga bonus. Penjumlahannya menghasilkan 85."
+    "answer": 0,
+    "explanation": "Program mencetak a=2, b=3, lalu a=2 lagi tanpa spasi otomatis."
   },
   {
     "id": "st13",
-    "chapter": "C++ — Praktik Struktur, Pembuatan, dan Debugging",
+    "chapter": "C++ — Analisis Kode dan Debugging Lanjutan",
     "topicId": "struktur-program",
     "category": "STRUKTUR PROGRAM",
     "difficulty": "susah",
-    "question": "Manakah penulisan fungsi main yang benar untuk program C++ biasa?",
+    "question": "Perhatikan:\nint main() {\n  {\n    int poin = 10;\n  }\n  cout << poin;\n  return 0;\n}\nApa hasil kompilasinya?",
     "options": [
-      "int main() { /* isi program */ return 0; }",
-      "main int() { /* isi program */ }",
-      "function main() { }",
-      "void main { return 0; }",
-      "Menggunakan satu garis miring / untuk komentar satu baris.",
-      "Menggunakan titik koma ; sebagai pembuka blok fungsi.",
-      "Menulis return 0; setelah kurung kurawal penutup main.",
-      "Menuliskan fungsi utama sebagai main[]."
+      "Berhasil dan menampilkan 10",
+      "Berhasil tetapi output kosong",
+      "Gagal karena poin berada di luar scope saat dipanggil",
+      "Gagal karena blok tambahan tidak boleh ada",
+      "Berhasil dan menampilkan 0",
+      "Menampilkan alamat memori poin",
+      "Gagal karena int tidak boleh di blok",
+      "Berhasil jika ditambah endl"
     ],
-    "answer": 0,
-    "explanation": "Bentuk standar yang umum dipakai adalah int main() dengan blok kurung kurawal dan nilai kembali integer."
+    "answer": 2,
+    "explanation": "poin hanya berlaku di dalam blok tempat deklarasinya. Setelah blok berakhir, poin tidak dapat diakses."
   },
   {
     "id": "st14",
-    "chapter": "C++ — Praktik Struktur, Pembuatan, dan Debugging",
+    "chapter": "C++ — Analisis Kode dan Debugging Lanjutan",
     "topicId": "struktur-program",
     "category": "STRUKTUR PROGRAM",
     "difficulty": "susah",
-    "question": "Perhatikan kode:\n#include <iostream>\nusing namespace std;\nint main(); {\n  cout << \"Belajar\";\n  return 0;\n}\nApa penyebab utama kode tersebut salah?",
+    "question": "Perhatikan:\ncout << \"Nilai=\";\n{\n  cout << 10;\n}\ncout << \";\";\ncout << \"Selesai\";\nApa output persisnya?",
     "options": [
-      "Titik koma setelah main() mengakhiri deklarasi fungsi sebelum blok dibuka",
-      "cout tidak boleh berada di dalam main",
-      "return 0 harus berada sebelum cout",
-      "iostream tidak dapat digunakan pada C++",
-      "Menggunakan titik koma ; sebagai pembuka blok fungsi.",
-      "Menulis return 0; setelah kurung kurawal penutup main.",
-      "Menuliskan fungsi utama sebagai main[].",
-      "Menggunakan endl untuk menerima input keyboard."
+      "Nilai=10;Selesai",
+      "Nilai= 10 ; Selesai",
+      "Nilai=10 lalu Selesai pada baris baru",
+      "10;Nilai=Selesai",
+      "Nilai=;10Selesai",
+      "Gagal karena cout beda blok",
+      "Nilai=10; lalu Selesai pada baris baru",
+      "Nilai=10Selesai;"
     ],
     "answer": 0,
-    "explanation": "Tanda titik koma setelah main() membuatnya menjadi deklarasi fungsi, sehingga blok { } tidak menjadi badan fungsi tersebut."
+    "explanation": "Blok tidak menambahkan spasi atau newline. Semua keluaran digabung sesuai urutan perintah."
   },
   {
     "id": "st15",
-    "chapter": "C++ — Praktik Struktur, Pembuatan, dan Debugging",
+    "chapter": "C++ — Analisis Kode dan Debugging Lanjutan",
     "topicId": "struktur-program",
     "category": "STRUKTUR PROGRAM",
     "difficulty": "susah",
-    "question": "Kode yang tepat untuk menampilkan teks Nama: Rani dengan satu baris perintah adalah ....",
+    "question": "Perhatikan:\nint nilai = 50;\nif (nilai >= 75); {\n  cout << \"Lulus\";\n}\nApa yang terjadi?",
     "options": [
-      "cout << \"Nama: Rani\";",
-      "cin >> \"Nama: Rani\";",
-      "cout >> \"Nama: Rani\";",
-      "print(\"Nama: Rani\");",
-      "Menulis return 0; setelah kurung kurawal penutup main.",
-      "Menuliskan fungsi utama sebagai main[].",
-      "Menggunakan endl untuk menerima input keyboard.",
-      "Mendeklarasikan cout sebagai variabel bertipe int."
+      "Lulus hanya tampil jika nilai minimal 75",
+      "Blok if kosong karena titik koma mengakhiri if; blok sesudahnya berjalan tanpa syarat",
+      "Gagal dikompilasi karena titik koma setelah if",
+      "Menampilkan Remedial",
+      "Loop berjalan terus",
+      "Blok setelah if tidak pernah berjalan",
+      "Compiler menganggap blok sebagai komentar",
+      "Output bergantung nilai sebelumnya"
     ],
-    "answer": 0,
-    "explanation": "cout digunakan untuk mengirim teks ke layar dengan operator <<."
+    "answer": 1,
+    "explanation": "Titik koma menjadikan badan if kosong. Blok berikutnya adalah blok mandiri, sehingga cout tetap berjalan."
   },
   {
     "id": "st16",
-    "chapter": "C++ — Praktik Struktur, Pembuatan, dan Debugging",
+    "chapter": "C++ — Analisis Kode dan Debugging Lanjutan",
     "topicId": "struktur-program",
     "category": "STRUKTUR PROGRAM",
     "difficulty": "susah",
-    "question": "Perhatikan kode:\nint nilai = 70;\n{\n  int nilai = 90;\n  cout << nilai << \" \";\n}\ncout << nilai;\nApa keluaran program jika seluruh baris tersebut berada di dalam main()?",
+    "question": "Perhatikan:\nint x = 4;\n{\n  int y = x + 3;\n  x = y - 1;\n}\n{\n  int x = 20;\n  cout << x << \" \";\n}\ncout << x;\nApa outputnya?",
     "options": [
-      "70 70",
-      "90 90",
-      "90 70",
-      "70 90",
-      "Menuliskan fungsi utama sebagai main[].",
-      "Menggunakan endl untuk menerima input keyboard.",
-      "Mendeklarasikan cout sebagai variabel bertipe int.",
-      "Mengganti kurung kurawal fungsi dengan tanda kurung siku."
+      "20 4",
+      "20 6",
+      "7 6",
+      "20 20",
+      "6 20",
+      "4 20",
+      "Gagal karena x dideklarasikan ulang",
+      "Gagal karena y tidak dapat dipakai"
     ],
-    "answer": 2,
-    "explanation": "Variabel nilai di dalam blok menutupi variabel luar selama blok tersebut aktif. Setelah blok berakhir, nilai luar yang bernilai 70 digunakan."
+    "answer": 1,
+    "explanation": "Blok pertama mengubah x luar menjadi 6. Blok kedua membuat x lokal 20. Setelah blok kedua, x luar tetap 6."
   },
   {
     "id": "st17",
-    "chapter": "C++ — Praktik Struktur, Pembuatan, dan Debugging",
+    "chapter": "C++ — Analisis Kode dan Debugging Lanjutan",
     "topicId": "struktur-program",
     "category": "STRUKTUR PROGRAM",
     "difficulty": "susah",
-    "question": "Perhatikan kode:\n#include <iostream>\nint main() {\n  std::cout << \"Siap\";\n  return 0;\n}\nMengapa kode tersebut dapat menggunakan std::cout tanpa using namespace std?",
+    "question": "Perhatikan:\n#include <iostream>\nint main() {\n  using namespace std;\n  cout << \"OK\";\n  return 0;\n}\nPernyataan yang benar adalah ....",
     "options": [
-      "Karena cout dipanggil dengan namespace lengkap std::",
-      "Karena compiler otomatis menambahkan using namespace std",
-      "Karena int main mengaktifkan semua namespace",
-      "Karena std:: hanya berlaku untuk variabel",
-      "Menggunakan endl untuk menerima input keyboard.",
-      "Mendeklarasikan cout sebagai variabel bertipe int.",
-      "Mengganti kurung kurawal fungsi dengan tanda kurung siku.",
-      "Menempatkan seluruh perintah program setelah return 0."
+      "Gagal karena using namespace harus selalu di luar main",
+      "Berhasil karena using namespace boleh berada dalam block scope",
+      "Gagal karena cout harus std::cout walaupun namespace sudah digunakan",
+      "Berhasil tetapi output kosong",
+      "Gagal karena main harus void",
+      "Menampilkan teks using namespace std",
+      "iostream tidak menyediakan cout",
+      "return 0 harus di atas"
     ],
-    "answer": 0,
-    "explanation": "Penulisan std::cout secara eksplisit menunjukkan bahwa cout berasal dari namespace std."
+    "answer": 1,
+    "explanation": "Using-directive boleh berada di scope blok, termasuk di dalam main."
   },
   {
     "id": "st18",
-    "chapter": "C++ — Praktik Struktur, Pembuatan, dan Debugging",
+    "chapter": "C++ — Analisis Kode dan Debugging Lanjutan",
     "topicId": "struktur-program",
     "category": "STRUKTUR PROGRAM",
     "difficulty": "susah",
-    "question": "Perhatikan kode:\n#include <iostream>\nusing namespace std;\nint main() {\n  cout << \"A\";\n  if (true) {\n    cout << \"B\";\n  return 0;\n}\nApa perbaikan struktur yang diperlukan?",
+    "question": "Perhatikan:\nint total = 0;\nfor (int i = 1; i <= 2; i++) {\n  int tambahan = i * 3;\n  total += tambahan;\n}\ncout << total;\nMengapa total dapat digunakan setelah loop?",
     "options": [
-      "Menambahkan } untuk menutup blok if sebelum return 0",
-      "Menghapus #include <iostream>",
-      "Mengganti cout menjadi cin",
-      "Menghapus kurung buka pada main",
-      "Mendeklarasikan cout sebagai variabel bertipe int.",
-      "Mengganti kurung kurawal fungsi dengan tanda kurung siku.",
-      "Menempatkan seluruh perintah program setelah return 0.",
-      "Menggunakan tanda << untuk menutup fungsi main."
+      "total dideklarasikan pada scope main, sedangkan tambahan hanya di scope loop",
+      "semua variabel dalam for menjadi global",
+      "int selalu hidup sampai komputer mati",
+      "cout memperpanjang masa hidup variabel",
+      "total dan tambahan berada pada scope yang sama",
+      "for menghapus aturan scope",
+      "return 0 membuat semua variabel aktif",
+      "total merupakan kata kunci C++"
     ],
     "answer": 0,
-    "explanation": "Blok if harus ditutup sebelum return 0 dan sebelum penutup fungsi main()."
+    "explanation": "total dideklarasikan di scope luar. tambahan hanya tersedia di dalam blok loop."
   },
   {
     "id": "st19",
-    "chapter": "C++ — Praktik Struktur, Pembuatan, dan Debugging",
+    "chapter": "C++ — Analisis Kode dan Debugging Lanjutan",
     "topicId": "struktur-program",
     "category": "STRUKTUR PROGRAM",
     "difficulty": "susah",
-    "question": "Perhatikan kode:\n#include <iostream>\nusing namespace std;\nint main() {\n  int a = 4;\n  int b = 6;\n  cout << a + b << endl;\n  return 0;\n}\nBagian manakah yang bertugas mengakhiri fungsi main dengan status sukses?",
+    "question": "Perhatikan:\ncout << \"A\";\n{\n  cout << \"B\";\n  {\n    cout << \"C\";\n  }\n  cout << \"D\";\n}\ncout << \"E\";\nApa outputnya?",
     "options": [
-      "int a = 4;",
-      "cout << a + b << endl;",
-      "return 0;",
-      "#include <iostream>",
-      "Mengganti kurung kurawal fungsi dengan tanda kurung siku.",
-      "Menempatkan seluruh perintah program setelah return 0.",
-      "Menggunakan tanda << untuk menutup fungsi main.",
-      "Menghapus pasangan kurung tutup pada fungsi."
+      "ABCDE",
+      "ACBDE",
+      "ABDEC",
+      "EDCBA",
+      "ABCD",
+      "ACE",
+      "ABCED",
+      "Gagal karena blok bersarang"
     ],
-    "answer": 2,
-    "explanation": "return 0 mengakhiri fungsi main dan secara konvensi menunjukkan program selesai dengan sukses."
+    "answer": 0,
+    "explanation": "Kurung kurawal membatasi scope tetapi tidak mengubah urutan eksekusi statement."
   },
   {
     "id": "st20",
-    "chapter": "C++ — Praktik Struktur, Pembuatan, dan Debugging",
+    "chapter": "C++ — Analisis Kode dan Debugging Lanjutan",
     "topicId": "struktur-program",
     "category": "STRUKTUR PROGRAM",
     "difficulty": "susah",
-    "question": "Kamu ingin menampilkan tiga baris: Mulai, Proses, Selesai. Manakah implementasi yang benar?",
+    "question": "Perhatikan:\n#include <iostream>\nint main() {\n  int nilai = 10\n  std::cout << nilai;\n  return 0\n}\nPerbaikan minimal agar program dikompilasi adalah ....",
     "options": [
-      "cout << \"Mulai\" << endl;\ncout << \"Proses\" << endl;\ncout << \"Selesai\";",
-      "cout >> \"Mulai\" >> \"Proses\" >> \"Selesai\";",
-      "cin << \"Mulai\" << endl;\ncin << \"Proses\";",
-      "cout << Mulai;\ncout << Proses;\ncout << Selesai;",
-      "Menempatkan seluruh perintah program setelah return 0.",
-      "Menggunakan tanda << untuk menutup fungsi main.",
-      "Menghapus pasangan kurung tutup pada fungsi.",
-      "Menulis #include di dalam blok if."
+      "Menambahkan titik koma setelah 10 dan setelah return 0",
+      "Mengganti std::cout menjadi cin",
+      "Menghapus int main dan memindahkan kode ke luar fungsi",
+      "Menambahkan using namespace std tanpa mengubah titik koma",
+      "Mengubah nilai menjadi string",
+      "Memindahkan include ke dalam main",
+      "Menambahkan else setelah cout",
+      "Menghapus kurung penutup"
     ],
     "answer": 0,
-    "explanation": "Setiap cout menampilkan teks. endl memindahkan keluaran ke baris berikutnya. Teks harus ditulis di dalam tanda petik."
+    "explanation": "Deklarasi nilai dan return 0 wajib diakhiri titik koma. std::cout sudah benar."
   },
   {
     "id": "io01",
