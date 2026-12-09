@@ -632,7 +632,7 @@
       $('timer').textContent = formatTime(state.remainingSeconds);
       $('timer-box').classList.toggle('warning', state.remainingSeconds <= 60);
 
-      if (state.remainingSeconds <= 0 && $('security-warning-modal').hidden) {
+      if (state.remainingSeconds <= 0) {
         submitQuiz(true);
       }
     };
@@ -726,6 +726,7 @@
   function selectAnswer(questionId, optionIndex) {
     if (!ensureAccess() || !isQuizActive()) return;
     state.answers.set(questionId, optionIndex);
+    persistSession();
     renderQuestion();
   }
 
@@ -918,6 +919,8 @@
     state.finished = true;
     window.clearInterval(state.timerId);
     $('finish-modal').hidden = true;
+    $('security-warning-modal').hidden = true;
+    state.pendingWarningType = '';
     clearSessionDraft();
 
     const elapsedSeconds = Math.min(
@@ -982,6 +985,12 @@
       rank = 'CUKUP';
       title = 'Sedikit lagi menuju hasil lebih baik.';
       message = 'Kamu sudah punya dasar. Baca pembahasan dan gunakan hasil ini untuk latihan berikutnya.';
+    }
+
+    if (result.timeExpired) {
+      title = 'Jawaban otomatis dikumpulkan.';
+      message = 'Waktu pengerjaan ' + (config.sessionDurationMinutes || 45) +
+        ' menit telah habis. Jawaban yang sudah dipilih langsung dinilai, sedangkan soal yang belum dijawab dihitung kosong.';
     }
 
     $('result-rank').textContent = rank;
