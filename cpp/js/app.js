@@ -312,8 +312,14 @@
     state.answers = new Map(snapshot.answers);
     state.doubtful = new Set(snapshot.doubtful);
     state.startTime = snapshot.startTime;
-    state.endTime = snapshot.endTime;
-    state.durationSeconds = snapshot.durationSeconds;
+    state.durationSeconds = Math.min(
+      snapshot.durationSeconds,
+      (config.sessionDurationMinutes || 45) * 60
+    );
+    state.endTime = Math.min(
+      snapshot.endTime,
+      state.startTime + state.durationSeconds * 1000
+    );
     state.remainingSeconds = Math.max(0, Math.ceil((state.endTime - Date.now()) / 1000));
     state.violationCount = Number.isInteger(snapshot.violationCount) && snapshot.violationCount >= 0
       ? snapshot.violationCount
@@ -325,6 +331,7 @@
       ? Math.min(30, Math.max(16, snapshot.questionFontSize))
       : 19;
     state.finished = false;
+    persistSession();
 
     $('player-name').value = state.player;
     $('player-label').textContent = state.player;
