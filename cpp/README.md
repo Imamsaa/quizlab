@@ -20,9 +20,9 @@ Buka folder `cpp/` melalui GitHub Pages atau jalankan `cpp/index.html` dengan Li
 
 ## Konfigurasi ujian
 
-Bank berisi 100 soal yang dibagi menjadi lima fokus: struktur program, input/output dan variabel, operator dan percabangan, perulangan, serta debugging. Satu sesi menggunakan seluruh 100 soal dengan durasi maksimal 120 menit. Urutan soal dan pilihan jawaban diacak.
+Bank berisi 100 soal yang dibagi menjadi lima fokus: struktur program, input/output dan variabel, operator dan percabangan, perulangan, serta debugging. Satu sesi menggunakan seluruh 100 soal dengan durasi maksimal 90 menit. Urutan soal dan pilihan jawaban diacak.
 
-Tidak ada batas tanggal atau jadwal penutupan akses. Peserta dapat membuka dan mengerjakan kuis kapan saja. Setiap sesi memiliki timer maksimal **120 menit** sejak tombol Mulai Ujian ditekan.
+Akses pengerjaan dibuka mulai Rabu, 9 Desember 2026 pukul 07.00 WIB. Setiap sesi memiliki timer maksimal **90 menit** sejak tombol Mulai Ujian ditekan. Anti-cheating aktif untuk mendeteksi copy, cut, paste, klik kanan, dan perpindahan tab/jendela; setiap pelanggaran mengurangi waktu 5 menit.
 
 ## Pilihan jawaban dan penilaian
 
@@ -40,4 +40,4 @@ QuizLab C++ menggunakan URL Google Apps Script yang sama dengan QuizLab utama da
 
 ## Hasil dan pembahasan
 
-Setelah ujian selesai, bagian pembahasan ditampilkan langsung pada halaman hasil. Peserta dapat melihat jawaban yang dipilih, jawaban yang benar, poin tiap soal, serta penjelasan. Tombol **Ulangi Lagi** memulai sesi baru secara langsung dengan nama peserta yang sama.
+Ketika peserta menyelesaikan ujian atau waktu 90 menit habis, sistem mengumpulkan dan menilai jawaban yang sudah dipilih secara otomatis. Soal yang belum dijawab dihitung kosong (0 poin). Bagian pembahasan ditampilkan langsung pada halaman hasil. Peserta dapat melihat jawaban yang dipilih, jawaban yang benar, poin tiap soal, serta penjelasan. Tombol **Ulangi Lagi** memulai sesi baru secara langsung dengan nama peserta yang sama.
