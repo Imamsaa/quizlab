@@ -9,7 +9,7 @@ window.QUIZ_CONFIG = {
   "title": "Kuis Praktik C++",
   "description": "Evaluasi praktik membaca struktur, menyusun, menelusuri, dan melakukan debugging kode C++.",
   "questionsPerSession": 100,
-  "sessionDurationMinutes": 120,
+  "sessionDurationMinutes": 90,
   "availableFromISO": "2026-12-09T07:00:00+07:00",
   "antiCheatEnabled": true,
   "googleAppsScriptUrl": "https://script.google.com/macros/s/AKfycbzRAqVPOOe982Rozm6K--1n2ZvKUqx5gYnVYjqs-zFtvYrgVvWMzNDNn1NHO1UAKTll/exec",
