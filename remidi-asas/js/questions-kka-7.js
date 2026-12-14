@@ -586,20 +586,31 @@ const REMIDI_ASAS_KKA7_EXTRA_GROUPS = [
 ];
 
 const REMIDI_ASAS_KKA7_QUESTIONS = [
-  ...REMIDI_ASAS_KKA7_GROUPS,
-  ...REMIDI_ASAS_KKA7_EXTRA_GROUPS
-].flatMap((group, groupIndex) =>
-  group.variants.map((question, index) => ({
-    id: "rakka7-" + String(group.source).padStart(2, "0") + "-" +
-      String(groupIndex + 1).padStart(2, "0") + "-" + String(index + 1),
-    sourceQuestion: group.source,
-    topic: group.topic,
-    question,
-    options: group.options,
-    answer: group.answer,
-    explanation: group.explanation
-  }))
-);
+  ...REMIDI_ASAS_KKA7_GROUPS.flatMap((group, groupIndex) =>
+    group.variants.slice(0, 3).map((question, index) => ({
+      id: "rakka7-" + String(group.source).padStart(2, "0") + "-" +
+        String(groupIndex + 1).padStart(2, "0") + "-" + String(index + 1),
+      sourceQuestion: group.source,
+      topic: group.topic,
+      question,
+      options: group.options,
+      answer: group.answer,
+      explanation: group.explanation
+    }))
+  ),
+  ...REMIDI_ASAS_KKA7_EXTRA_GROUPS.flatMap((group, groupIndex) =>
+    group.variants.map((question, index) => ({
+      id: "rakka7-extra-" + String(group.source).padStart(2, "0") + "-" +
+        String(groupIndex + 1).padStart(2, "0") + "-" + String(index + 1),
+      sourceQuestion: group.source,
+      topic: group.topic,
+      question,
+      options: group.options,
+      answer: group.answer,
+      explanation: group.explanation
+    }))
+  )
+];
 
 window.REMIDI_ASAS_BANKS = window.REMIDI_ASAS_BANKS || {};
 window.REMIDI_ASAS_BANKS["7B|KKA"] = REMIDI_ASAS_KKA7_QUESTIONS;
