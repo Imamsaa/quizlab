@@ -223,7 +223,7 @@
       const validParticipant = snapshot.participant &&
         typeof snapshot.participant.name === 'string' &&
         snapshot.participant.name.trim() &&
-        ['9A', '9B', '8B'].includes(snapshot.participant.studentClass) &&
+        ['9A', '9B', '8B', '7B'].includes(snapshot.participant.studentClass) &&
         snapshot.participant.subject === 'Informatika';
       const validQuestions = Array.isArray(snapshot.questions) &&
         snapshot.questions.length === questionsPerSession &&
@@ -445,7 +445,8 @@
     const candidateKeys = [
       storagePrefix + '9a-informatika',
       storagePrefix + '9b-informatika',
-      storagePrefix + '8b-informatika'
+      storagePrefix + '8b-informatika',
+      storagePrefix + '7b-informatika'
     ];
     let snapshot = null;
 
