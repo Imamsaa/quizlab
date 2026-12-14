@@ -915,7 +915,7 @@
       setFormMessage(
         'Identitas berhasil diperiksa',
         studentName + ' · Kelas ' + classLabels[studentClass] + ' · ' + studentSubject + '.',
-        'Bank soal untuk pilihan ini belum diaktifkan. Saat ini tersedia Informatika kelas 9A dan 9B.',
+        'Bank soal untuk pilihan ini belum diaktifkan. Saat ini tersedia Informatika kelas 9A, 9B, 8B, dan 7B.',
         false
       );
       return;
