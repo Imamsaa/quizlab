@@ -7,11 +7,12 @@
   <meta name="description" content="Remidi ASAS — ruang remedial Informatika dan KKA QuizLab.">
   <title>Remidi ASAS — QuizLab</title>
   <link rel="stylesheet" href="css/style.css?v=remidi-asas-full-v6">
-  <script src="js/questions.js?v=remidi-asas-7b-v2" defer></script>
-  <script src="js/questions-9b.js?v=remidi-asas-7b-v2" defer></script>
-  <script src="js/questions-8b.js?v=remidi-asas-7b-v2" defer></script>
-  <script src="js/questions-7b.js?v=remidi-asas-7b-v2" defer></script>
-  <script src="js/app.js?v=remidi-asas-7b-v2" defer></script>
+  <script src="js/questions.js?v=remidi-asas-kka7-v1" defer></script>
+  <script src="js/questions-9b.js?v=remidi-asas-kka7-v1" defer></script>
+  <script src="js/questions-8b.js?v=remidi-asas-kka7-v1" defer></script>
+  <script src="js/questions-7b.js?v=remidi-asas-kka7-v1" defer></script>
+  <script src="js/questions-kka-7.js?v=remidi-asas-kka7-v1" defer></script>
+  <script src="js/app.js?v=remidi-asas-kka7-v1" defer></script>
 </head>
 <body>
   <div class="page-shell">
@@ -29,7 +30,7 @@
           <span class="eyebrow">PROGRAM REMEDIAL</span>
           <h1>Remidi <span>ASAS</span></h1>
           <p>Ruang pengerjaan remedial Asesmen Sumatif Akhir Semester. Pastikan identitas dan pilihan mata pelajaran sesuai dengan data sekolah.</p>
-          <div class="hero-tags"><span>Informatika</span><span>KKA</span><span>100 soal 9A</span><span>100 soal 9B</span><span>100 soal 8B</span><span>100 soal 7B</span><span>40 soal per sesi</span></div>
+          <div class="hero-tags"><span>Informatika</span><span>KKA</span><span>100 soal 9A</span><span>100 soal 9B</span><span>100 soal 8B</span><span>100 soal 7B</span><span>100 soal KKA 7A/7B</span><span>40 soal per sesi</span></div>
         </div>
         <div class="hero-symbol" aria-hidden="true">
           <div class="symbol-card"><span>✓</span><i></i><i></i><i></i></div>
@@ -54,7 +55,7 @@
           </div>
           <div class="notice" role="note">
             <span aria-hidden="true">!</span>
-            <p>Bank soal aktif saat ini adalah Informatika kelas 9A, 9B, 8B, dan 7B. Masing-masing memiliki 100 soal, dan setiap sesi mengambil 40 soal secara acak dari bank kelas masing-masing. Untuk kelas 7B, pilih Informatika; bank KKA masih disiapkan terpisah.</p>
+            <p>Bank soal aktif saat ini mencakup Informatika kelas 9A, 9B, 8B, dan 7B, serta satu bank KKA bersama untuk kelas 7A (TCP/ICP) dan 7B. Setiap bank berisi 100 soal dan sesi mengambil 40 soal secara acak. Siswa kelas 7A wajib memilih program TCP atau ICP.</p>
           </div>
         </div>
 
@@ -79,9 +80,19 @@
                 <option value="9B">9B</option>
                 <option value="8B">8B</option>
                 <option value="7B">7B</option>
-                <option value="7A_TCP_ICP">7A TCP / ICP</option>
+                <option value="7A_TCP_ICP">7A</option>
               </select>
               <span class="field-error" id="class-error"></span>
+            </div>
+            <div class="field" id="student-track-field" hidden>
+              <label for="student-track">Program kelas 7A</label>
+              <select id="student-track" name="studentTrack">
+                <option value="">Pilih program</option>
+                <option value="TCP">TCP</option>
+                <option value="ICP">ICP</option>
+              </select>
+              <small>Pilih program yang sesuai dengan rombongan belajar.</small>
+              <span class="field-error" id="track-error"></span>
             </div>
             <div class="field">
               <label for="student-subject">Mata pelajaran</label>
