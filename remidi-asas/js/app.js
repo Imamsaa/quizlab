@@ -33,6 +33,8 @@
   const form = $('participant-form');
   const nameInput = $('student-name');
   const classSelect = $('student-class');
+  const trackField = $('student-track-field');
+  const trackSelect = $('student-track');
   const subjectSelect = $('student-subject');
   const subjectHint = $('subject-hint');
   const resultPanel = $('form-result');
@@ -89,8 +91,10 @@
     $('name-error').textContent = '';
     $('class-error').textContent = '';
     $('subject-error').textContent = '';
+    $('track-error').textContent = '';
     nameInput.removeAttribute('aria-invalid');
     classSelect.removeAttribute('aria-invalid');
+    trackSelect.removeAttribute('aria-invalid');
     subjectSelect.removeAttribute('aria-invalid');
   }
 
@@ -126,9 +130,15 @@
       subjectSelect.appendChild(option);
     });
 
+    const isClass7A = selectedClass === '7A_TCP_ICP';
+    trackField.hidden = !isClass7A;
+    if (!isClass7A) trackSelect.value = '';
+
     if (subjects.length === 1) {
       subjectSelect.value = subjects[0];
-      subjectHint.textContent = 'Mata pelajaran untuk kelas ini adalah ' + subjects[0] + '.';
+      subjectHint.textContent = isClass7A
+        ? 'Mata pelajaran kelas 7A adalah KKA. Pilih program TCP atau ICP.'
+        : 'Mata pelajaran untuk kelas ini adalah ' + subjects[0] + '.';
     } else if (subjects.length > 1) {
       subjectHint.textContent = 'Kelas 7B dapat memilih Informatika atau KKA.';
     } else {
@@ -139,7 +149,10 @@
   }
 
   function getBankSlug(participant) {
-    return (participant.studentClass + '-' + participant.subject)
+    const classPart = participant.studentClass === '7A_TCP_ICP'
+      ? '7a-' + String(participant.studentTrack || 'unknown').toLowerCase()
+      : participant.studentClass;
+    return (classPart + '-' + participant.subject)
       .toLowerCase()
       .replace(/[^a-z0-9]+/g, '-');
   }
@@ -220,11 +233,15 @@
       const raw = localStorage.getItem(storageKey);
       if (!raw) return null;
       const snapshot = JSON.parse(raw);
-      const validParticipant = snapshot.participant &&
-        typeof snapshot.participant.name === 'string' &&
-        snapshot.participant.name.trim() &&
-        ['9A', '9B', '8B', '7B'].includes(snapshot.participant.studentClass) &&
-        snapshot.participant.subject === 'Informatika';
+      const participant = snapshot.participant;
+      const validParticipant = participant &&
+        typeof participant.name === 'string' &&
+        participant.name.trim() &&
+        (
+          (['9A', '9B', '8B'].includes(participant.studentClass) && participant.subject === 'Informatika') ||
+          (participant.studentClass === '7B' && ['Informatika', 'KKA'].includes(participant.subject)) ||
+          (participant.studentClass === '7A_TCP_ICP' && participant.subject === 'KKA' && ['TCP', 'ICP'].includes(participant.studentTrack))
+        );
       const validQuestions = Array.isArray(snapshot.questions) &&
         snapshot.questions.length === questionsPerSession &&
         snapshot.questions.every((question) =>
@@ -421,7 +438,7 @@
   }
 
   function startExam() {
-    if (!state.participant || state.participant.subject !== 'Informatika') return;
+    if (!state.participant) return;
     activateBankForParticipant(state.participant);
     if (questionBank.length < questionsPerSession) {
       showToast('Bank soal belum mencukupi untuk memulai sesi.');
@@ -433,7 +450,7 @@
     $('exam-participant').textContent =
       'Peserta: ' + state.participant.name + ' · Kelas ' + state.participant.classLabel;
     $('exam-course-label').textContent =
-      'REMEDIAL INFORMATIKA · KELAS ' + state.participant.classLabel;
+      'REMEDIAL ' + state.participant.subject.toUpperCase() + ' · KELAS ' + state.participant.classLabel;
     showExam();
     renderQuestion();
     persistSession();
@@ -446,7 +463,10 @@
       storagePrefix + '9a-informatika',
       storagePrefix + '9b-informatika',
       storagePrefix + '8b-informatika',
-      storagePrefix + '7b-informatika'
+      storagePrefix + '7b-informatika',
+      storagePrefix + '7b-kka',
+      storagePrefix + '7a-tcp-kka',
+      storagePrefix + '7a-icp-kka'
     ];
     let snapshot = null;
 
@@ -481,11 +501,12 @@
     nameInput.value = state.participant.name;
     classSelect.value = state.participant.studentClass;
     updateSubjectOptions();
+    trackSelect.value = state.participant.studentTrack || '';
     subjectSelect.value = state.participant.subject;
     $('exam-participant').textContent =
       'Peserta: ' + state.participant.name + ' · Kelas ' + state.participant.classLabel;
     $('exam-course-label').textContent =
-      'REMEDIAL INFORMATIKA · KELAS ' + state.participant.classLabel;
+      'REMEDIAL ' + state.participant.subject.toUpperCase() + ' · KELAS ' + state.participant.classLabel;
 
     showExam();
     $('instruction-modal').hidden = true;
@@ -869,6 +890,11 @@
     subjectSelect.removeAttribute('aria-invalid');
     hideFormResult();
   });
+  trackSelect.addEventListener('change', () => {
+    $('track-error').textContent = '';
+    trackSelect.removeAttribute('aria-invalid');
+    hideFormResult();
+  });
   nameInput.addEventListener('input', () => {
     $('name-error').textContent = '';
     nameInput.removeAttribute('aria-invalid');
@@ -882,6 +908,7 @@
 
     const studentName = nameInput.value.trim().replace(/\s+/g, ' ');
     const studentClass = classSelect.value;
+    const studentTrack = studentClass === '7A_TCP_ICP' ? trackSelect.value : '';
     const studentSubject = subjectSelect.value;
     let valid = true;
 
@@ -901,12 +928,22 @@
       subjectSelect.setAttribute('aria-invalid', 'true');
       valid = false;
     }
+    if (studentClass === '7A_TCP_ICP' && !['TCP', 'ICP'].includes(studentTrack)) {
+      $('track-error').textContent = 'Silakan pilih program TCP atau ICP.';
+      trackSelect.setAttribute('aria-invalid', 'true');
+      valid = false;
+    }
     if (!valid) return;
+
+    const participantClassLabel = studentClass === '7A_TCP_ICP'
+      ? '7A ' + studentTrack
+      : classLabels[studentClass];
 
     state.participant = {
       name: studentName,
       studentClass,
-      classLabel: classLabels[studentClass],
+      studentTrack,
+      classLabel: participantClassLabel,
       subject: studentSubject
     };
 
@@ -914,8 +951,8 @@
     if (!questionBank.length) {
       setFormMessage(
         'Identitas berhasil diperiksa',
-        studentName + ' · Kelas ' + classLabels[studentClass] + ' · ' + studentSubject + '.',
-        'Bank soal untuk pilihan ini belum diaktifkan. Saat ini tersedia Informatika kelas 9A, 9B, 8B, dan 7B.',
+        studentName + ' · Kelas ' + participantClassLabel + ' · ' + studentSubject + '.',
+        'Bank soal untuk pilihan ini belum diaktifkan. Bank Informatika tersedia untuk 9A, 9B, 8B, dan 7B; bank KKA tersedia untuk 7A dan 7B.',
         false
       );
       return;
@@ -923,7 +960,7 @@
     if (questionBank.length < questionsPerSession) {
       setFormMessage(
         'Bank soal belum mencukupi',
-        studentName + ' · Kelas ' + classLabels[studentClass] + ' · ' + studentSubject + '.',
+        studentName + ' · Kelas ' + participantClassLabel + ' · ' + studentSubject + '.',
         'Bank soal belum mencapai jumlah yang dibutuhkan untuk satu sesi.',
         false
       );
@@ -931,7 +968,7 @@
     }
     setFormMessage(
       'Data peserta berhasil diperiksa',
-      studentName + ' · Kelas ' + classLabels[studentClass] + ' · ' + studentSubject + '.',
+      studentName + ' · Kelas ' + participantClassLabel + ' · ' + studentSubject + '.',
       'Bank soal berisi ' + questionBank.length + ' soal. Sistem akan memilih ' + questionsPerSession +
         ' soal secara acak. Durasi pengerjaan ' + Math.floor(durationSecondsDefault / 60) + ' menit.',
       true
