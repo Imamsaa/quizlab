@@ -859,7 +859,8 @@
       unanswered: String(result.unanswered),
       elapsedSeconds: String(result.elapsedSeconds),
       violations: String(result.violations),
-      timeExpired: String(result.timeExpired)
+      timeExpired: String(result.timeExpired),
+      clientSubmittedAt: String(Date.now())
     };
 
     Object.entries(fields).forEach(([fieldName, value]) => {
