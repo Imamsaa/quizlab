@@ -201,3 +201,9 @@ main { padding: 28px 0 42px; }
   .exam-result-card { padding: 21px 16px; }
   .review-heading { align-items: flex-start; flex-direction: column; gap: 4px; }
 }
+
+
+/* Honor the HTML hidden attribute even when component styles set display:flex/grid. */
+[hidden] {
+  display: none !important;
+}
