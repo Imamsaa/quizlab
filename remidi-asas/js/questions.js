@@ -14,7 +14,8 @@ window.REMIDI_ASAS_CONFIG = {
   questionsPerSession: 40,
   enabledClass: "9A",
   enabledSubject: "Informatika",
-  durationMinutes: null
+  durationMinutes: 45,
+  antiCheatEnabled: true
 };
 
 const REMIDI_ASAS_GROUPS = [
