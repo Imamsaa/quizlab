@@ -330,3 +330,6 @@ kbd { display:inline-grid; min-width:18px; height:18px; place-items:center; marg
   .modal-actions { flex-direction:column-reverse; }
   .modal-actions .nav-button { width:100%; }
 }
+
+.security-backdrop { background:rgba(91,25,25,.62); }
+.security-backdrop .modal-card { border-top:4px solid #bd4a42; }
