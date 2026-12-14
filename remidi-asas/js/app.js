@@ -912,7 +912,10 @@
     const score = Math.round((correctCount / total) * 100);
     const elapsedSeconds = Math.max(0, Math.floor((Date.now() - state.startedAt) / 1000));
 
-    $('exam-result-heading').textContent = timeExpired ? 'Waktu remedial habis' : 'Remidi selesai';
+    const globalDeadlineReached = isDeadlinePassed();
+    $('exam-result-heading').textContent = globalDeadlineReached
+      ? 'Batas Remidi ASAS telah berakhir'
+      : (timeExpired ? 'Waktu remedial habis' : 'Remidi selesai');
     $('exam-result-participant').textContent =
       state.participant.name + ' · Kelas ' + state.participant.classLabel + ' · ' + state.participant.subject;
     $('exam-final-score').textContent = String(score);
@@ -921,9 +924,11 @@
     $('exam-unanswered-count').textContent = String(unansweredCount);
     $('exam-time-used').textContent = formatTime(elapsedSeconds);
     $('exam-violation-count').textContent = String(state.violationCount);
-    $('exam-result-note').textContent = timeExpired
-      ? 'Waktu habis. Nilai dihitung dari jawaban yang sudah tersimpan ketika timer mencapai nol.'
-      : 'Nilai dihitung dari jumlah jawaban benar terhadap 40 soal yang dikerjakan.';
+    $('exam-result-note').textContent = globalDeadlineReached
+      ? 'Batas akhir Remidi ASAS telah tercapai. Nilai dihitung dari jawaban yang tersimpan sampai Selasa, 15 Desember 2026 pukul 18.00 WIB.'
+      : (timeExpired
+        ? 'Waktu ujian habis. Nilai dihitung dari jawaban yang sudah tersimpan ketika timer mencapai nol.'
+        : 'Nilai dihitung dari jumlah jawaban benar terhadap 40 soal yang dikerjakan.');
     updateBestScore(score);
     showReview();
     sendResultToGoogleSheets({
