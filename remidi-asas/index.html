@@ -6,9 +6,9 @@
   <meta name="theme-color" content="#122c50">
   <meta name="description" content="Remidi ASAS — ruang remedial Informatika dan KKA QuizLab.">
   <title>Remidi ASAS — QuizLab</title>
-  <link rel="stylesheet" href="css/style.css?v=remidi-asas-9a-v3">
+  <link rel="stylesheet" href="css/style.css?v=remidi-asas-features-v4">
   <script src="js/questions.js?v=remidi-asas-9a-v2" defer></script>
-  <script src="js/app.js?v=remidi-asas-9a-v2" defer></script>
+  <script src="js/app.js?v=remidi-asas-features-v4" defer></script>
 </head>
 <body>
   <div class="page-shell">
@@ -51,7 +51,7 @@
           </div>
           <div class="notice" role="note">
             <span aria-hidden="true">!</span>
-            <p>Bank soal yang sudah aktif saat ini adalah Informatika kelas 9A: tersedia 100 soal dan setiap sesi mengambil 40 soal secara acak. Bank soal kelas dan mata pelajaran lain akan disiapkan terpisah.</p>
+            <p>Bank soal aktif saat ini adalah Informatika kelas 9A: tersedia 100 soal dan setiap sesi mengambil 40 soal secara acak. Bank soal kelas dan mata pelajaran lain akan disiapkan terpisah.</p>
           </div>
         </div>
 
@@ -61,7 +61,6 @@
             <h2 id="form-title">Identitas siswa</h2>
             <p>Lengkapi seluruh data berikut.</p>
           </div>
-
           <form id="participant-form" novalidate>
             <div class="field">
               <label for="student-name">Nama lengkap asli</label>
@@ -69,7 +68,6 @@
               <small>Gunakan nama lengkap sesuai daftar siswa.</small>
               <span class="field-error" id="name-error"></span>
             </div>
-
             <div class="field">
               <label for="student-class">Kelas</label>
               <select id="student-class" name="studentClass" required>
@@ -82,7 +80,6 @@
               </select>
               <span class="field-error" id="class-error"></span>
             </div>
-
             <div class="field">
               <label for="student-subject">Mata pelajaran</label>
               <select id="student-subject" name="studentSubject" required disabled>
@@ -91,16 +88,14 @@
               <small id="subject-hint">Pilihan mata pelajaran akan muncul setelah kelas dipilih.</small>
               <span class="field-error" id="subject-error"></span>
             </div>
-
             <button class="submit-button" id="check-button" type="submit">
               Periksa data peserta <span aria-hidden="true">→</span>
             </button>
             <p class="privacy-note">Data pada formulir ini belum dikirim atau disimpan ke server.</p>
           </form>
-
           <div class="result-panel" id="form-result" role="status" aria-live="polite" hidden>
             <div class="result-icon" aria-hidden="true">✓</div>
-            <div>
+            <div class="result-panel-content">
               <strong id="result-title">Data peserta sudah diperiksa</strong>
               <p id="result-summary"></p>
               <p class="result-pending">Bank soal belum tersedia. Hubungi guru setelah soal remedial diaktifkan.</p>
@@ -111,11 +106,27 @@
       </section>
 
       <section class="exam-panel" id="exam-panel" aria-label="Pengerjaan remedial" hidden>
+        <div class="exam-topbar">
+          <div class="exam-topbar-brand">
+            <span class="eyebrow">REMEDIAL INFORMATIKA · KELAS 9A</span>
+            <strong>QuizLab · Remidi ASAS</strong>
+            <small id="exam-participant">Peserta: —</small>
+          </div>
+          <div class="exam-topbar-actions">
+            <div class="timer-box" id="timer-box">
+              <span class="timer-icon" aria-hidden="true">◷</span>
+              <span><small>SISA WAKTU</small><strong id="timer">45:00</strong></span>
+            </div>
+            <button class="toolbar-button" id="info-button" type="button" title="Informasi pengerjaan">ⓘ <span>Petunjuk</span></button>
+            <button class="toolbar-button" id="question-list-toggle" type="button" title="Tampilkan/sembunyikan navigasi soal">▦ <span>Daftar Soal</span></button>
+          </div>
+        </div>
+
         <div class="exam-header">
           <div>
-            <span class="eyebrow">REMEDIAL INFORMATIKA · KELAS 9A</span>
+            <span class="eyebrow">BANK SOAL ACAK</span>
             <h2>Kerjakan 40 soal pilihan ganda</h2>
-            <p id="exam-participant">Peserta: —</p>
+            <p>40 soal dipilih secara acak dari bank 100 soal. Urutan soal dan pilihan jawaban juga diacak.</p>
           </div>
           <div class="exam-count-badge"><strong>40</strong><span>dari 100 soal</span></div>
         </div>
@@ -125,28 +136,54 @@
           <div class="exam-progress-track"><span id="exam-progress-fill"></span></div>
         </div>
 
-        <div class="exam-layout">
+        <div class="exam-layout" id="exam-layout">
           <section class="question-card" aria-label="Pertanyaan">
             <div class="question-card-top">
-              <strong id="exam-question-number">SOAL 1 DARI 40</strong>
-              <span id="exam-question-topic">Materi</span>
+              <div>
+                <strong id="exam-question-number">SOAL 1 DARI 40</strong>
+                <span id="exam-question-topic">Materi</span>
+              </div>
+              <div class="font-tools" aria-label="Ukuran huruf soal">
+                <span>Ukuran teks</span>
+                <button id="font-smaller" type="button" aria-label="Perkecil teks">A−</button>
+                <button id="font-reset" type="button" aria-label="Ukuran teks normal">A</button>
+                <button id="font-larger" type="button" aria-label="Perbesar teks">A+</button>
+              </div>
             </div>
             <h3 id="exam-question-text"></h3>
+            <p class="keyboard-hint">Pintasan keyboard: tekan <kbd>A</kbd>, <kbd>B</kbd>, <kbd>C</kbd>, atau <kbd>D</kbd> untuk menjawab. Gunakan <kbd>←</kbd> dan <kbd>→</kbd> untuk berpindah soal.</p>
             <div class="exam-options" id="exam-options" role="group" aria-label="Pilihan jawaban"></div>
             <div class="exam-navigation">
               <button class="nav-button secondary" id="previous-question" type="button">← Sebelumnya</button>
-              <button class="nav-button primary" id="next-question" type="button">Berikutnya →</button>
+              <div class="exam-navigation-right">
+                <button class="doubt-button" id="doubt-button" type="button" aria-pressed="false">⚑ Ragu-ragu</button>
+                <button class="nav-button primary" id="next-question" type="button">Berikutnya →</button>
+              </div>
             </div>
           </section>
 
-          <aside class="exam-sidebar">
-            <div class="exam-sidebar-title"><strong>Navigasi soal</strong><span id="exam-answered-count">0/40</span></div>
+          <aside class="exam-sidebar" id="exam-sidebar">
+            <div class="exam-sidebar-heading">
+              <div><strong>Navigasi soal</strong><span id="exam-answered-count">0/40</span></div>
+              <button id="list-close-button" type="button" aria-label="Tutup navigasi soal">×</button>
+            </div>
+            <div class="exam-status-counts">
+              <div><strong id="count-answered">0</strong><span>Terjawab</span></div>
+              <div><strong id="count-unanswered">40</strong><span>Belum</span></div>
+              <div><strong id="count-doubt">0</strong><span>Ragu-ragu</span></div>
+            </div>
             <div class="exam-question-nav" id="exam-question-nav" aria-label="Pilih nomor soal"></div>
-            <div class="exam-legend"><span><i class="legend-done"></i>Terjawab</span><span><i class="legend-current"></i>Aktif</span><span><i class="legend-empty"></i>Belum</span></div>
+            <div class="exam-legend">
+              <span><i class="legend-done"></i>Terjawab</span>
+              <span><i class="legend-doubt"></i>Ragu-ragu</span>
+              <span><i class="legend-current"></i>Aktif</span>
+              <span><i class="legend-empty"></i>Belum</span>
+            </div>
             <button class="finish-exam-button" id="finish-exam-button" type="button" disabled>Selesaikan Remidi</button>
-            <p class="finish-exam-hint" id="finish-exam-hint">Jawab seluruh 40 soal untuk menyelesaikan.</p>
+            <p class="finish-exam-hint" id="finish-exam-hint">Jawab seluruh soal dan hapus tanda ragu-ragu untuk menyelesaikan.</p>
           </aside>
         </div>
+        <p class="exam-footnote"><span>Anti-cheating aktif.</span> Salin, potong, tempel, klik kanan, atau berpindah tab/jendela dapat terdeteksi dan mengurangi waktu 5 menit. Jawaban tersimpan sementara di perangkat ini.</p>
       </section>
 
       <section class="exam-results" id="exam-results" aria-label="Hasil remedial" hidden>
@@ -158,10 +195,16 @@
           <div class="exam-result-stats">
             <div><strong id="exam-correct-count">0</strong><span>Benar</span></div>
             <div><strong id="exam-wrong-count">0</strong><span>Salah</span></div>
+            <div><strong id="exam-unanswered-count">0</strong><span>Kosong</span></div>
             <div><strong>40</strong><span>Total soal</span></div>
           </div>
-          <p class="exam-result-note">Nilai dihitung dari jumlah jawaban benar terhadap 40 soal yang dikerjakan. Hasil ini belum dikirim ke Google Sheets.</p>
-          <div class="review-heading"><h3>Pembahasan jawaban</h3><span>Periksa kembali soal yang dikerjakan</span></div>
+          <div class="exam-result-meta">
+            <div><span>Waktu digunakan</span><strong id="exam-time-used">00:00</strong></div>
+            <div><span>Jumlah pelanggaran</span><strong id="exam-violation-count">0</strong></div>
+            <div><span>Rekor terbaik perangkat ini</span><strong id="exam-best-score">Belum ada</strong></div>
+          </div>
+          <p class="exam-result-note" id="exam-result-note">Nilai dihitung dari jumlah jawaban benar terhadap 40 soal yang dikerjakan.</p>
+          <div class="review-heading"><h3>Pembahasan jawaban</h3><span>Periksa kembali jawaban benar dan salah</span></div>
           <div class="exam-review-list" id="exam-review-list"></div>
           <button class="nav-button primary restart-button" id="restart-remidi" type="button">Kembali ke halaman awal</button>
         </div>
@@ -173,5 +216,57 @@
       <span>Learning &amp; Assessment</span>
     </footer>
   </div>
+
+  <div class="modal-backdrop" id="start-confirm-modal" hidden>
+    <section class="modal-card" role="dialog" aria-modal="true" aria-labelledby="start-confirm-title">
+      <div class="modal-heading"><span class="modal-icon">✓</span><div><span class="eyebrow">KONFIRMASI PESERTA</span><h2 id="start-confirm-title">Siap memulai remedial?</h2></div></div>
+      <p id="confirm-participant" class="modal-participant"></p>
+      <div class="confirm-details">
+        <div><span>Jumlah soal</span><strong>40 soal acak</strong></div>
+        <div><span>Durasi</span><strong id="confirm-duration">45 menit</strong></div>
+        <div><span>Anti-cheating</span><strong>Aktif · Penalti 5 menit</strong></div>
+      </div>
+      <p class="modal-copy">Timer dimulai setelah kamu menekan tombol mulai. Pastikan sudah siap dan tetap berada di halaman ujian.</p>
+      <div class="modal-actions"><button class="nav-button secondary" id="start-confirm-cancel" type="button">Periksa lagi</button><button class="nav-button primary" id="start-confirm-button" type="button">Mulai Ujian</button></div>
+    </section>
+  </div>
+
+  <div class="modal-backdrop" id="instruction-modal" hidden>
+    <section class="modal-card" role="dialog" aria-modal="true" aria-labelledby="instruction-title">
+      <div class="modal-heading"><span class="modal-icon">ⓘ</span><div><span class="eyebrow">PETUNJUK PENGERJAAN</span><h2 id="instruction-title">Aturan Remidi ASAS</h2></div><button class="modal-close" id="info-close-button" type="button" aria-label="Tutup">×</button></div>
+      <ol class="instruction-rules">
+        <li>Kerjakan 40 soal pilihan ganda yang dipilih secara acak dari bank 100 soal.</li>
+        <li>Waktu pengerjaan adalah 45 menit dan timer berjalan setelah ujian dimulai.</li>
+        <li>Tekan tombol <strong>A, B, C, atau D</strong> pada keyboard untuk memilih jawaban.</li>
+        <li>Gunakan tombol panah kiri/kanan untuk berpindah soal dan daftar nomor untuk menuju soal tertentu.</li>
+        <li>Gunakan tombol <strong>Ragu-ragu</strong> untuk menandai soal yang ingin diperiksa kembali.</li>
+        <li>Ujian hanya dapat diselesaikan jika seluruh soal sudah dijawab dan semua tanda ragu-ragu sudah dihapus.</li>
+        <li>Menyalin, memotong, menempel teks, atau berpindah tab/jendela akan terdeteksi. Setiap pelanggaran mengurangi sisa waktu <strong>5 menit</strong>.</li>
+        <li>Ketika waktu habis, sistem otomatis mengumpulkan jawaban yang sudah tersimpan. Soal yang belum dijawab dihitung kosong.</li>
+        <li>Sesi dan jawaban tersimpan sementara di browser sehingga dapat dipulihkan setelah halaman dimuat ulang pada perangkat yang sama.</li>
+      </ol>
+      <div class="modal-actions"><button class="nav-button primary" id="info-understood-button" type="button">Saya Mengerti</button></div>
+    </section>
+  </div>
+
+  <div class="modal-backdrop" id="finish-modal" hidden>
+    <section class="modal-card compact" role="dialog" aria-modal="true" aria-labelledby="finish-title">
+      <div class="modal-heading"><span class="modal-icon warning">?</span><div><span class="eyebrow">KONFIRMASI</span><h2 id="finish-title">Akhiri remedial?</h2></div></div>
+      <p id="finish-confirm-message" class="modal-copy">Semua soal sudah dijawab. Akhiri remedial dan lihat hasilmu?</p>
+      <div class="modal-actions"><button class="nav-button secondary" id="finish-cancel-button" type="button">Kembali ke Soal</button><button class="nav-button primary" id="finish-submit-button" type="button">Ya, Selesaikan</button></div>
+    </section>
+  </div>
+
+  <div class="modal-backdrop security-backdrop" id="security-warning-modal" hidden>
+    <section class="modal-card compact" role="alertdialog" aria-modal="true" aria-labelledby="security-warning-title">
+      <div class="modal-heading"><span class="modal-icon danger">!</span><div><span class="eyebrow">PERINGATAN PELANGGARAN</span><h2 id="security-warning-title">Aktivitas terdeteksi</h2></div></div>
+      <p id="security-warning-message" class="modal-copy">Aktivitas yang tidak diizinkan terdeteksi selama ujian.</p>
+      <p id="security-warning-count" class="violation-count">Jumlah pelanggaran: 1</p>
+      <p id="security-warning-penalty" class="violation-penalty">Sisa waktu dikurangi 05:00.</p>
+      <div class="modal-actions"><button class="nav-button primary" id="security-warning-ack" type="button">Saya Mengerti</button></div>
+    </section>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
 </body>
 </html>
