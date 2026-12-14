@@ -16,6 +16,8 @@
 const SPREADSHEET_ID = ''; // Isi hanya jika project Apps Script dibuat secara standalone.
 
 const LEGACY_SHEET_NAME = 'Hasil QuizLab';
+const REMIDI_DEADLINE_ISO = '2026-12-15T18:00:00+07:00';
+const REMIDI_SUBMISSION_GRACE_MS = 2 * 60 * 1000; // Waktu toleransi pengiriman otomatis/jaringan.
 
 const RESULT_SHEETS = [
   { key: '9A|Informatika', name: '9A Informatika' },
@@ -138,6 +140,23 @@ function doPost(e) {
     const elapsedSeconds = safeCount_(params.elapsedSeconds);
     const violations = safeCount_(params.violations);
     const timeExpired = String(params.timeExpired || '').toLowerCase() === 'true';
+    const clientSubmittedAt = Number(params.clientSubmittedAt);
+    const deadlineMs = Date.parse(REMIDI_DEADLINE_ISO);
+    const receivedAt = Date.now();
+    const submittedBeforeDeadline = Number.isFinite(clientSubmittedAt) &&
+      clientSubmittedAt <= deadlineMs;
+
+    // Tolak pengumpulan manual setelah deadline. Toleransi dua menit hanya
+    // untuk permintaan yang dimulai sebelum deadline atau auto-submit waktu habis.
+    if (
+      receivedAt > deadlineMs + REMIDI_SUBMISSION_GRACE_MS ||
+      (receivedAt > deadlineMs && !submittedBeforeDeadline && !timeExpired)
+    ) {
+      return jsonResponse_({
+        success: false,
+        message: 'Batas pengerjaan Remidi ASAS telah berakhir pada 15 Desember 2026 pukul 18.00 WIB.'
+      });
+    }
 
     if (correct + wrong + unanswered !== 40) {
       return jsonResponse_({
