@@ -15,7 +15,8 @@ window.REMIDI_ASAS_CONFIG = {
   enabledClass: "9A",
   enabledSubject: "Informatika",
   durationMinutes: 45,
-  antiCheatEnabled: true
+  antiCheatEnabled: true,
+  googleAppsScriptUrl: "https://script.google.com/macros/s/AKfycbzRAqVPOOe982Rozm6K--1n2ZvKUqx5gYnVYjqs-zFtvYrgVvWMzNDNn1NHO1UAKTll/exec"
 };
 
 const REMIDI_ASAS_GROUPS = [
