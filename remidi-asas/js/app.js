@@ -711,6 +711,80 @@
     });
   }
 
+  function sendResultToGoogleSheets(result) {
+    const endpoint = String(config.googleAppsScriptUrl || '').trim();
+    const status = $('sheet-sync-status');
+
+    if (!endpoint) {
+      status.hidden = false;
+      status.textContent = 'URL Google Apps Script belum dikonfigurasi. Nilai hanya tersedia pada layar ini.';
+      return;
+    }
+
+    if (!/^https:\/\/script\.google\.com\/macros\/s\/[^/]+\/exec(?:\?.*)?$/.test(endpoint)) {
+      status.hidden = false;
+      status.textContent = 'URL Google Apps Script belum valid. Nilai hanya tersedia pada layar ini.';
+      return;
+    }
+
+    const participant = state.participant;
+    const sheetName = participant.studentClass === '7A_TCP_ICP'
+      ? '7A KKA'
+      : participant.studentClass + ' ' + participant.subject;
+
+    status.hidden = false;
+    status.textContent = 'Mengirim hasil ke sheet "' + sheetName + '" pada Google Spreadsheet…';
+
+    const frameName = 'quizlab-remidi-submit-' + Date.now();
+    const frame = document.createElement('iframe');
+    frame.name = frameName;
+    frame.title = 'Pengiriman hasil Remidi ASAS';
+    frame.style.display = 'none';
+
+    const form = document.createElement('form');
+    form.method = 'POST';
+    form.action = endpoint;
+    form.target = frameName;
+    form.style.display = 'none';
+
+    const fields = {
+      name: participant.name,
+      studentClass: participant.studentClass,
+      track: participant.studentTrack || '',
+      subject: participant.subject,
+      score: String(result.score),
+      correct: String(result.correct),
+      wrong: String(result.wrong),
+      unanswered: String(result.unanswered),
+      elapsedSeconds: String(result.elapsedSeconds),
+      violations: String(result.violations),
+      timeExpired: String(result.timeExpired)
+    };
+
+    Object.entries(fields).forEach(([fieldName, value]) => {
+      const input = document.createElement('input');
+      input.type = 'hidden';
+      input.name = fieldName;
+      input.value = String(value);
+      form.appendChild(input);
+    });
+
+    document.body.append(frame, form);
+
+    try {
+      form.submit();
+      status.textContent =
+        'Permintaan rekap sudah dikirim ke sheet "' + sheetName +
+        '". Periksa Google Spreadsheet untuk memastikan baris hasil tercatat.';
+    } catch (error) {
+      status.textContent = 'Pengiriman hasil gagal dimulai. Nilai tetap tersedia pada layar ini.';
+      console.error('QuizLab Remidi ASAS: gagal mengirim hasil ke Google Sheets.', error);
+    } finally {
+      form.remove();
+      window.setTimeout(() => frame.remove(), 120000);
+    }
+  }
+
   function submitExam(timeExpired) {
     if (state.finished || !state.questions.length) return;
     if (!timeExpired && !canFinishManually()) {
@@ -750,6 +824,15 @@
       : 'Nilai dihitung dari jumlah jawaban benar terhadap 40 soal yang dikerjakan.';
     updateBestScore(score);
     showReview();
+    sendResultToGoogleSheets({
+      score,
+      correct: correctCount,
+      wrong: wrongCount,
+      unanswered: unansweredCount,
+      elapsedSeconds,
+      violations: state.violationCount,
+      timeExpired
+    });
 
     examPanel.hidden = true;
     examResults.hidden = false;
