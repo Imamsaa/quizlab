@@ -6,7 +6,12 @@
     : [];
   const config = window.REMIDI_ASAS_CONFIG || {};
   const questionsPerSession = Number(config.questionsPerSession) || 40;
-
+  const durationSecondsDefault = Math.max(1, Number(config.durationMinutes) || 45) * 60;
+  const antiCheatEnabled = config.antiCheatEnabled !== false;
+  const sessionStorageKey = 'quizlab-active-session-remidi-asas-9a-informatika';
+  const bestScoreKey = 'quizlab-best-remidi-asas-9a-informatika';
+  const violationPenaltySeconds = 5 * 60;
+  const tabSwitchMinDurationMs = 700;
   const classSubjects = {
     '9A': ['Informatika'],
     '9B': ['Informatika'],
@@ -14,7 +19,6 @@
     '7B': ['Informatika', 'KKA'],
     '7A_TCP_ICP': ['KKA']
   };
-
   const classLabels = {
     '9A': '9A',
     '9B': '9B',
@@ -35,12 +39,25 @@
   const examResults = $('exam-results');
   const contentGrid = document.querySelector('.content-grid');
   const hero = document.querySelector('.hero');
+  const state = {
+    participant: null,
+    questions: [],
+    currentIndex: 0,
+    answers: new Map(),
+    doubtful: new Set(),
+    startedAt: 0,
+    endTime: 0,
+    durationSeconds: durationSecondsDefault,
+    remainingSeconds: durationSecondsDefault,
+    timerId: null,
+    finished: false,
+    violationCount: 0,
+    pendingWarningType: '',
+    questionFontSize: 19
+  };
 
-  let participant = null;
-  let examQuestions = [];
-  let currentQuestionIndex = 0;
-  let selectedAnswers = new Map();
-  let examFinished = false;
+  let awaySince = null;
+  let lastSecurityViolation = { type: '', at: 0 };
 
   function shuffle(items) {
     const copy = [...items];
@@ -49,6 +66,21 @@
       [copy[index], copy[randomIndex]] = [copy[randomIndex], copy[index]];
     }
     return copy;
+  }
+
+  function formatTime(totalSeconds) {
+    const safe = Math.max(0, Math.ceil(totalSeconds));
+    const minutes = Math.floor(safe / 60).toString().padStart(2, '0');
+    const seconds = (safe % 60).toString().padStart(2, '0');
+    return minutes + ':' + seconds;
+  }
+
+  function showToast(message) {
+    const toast = $('toast');
+    toast.textContent = message;
+    toast.classList.add('show');
+    window.clearTimeout(showToast.timeoutId);
+    showToast.timeoutId = window.setTimeout(() => toast.classList.remove('show'), 2800);
   }
 
   function clearErrors() {
@@ -65,11 +97,20 @@
     startExamButton.hidden = true;
   }
 
+  function setFormMessage(title, summary, pendingMessage, canStart) {
+    $('result-title').textContent = title;
+    $('result-summary').textContent = summary;
+    document.querySelector('.result-pending').textContent = pendingMessage;
+    startExamButton.hidden = !canStart;
+    resultPanel.hidden = false;
+    resultPanel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  }
+
   function updateSubjectOptions() {
     const selectedClass = classSelect.value;
     const subjects = classSubjects[selectedClass] || [];
-
     subjectSelect.replaceChildren();
+
     const placeholder = document.createElement('option');
     placeholder.value = '';
     placeholder.textContent = selectedClass ? 'Pilih mata pelajaran' : 'Pilih kelas terlebih dahulu';
@@ -91,31 +132,698 @@
     } else {
       subjectHint.textContent = 'Pilihan mata pelajaran akan muncul setelah kelas dipilih.';
     }
-
     clearErrors();
     hideFormResult();
   }
 
-  function setFormMessage(title, summary, pendingMessage, canStart) {
-    $('result-title').textContent = title;
-    $('result-summary').textContent = summary;
-    document.querySelector('.result-pending').textContent = pendingMessage;
-    startExamButton.hidden = !canStart;
-    resultPanel.hidden = false;
-    resultPanel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  function getBestScore() {
+    try {
+      const raw = localStorage.getItem(bestScoreKey);
+      return raw ? JSON.parse(raw) : null;
+    } catch (error) {
+      return null;
+    }
   }
 
-  classSelect.addEventListener('change', updateSubjectOptions);
-  subjectSelect.addEventListener('change', () => {
-    $('subject-error').textContent = '';
-    subjectSelect.removeAttribute('aria-invalid');
+  function updateBestScore(score) {
+    const current = getBestScore();
+    if (!current || score > current.score) {
+      try {
+        localStorage.setItem(bestScoreKey, JSON.stringify({
+          score,
+          player: state.participant ? state.participant.name : '',
+          date: new Date().toISOString()
+        }));
+      } catch (error) {
+        console.warn('QuizLab: rekor nilai tidak dapat disimpan.', error);
+      }
+    }
+    const best = getBestScore();
+    $('exam-best-score').textContent = best ? best.score + '/100' : score + '/100';
+  }
+
+  function persistSession() {
+    if (state.finished || !state.questions.length || !state.endTime) return;
+    const snapshot = {
+      version: 1,
+      participant: state.participant,
+      questions: state.questions,
+      currentIndex: state.currentIndex,
+      answers: Array.from(state.answers.entries()),
+      doubtful: Array.from(state.doubtful),
+      startedAt: state.startedAt,
+      endTime: state.endTime,
+      durationSeconds: state.durationSeconds,
+      questionFontSize: state.questionFontSize,
+      violationCount: state.violationCount,
+      pendingWarningType: state.pendingWarningType,
+      savedAt: Date.now()
+    };
+    try {
+      localStorage.setItem(sessionStorageKey, JSON.stringify(snapshot));
+    } catch (error) {
+      console.warn('QuizLab: sesi remedial tidak dapat disimpan.', error);
+    }
+  }
+
+  function clearSessionDraft() {
+    try {
+      localStorage.removeItem(sessionStorageKey);
+    } catch (error) {
+      console.warn('QuizLab: sesi remedial tidak dapat dihapus.', error);
+    }
+  }
+
+  function readSessionDraft() {
+    try {
+      const raw = localStorage.getItem(sessionStorageKey);
+      if (!raw) return null;
+      const snapshot = JSON.parse(raw);
+      const validParticipant = snapshot.participant &&
+        typeof snapshot.participant.name === 'string' &&
+        snapshot.participant.name.trim() &&
+        snapshot.participant.studentClass === '9A' &&
+        snapshot.participant.subject === 'Informatika';
+      const validQuestions = Array.isArray(snapshot.questions) &&
+        snapshot.questions.length === questionsPerSession &&
+        snapshot.questions.every((question) =>
+          question &&
+          typeof question.id === 'string' &&
+          typeof question.question === 'string' &&
+          Array.isArray(question.choices) &&
+          question.choices.length === 4 &&
+          question.choices.every((choice) =>
+            choice && typeof choice.text === 'string' && typeof choice.correct === 'boolean'
+          ) &&
+          question.choices.filter((choice) => choice.correct).length === 1
+        );
+
+      if (
+        snapshot.version !== 1 ||
+        !validParticipant ||
+        !validQuestions ||
+        !Number.isInteger(snapshot.currentIndex) ||
+        snapshot.currentIndex < 0 ||
+        snapshot.currentIndex >= snapshot.questions.length ||
+        !Array.isArray(snapshot.answers) ||
+        !Array.isArray(snapshot.doubtful) ||
+        !Number.isFinite(snapshot.startedAt) ||
+        !Number.isFinite(snapshot.endTime) ||
+        !Number.isFinite(snapshot.durationSeconds)
+      ) {
+        clearSessionDraft();
+        return null;
+      }
+
+      const questionIds = new Set(snapshot.questions.map((question) => question.id));
+      const answers = snapshot.answers.filter((entry) =>
+        Array.isArray(entry) &&
+        entry.length === 2 &&
+        questionIds.has(entry[0]) &&
+        Number.isInteger(entry[1]) &&
+        entry[1] >= 0 &&
+        entry[1] < 4
+      );
+      const doubtful = snapshot.doubtful.filter((id) => questionIds.has(id));
+
+      return {
+        ...snapshot,
+        answers,
+        doubtful: [...new Set(doubtful)]
+      };
+    } catch (error) {
+      clearSessionDraft();
+      return null;
+    }
+  }
+
+  function isExamActive() {
+    return !state.finished && state.questions.length > 0 && !examPanel.hidden;
+  }
+
+  function showSecurityWarning(type) {
+    const messages = {
+      copy: 'Percobaan menyalin teks terdeteksi. Menyalin soal atau materi selama ujian tidak diperbolehkan.',
+      cut: 'Percobaan memotong teks terdeteksi. Tindakan ini tidak diperbolehkan selama ujian.',
+      paste: 'Percobaan menempelkan teks terdeteksi. Menempelkan jawaban atau teks dari luar tidak diperbolehkan.',
+      tab: 'Kamu terdeteksi berpindah tab, membuka jendela lain, atau meninggalkan jendela ujian.'
+    };
+    $('security-warning-message').textContent = messages[type] || 'Aktivitas yang tidak diizinkan terdeteksi selama ujian.';
+    $('security-warning-count').textContent = 'Jumlah pelanggaran: ' + state.violationCount;
+    $('security-warning-penalty').textContent = 'Sisa waktu dikurangi 05:00.';
+    $('security-warning-modal').hidden = false;
+    $('security-warning-ack').focus();
+  }
+
+  function registerSecurityViolation(type) {
+    if (!antiCheatEnabled || !isExamActive()) return;
+    const now = Date.now();
+    if (lastSecurityViolation.type === type && now - lastSecurityViolation.at < 300) return;
+    lastSecurityViolation = { type, at: now };
+
+    state.violationCount += 1;
+    state.pendingWarningType = type;
+    state.endTime -= violationPenaltySeconds * 1000;
+    state.remainingSeconds = Math.max(0, Math.ceil((state.endTime - now) / 1000));
+    $('timer').textContent = formatTime(state.remainingSeconds);
+    $('timer-box').classList.toggle('warning', state.remainingSeconds <= 60);
+    persistSession();
+    showSecurityWarning(type);
+  }
+
+  function acknowledgeSecurityWarning() {
+    $('security-warning-modal').hidden = true;
+    state.pendingWarningType = '';
+    persistSession();
+    if (state.remainingSeconds <= 0 && isExamActive()) submitExam(true);
+  }
+
+  function beginAwayPeriod() {
+    if (!antiCheatEnabled || !isExamActive() || awaySince !== null) return;
+    awaySince = Date.now();
+    persistSession();
+  }
+
+  function endAwayPeriod() {
+    if (awaySince === null || document.visibilityState === 'hidden') return;
+    const awayDuration = Date.now() - awaySince;
+    awaySince = null;
+    if (awayDuration >= tabSwitchMinDurationMs) registerSecurityViolation('tab');
+  }
+
+  function handleClipboardAttempt(event) {
+    if (!isExamActive()) return;
+    event.preventDefault();
+    registerSecurityViolation(event.type);
+  }
+
+  function canFinishManually() {
+    return state.questions.length > 0 &&
+      state.answers.size === state.questions.length &&
+      state.doubtful.size === 0;
+  }
+
+  function closeInstructionModal() {
+    $('instruction-modal').hidden = true;
+  }
+
+  function setQuestionListVisible(visible) {
+    const sidebar = $('exam-sidebar');
+    const layout = $('exam-layout');
+    const isMobile = window.matchMedia('(max-width: 820px)').matches;
+    if (isMobile) {
+      sidebar.classList.toggle('mobile-open', visible);
+      return;
+    }
+    sidebar.classList.toggle('is-collapsed', !visible);
+    layout.classList.toggle('list-hidden', !visible);
+  }
+
+  function toggleQuestionList() {
+    const sidebar = $('exam-sidebar');
+    const isMobile = window.matchMedia('(max-width: 820px)').matches;
+    const visible = isMobile
+      ? sidebar.classList.contains('mobile-open')
+      : !sidebar.classList.contains('is-collapsed');
+    setQuestionListVisible(!visible);
+  }
+
+  function updateTimerDisplay() {
+    $('timer').textContent = formatTime(state.remainingSeconds);
+    $('timer-box').classList.toggle('warning', state.remainingSeconds <= 60);
+  }
+
+  function startTimer() {
+    window.clearInterval(state.timerId);
+    const updateClock = () => {
+      if (state.finished) return;
+      state.remainingSeconds = Math.max(0, Math.ceil((state.endTime - Date.now()) / 1000));
+      updateTimerDisplay();
+      if (state.remainingSeconds <= 0 && $('security-warning-modal').hidden) {
+        submitExam(true);
+      }
+    };
+    updateClock();
+    if (!state.finished) state.timerId = window.setInterval(updateClock, 1000);
+  }
+
+  function showExam() {
+    hero.hidden = true;
+    contentGrid.hidden = true;
+    examResults.hidden = true;
+    examPanel.hidden = false;
+    setQuestionListVisible(!window.matchMedia('(max-width: 820px)').matches);
+  }
+
+  function prepareSession() {
+    const pool = shuffle(questionBank);
+    state.questions = pool.slice(0, questionsPerSession).map((question) => ({
+      ...question,
+      choices: shuffle(question.options.map((text, index) => ({
+        text,
+        correct: index === question.answer
+      })))
+    }));
+    state.currentIndex = 0;
+    state.answers = new Map();
+    state.doubtful = new Set();
+    state.finished = false;
+    state.violationCount = 0;
+    state.pendingWarningType = '';
+    state.questionFontSize = 19;
+    state.startedAt = Date.now();
+    state.durationSeconds = durationSecondsDefault;
+    state.endTime = state.startedAt + state.durationSeconds * 1000;
+    state.remainingSeconds = state.durationSeconds;
+    awaySince = null;
+    lastSecurityViolation = { type: '', at: 0 };
+  }
+
+  function startExam() {
+    if (!state.participant ||
+        state.participant.studentClass !== '9A' ||
+        state.participant.subject !== 'Informatika') return;
+    if (questionBank.length < questionsPerSession) {
+      showToast('Bank soal belum mencukupi untuk memulai sesi.');
+      return;
+    }
+
+    prepareSession();
+    $('start-confirm-modal').hidden = true;
+    $('exam-participant').textContent =
+      'Peserta: ' + state.participant.name + ' · Kelas ' + state.participant.classLabel;
+    showExam();
+    renderQuestion();
+    persistSession();
+    startTimer();
+    examPanel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  function restoreActiveSession() {
+    const snapshot = readSessionDraft();
+    if (!snapshot) return false;
+
+    state.participant = snapshot.participant;
+    state.questions = snapshot.questions;
+    state.currentIndex = snapshot.currentIndex;
+    state.answers = new Map(snapshot.answers);
+    state.doubtful = new Set(snapshot.doubtful);
+    state.startedAt = snapshot.startedAt;
+    state.endTime = snapshot.endTime;
+    state.durationSeconds = snapshot.durationSeconds;
+    state.remainingSeconds = Math.max(0, Math.ceil((state.endTime - Date.now()) / 1000));
+    state.violationCount = Number.isInteger(snapshot.violationCount) && snapshot.violationCount >= 0
+      ? snapshot.violationCount
+      : 0;
+    state.pendingWarningType = ['copy', 'cut', 'paste', 'tab'].includes(snapshot.pendingWarningType)
+      ? snapshot.pendingWarningType
+      : '';
+    state.questionFontSize = Number.isFinite(snapshot.questionFontSize)
+      ? Math.min(30, Math.max(16, snapshot.questionFontSize))
+      : 19;
+    state.finished = false;
+
+    nameInput.value = state.participant.name;
+    classSelect.value = '9A';
+    updateSubjectOptions();
+    subjectSelect.value = 'Informatika';
+    $('exam-participant').textContent =
+      'Peserta: ' + state.participant.name + ' · Kelas ' + state.participant.classLabel;
+
+    showExam();
+    $('instruction-modal').hidden = true;
+    $('finish-modal').hidden = true;
+    $('start-confirm-modal').hidden = true;
+    $('security-warning-modal').hidden = true;
+    renderQuestion();
+
+    if (state.pendingWarningType) showSecurityWarning(state.pendingWarningType);
+    if (state.remainingSeconds <= 0 && !state.pendingWarningType) {
+      submitExam(true);
+    } else {
+      startTimer();
+      if (!state.pendingWarningType) showToast('Sesi sebelumnya berhasil dipulihkan. Lanjutkan dari soal terakhir.');
+    }
+    return true;
+  }
+
+  function updateExamProgress() {
+    const total = state.questions.length;
+    const answered = state.answers.size;
+    const unanswered = total - answered;
+    const doubtful = state.doubtful.size;
+    const percent = total ? Math.round((answered / total) * 100) : 0;
+
+    $('exam-progress-text').textContent = 'Terjawab ' + answered + ' dari ' + total;
+    $('exam-progress-percent').textContent = percent + '%';
+    $('exam-progress-fill').style.width = percent + '%';
+    $('exam-answered-count').textContent = answered + '/' + total;
+    $('count-answered').textContent = answered;
+    $('count-unanswered').textContent = unanswered;
+    $('count-doubt').textContent = doubtful;
+
+    const canFinish = canFinishManually();
+    $('finish-exam-button').disabled = !canFinish;
+    $('finish-exam-hint').textContent = canFinish
+      ? 'Semua soal sudah dijawab dan tidak ada tanda ragu-ragu.'
+      : (unanswered > 0 && doubtful > 0
+        ? 'Jawab ' + unanswered + ' soal yang kosong dan hapus ' + doubtful + ' tanda ragu-ragu.'
+        : unanswered > 0
+          ? 'Masih ada ' + unanswered + ' soal yang belum dijawab.'
+          : 'Hapus tanda ragu-ragu pada ' + doubtful + ' soal.');
+  }
+
+  function renderQuestionNavigation() {
+    const container = $('exam-question-nav');
+    container.replaceChildren();
+    state.questions.forEach((question, index) => {
+      const button = document.createElement('button');
+      const isCurrent = index === state.currentIndex;
+      const isAnswered = state.answers.has(question.id);
+      const isDoubtful = state.doubtful.has(question.id);
+      button.type = 'button';
+      button.className = 'question-nav-button';
+      if (isAnswered) button.classList.add('answered');
+      if (isDoubtful) button.classList.add('doubtful');
+      if (isCurrent) button.classList.add('current');
+      button.textContent = String(index + 1);
+      button.setAttribute('aria-label',
+        'Buka soal nomor ' + (index + 1) +
+        (isAnswered ? ', sudah dijawab' : ', belum dijawab') +
+        (isDoubtful ? ', ragu-ragu' : '')
+      );
+      button.setAttribute('aria-current', isCurrent ? 'step' : 'false');
+      button.addEventListener('click', () => {
+        state.currentIndex = index;
+        renderQuestion();
+        if (window.matchMedia('(max-width: 820px)').matches) {
+          $('exam-sidebar').classList.remove('mobile-open');
+        }
+      });
+      container.appendChild(button);
+    });
+  }
+
+  function renderQuestion() {
+    if (!state.questions.length || state.finished) return;
+    const question = state.questions[state.currentIndex];
+    if (!question) return;
+
+    const selectedIndex = state.answers.get(question.id);
+    $('exam-question-number').textContent =
+      'SOAL ' + (state.currentIndex + 1) + ' DARI ' + state.questions.length;
+    $('exam-question-topic').textContent = question.topic || 'INFORMATIKA';
+    $('exam-question-text').textContent = question.question;
+    $('exam-question-text').style.fontSize = state.questionFontSize + 'px';
+
+    const optionsContainer = $('exam-options');
+    optionsContainer.replaceChildren();
+    question.choices.forEach((choice, index) => {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.className = 'exam-option' + (selectedIndex === index ? ' selected' : '');
+      button.setAttribute('aria-pressed', selectedIndex === index ? 'true' : 'false');
+      button.setAttribute('aria-label', 'Pilihan ' + String.fromCharCode(65 + index) + ': ' + choice.text);
+
+      const letter = document.createElement('span');
+      letter.className = 'exam-option-letter';
+      letter.textContent = String.fromCharCode(65 + index);
+      const text = document.createElement('span');
+      text.className = 'exam-option-text';
+      text.textContent = choice.text;
+      button.append(letter, text);
+      button.addEventListener('click', () => selectAnswer(question.id, index));
+      optionsContainer.appendChild(button);
+    });
+
+    $('previous-question').disabled = state.currentIndex === 0;
+    $('next-question').textContent = state.currentIndex === state.questions.length - 1
+      ? 'Periksa & Selesaikan →'
+      : 'Berikutnya →';
+    $('next-question').disabled = false;
+
+    const isDoubtful = state.doubtful.has(question.id);
+    $('doubt-button').classList.toggle('active', isDoubtful);
+    $('doubt-button').setAttribute('aria-pressed', isDoubtful ? 'true' : 'false');
+    $('doubt-button').textContent = isDoubtful ? '⚑ Hapus Ragu-ragu' : '⚑ Ragu-ragu';
+
+    updateExamProgress();
+    renderQuestionNavigation();
+    persistSession();
+  }
+
+  function selectAnswer(questionId, optionIndex) {
+    if (state.finished || !questionId || optionIndex < 0 || optionIndex > 3) return;
+    state.answers.set(questionId, optionIndex);
+    renderQuestion();
+  }
+
+  function toggleDoubt() {
+    const question = state.questions[state.currentIndex];
+    if (!question || state.finished) return;
+    if (state.doubtful.has(question.id)) state.doubtful.delete(question.id);
+    else state.doubtful.add(question.id);
+    renderQuestion();
+  }
+
+  function goNext() {
+    if (state.currentIndex < state.questions.length - 1) {
+      state.currentIndex += 1;
+      renderQuestion();
+      return;
+    }
+    requestFinish();
+  }
+
+  function goPrevious() {
+    if (state.currentIndex > 0) {
+      state.currentIndex -= 1;
+      renderQuestion();
+    }
+  }
+
+  function requestFinish() {
+    if (!isExamActive()) return;
+    const unanswered = state.questions.filter((question) => !state.answers.has(question.id));
+    const doubtful = state.questions.filter((question) => state.doubtful.has(question.id));
+    if (unanswered.length || doubtful.length) {
+      const firstIncomplete = unanswered[0] || doubtful[0];
+      state.currentIndex = state.questions.findIndex((question) => question.id === firstIncomplete.id);
+      renderQuestion();
+      if (window.matchMedia('(max-width: 820px)').matches) {
+        $('exam-sidebar').classList.remove('mobile-open');
+      }
+      const messages = [];
+      if (unanswered.length) messages.push(unanswered.length + ' soal belum dijawab');
+      if (doubtful.length) messages.push(doubtful.length + ' soal masih ragu-ragu');
+      showToast('Belum bisa selesai: ' + messages.join(' dan ') + '.');
+      return;
+    }
+    $('finish-confirm-message').textContent =
+      'Semua 40 soal sudah dijawab dan tidak ada tanda ragu-ragu. Akhiri remidi dan lihat hasilmu?';
+    $('finish-modal').hidden = false;
+    $('finish-cancel-button').focus();
+  }
+
+  function showReview() {
+    const container = $('exam-review-list');
+    container.replaceChildren();
+    state.questions.forEach((question, index) => {
+      const selectedIndex = state.answers.get(question.id);
+      const selected = selectedIndex === undefined ? null : question.choices[selectedIndex];
+      const correct = question.choices.find((choice) => choice.correct);
+      const isCorrect = Boolean(selected && selected.correct);
+      const details = document.createElement('details');
+      details.className = 'exam-review-item ' + (isCorrect ? 'review-correct' : 'review-wrong');
+      const summary = document.createElement('summary');
+      summary.textContent = (index + 1) + '. ' + question.question;
+
+      const content = document.createElement('div');
+      content.className = 'exam-review-content';
+      const yourAnswer = document.createElement('p');
+      yourAnswer.textContent = 'Jawabanmu: ' + (selected ? selected.text : 'Tidak dijawab');
+      const correctAnswer = document.createElement('p');
+      correctAnswer.textContent = 'Jawaban benar: ' + correct.text;
+      const explanation = document.createElement('p');
+      explanation.textContent = question.explanation || 'Tidak ada pembahasan tambahan.';
+      content.append(yourAnswer, correctAnswer, explanation);
+      details.append(summary, content);
+      container.appendChild(details);
+    });
+  }
+
+  function submitExam(timeExpired) {
+    if (state.finished || !state.questions.length) return;
+    if (!timeExpired && !canFinishManually()) {
+      $('finish-modal').hidden = true;
+      requestFinish();
+      return;
+    }
+
+    state.finished = true;
+    window.clearInterval(state.timerId);
+    $('finish-modal').hidden = true;
+    $('security-warning-modal').hidden = true;
+    clearSessionDraft();
+
+    const total = state.questions.length;
+    const correctCount = state.questions.reduce((count, question) => {
+      const selectedIndex = state.answers.get(question.id);
+      return count + (selectedIndex !== undefined && question.choices[selectedIndex].correct ? 1 : 0);
+    }, 0);
+    const answeredCount = state.answers.size;
+    const wrongCount = answeredCount - correctCount;
+    const unansweredCount = total - answeredCount;
+    const score = Math.round((correctCount / total) * 100);
+    const elapsedSeconds = Math.max(0, Math.floor((Date.now() - state.startedAt) / 1000));
+
+    $('exam-result-heading').textContent = timeExpired ? 'Waktu remedial habis' : 'Remidi selesai';
+    $('exam-result-participant').textContent =
+      state.participant.name + ' · Kelas ' + state.participant.classLabel + ' · ' + state.participant.subject;
+    $('exam-final-score').textContent = String(score);
+    $('exam-correct-count').textContent = String(correctCount);
+    $('exam-wrong-count').textContent = String(wrongCount);
+    $('exam-unanswered-count').textContent = String(unansweredCount);
+    $('exam-time-used').textContent = formatTime(elapsedSeconds);
+    $('exam-violation-count').textContent = String(state.violationCount);
+    $('exam-result-note').textContent = timeExpired
+      ? 'Waktu habis. Nilai dihitung dari jawaban yang sudah tersimpan ketika timer mencapai nol.'
+      : 'Nilai dihitung dari jumlah jawaban benar terhadap 40 soal yang dikerjakan.';
+    updateBestScore(score);
+    showReview();
+
+    examPanel.hidden = true;
+    examResults.hidden = false;
+    examResults.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  function setQuestionFontSize(nextSize) {
+    state.questionFontSize = Math.max(16, Math.min(30, nextSize));
+    $('exam-question-text').style.fontSize = state.questionFontSize + 'px';
+    persistSession();
+  }
+
+  function closeFinishModal() {
+    $('finish-modal').hidden = true;
+  }
+
+  function restartRemidi() {
+    window.clearInterval(state.timerId);
+    clearSessionDraft();
+    state.participant = null;
+    state.questions = [];
+    state.answers.clear();
+    state.doubtful.clear();
+    state.currentIndex = 0;
+    state.finished = false;
+    state.violationCount = 0;
+    state.pendingWarningType = '';
+    state.startedAt = 0;
+    state.endTime = 0;
+    state.remainingSeconds = durationSecondsDefault;
+    awaySince = null;
+
+    $('exam-results').hidden = true;
+    examPanel.hidden = true;
+    hero.hidden = false;
+    contentGrid.hidden = false;
+    $('security-warning-modal').hidden = true;
+    $('instruction-modal').hidden = true;
     hideFormResult();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  startExamButton.addEventListener('click', () => {
+    if (!state.participant) return;
+    $('confirm-participant').textContent =
+      state.participant.name + ' · Kelas ' + state.participant.classLabel + ' · ' + state.participant.subject;
+    $('confirm-duration').textContent = Math.floor(durationSecondsDefault / 60) + ' menit';
+    $('start-confirm-modal').hidden = false;
+    $('start-confirm-cancel').focus();
   });
-  nameInput.addEventListener('input', () => {
-    $('name-error').textContent = '';
-    nameInput.removeAttribute('aria-invalid');
-    hideFormResult();
+  $('start-confirm-cancel').addEventListener('click', () => {
+    $('start-confirm-modal').hidden = true;
   });
+  $('start-confirm-button').addEventListener('click', startExam);
+  $('previous-question').addEventListener('click', goPrevious);
+  $('next-question').addEventListener('click', goNext);
+  $('doubt-button').addEventListener('click', toggleDoubt);
+  $('finish-exam-button').addEventListener('click', requestFinish);
+  $('finish-cancel-button').addEventListener('click', closeFinishModal);
+  $('finish-submit-button').addEventListener('click', () => submitExam(false));
+  $('restart-remidi').addEventListener('click', restartRemidi);
+
+  $('info-button').addEventListener('click', () => { $('instruction-modal').hidden = false; });
+  $('info-close-button').addEventListener('click', closeInstructionModal);
+  $('info-understood-button').addEventListener('click', closeInstructionModal);
+  $('instruction-modal').addEventListener('click', (event) => {
+    if (event.target === $('instruction-modal')) closeInstructionModal();
+  });
+  $('finish-modal').addEventListener('click', (event) => {
+    if (event.target === $('finish-modal')) closeFinishModal();
+  });
+  $('question-list-toggle').addEventListener('click', toggleQuestionList);
+  $('list-close-button').addEventListener('click', () => setQuestionListVisible(false));
+  $('font-smaller').addEventListener('click', () => setQuestionFontSize(state.questionFontSize - 2));
+  $('font-larger').addEventListener('click', () => setQuestionFontSize(state.questionFontSize + 2));
+  $('font-reset').addEventListener('click', () => setQuestionFontSize(19));
+  $('security-warning-ack').addEventListener('click', acknowledgeSecurityWarning);
+
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape') {
+      if (!$('instruction-modal').hidden) closeInstructionModal();
+      if (!$('finish-modal').hidden) closeFinishModal();
+      if (!$('start-confirm-modal').hidden) $('start-confirm-modal').hidden = true;
+    }
+    if (!isExamActive()) return;
+
+    const key = event.key.toLowerCase();
+    if (antiCheatEnabled && (event.ctrlKey || event.metaKey) && ['c', 'x', 'v'].includes(key)) {
+      event.preventDefault();
+      registerSecurityViolation(key === 'c' ? 'copy' : key === 'x' ? 'cut' : 'paste');
+      return;
+    }
+    if (event.altKey || event.ctrlKey || event.metaKey) return;
+    if (!$('instruction-modal').hidden || !$('finish-modal').hidden || !$('security-warning-modal').hidden) return;
+
+    const active = document.activeElement;
+    if (active && ['INPUT', 'SELECT', 'TEXTAREA'].includes(active.tagName)) return;
+
+    if (['a', 'b', 'c', 'd'].includes(key)) {
+      const index = key.charCodeAt(0) - 97;
+      const question = state.questions[state.currentIndex];
+      if (question && question.choices[index]) {
+        event.preventDefault();
+        selectAnswer(question.id, index);
+      }
+    } else if (key === 'arrowright') {
+      event.preventDefault();
+      goNext();
+    } else if (key === 'arrowleft') {
+      event.preventDefault();
+      goPrevious();
+    }
+  });
+
+  if (antiCheatEnabled) {
+    ['copy', 'cut', 'paste'].forEach((eventName) => {
+      document.addEventListener(eventName, handleClipboardAttempt, true);
+    });
+    document.addEventListener('contextmenu', (event) => {
+      if (isExamActive()) event.preventDefault();
+    });
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState === 'hidden') {
+        beginAwayPeriod();
+        persistSession();
+      } else {
+        endAwayPeriod();
+      }
+    });
+    window.addEventListener('blur', beginAwayPeriod);
+    window.addEventListener('focus', endAwayPeriod);
+    window.addEventListener('pagehide', persistSession);
+  }
 
   form.addEventListener('submit', (event) => {
     event.preventDefault();
@@ -132,23 +840,20 @@
       nameInput.setAttribute('aria-invalid', 'true');
       valid = false;
     }
-
     if (!classSubjects[studentClass]) {
       $('class-error').textContent = 'Silakan pilih kelas.';
       classSelect.setAttribute('aria-invalid', 'true');
       valid = false;
     }
-
     const allowedSubjects = classSubjects[studentClass] || [];
     if (!allowedSubjects.includes(studentSubject)) {
       $('subject-error').textContent = 'Mata pelajaran tidak sesuai dengan kelas.';
       subjectSelect.setAttribute('aria-invalid', 'true');
       valid = false;
     }
-
     if (!valid) return;
 
-    participant = {
+    state.participant = {
       name: studentName,
       studentClass,
       classLabel: classLabels[studentClass],
@@ -164,7 +869,6 @@
       );
       return;
     }
-
     if (questionBank.length < questionsPerSession) {
       setFormMessage(
         'Bank soal belum mencukupi',
@@ -174,223 +878,18 @@
       );
       return;
     }
-
     setFormMessage(
       'Data peserta berhasil diperiksa',
       studentName + ' · Kelas 9A · Informatika.',
-      'Bank soal berisi ' + questionBank.length + ' soal. Sistem akan memilih ' + questionsPerSession + ' soal secara acak untuk sesi ini.',
+      'Bank soal berisi ' + questionBank.length + ' soal. Sistem akan memilih ' + questionsPerSession +
+        ' soal secara acak. Durasi pengerjaan ' + Math.floor(durationSecondsDefault / 60) + ' menit.',
       true
     );
   });
 
-  function prepareSession() {
-    const pool = shuffle(questionBank);
-    examQuestions = pool.slice(0, questionsPerSession).map((question) => ({
-      ...question,
-      choices: shuffle(question.options.map((text, index) => ({
-        text,
-        correct: index === question.answer
-      })))
-    }));
-
-    selectedAnswers = new Map();
-    currentQuestionIndex = 0;
-    examFinished = false;
-  }
-
-  function startExam() {
-    if (!participant || participant.studentClass !== '9A' || participant.subject !== 'Informatika') {
-      return;
-    }
-    if (questionBank.length < questionsPerSession) {
-      setFormMessage(
-        'Bank soal belum siap',
-        'Kelas 9A · Informatika',
-        'Bank soal belum mencukupi untuk memulai sesi.',
-        false
-      );
-      return;
-    }
-
-    prepareSession();
-    hero.hidden = true;
-    contentGrid.hidden = true;
-    resultPanel.hidden = true;
-    examResults.hidden = true;
-    examPanel.hidden = false;
-    $('exam-participant').textContent = 'Peserta: ' + participant.name + ' · Kelas ' + participant.classLabel;
-    renderQuestion();
-    examPanel.scrollIntoView({ behavior: 'smooth', block: 'start' });
-  }
-
-  function renderQuestion() {
-    if (!examQuestions.length || examFinished) return;
-
-    const question = examQuestions[currentQuestionIndex];
-    const total = examQuestions.length;
-    const selectedIndex = selectedAnswers.get(question.id);
-
-    $('exam-question-number').textContent =
-      'SOAL ' + (currentQuestionIndex + 1) + ' DARI ' + total;
-    $('exam-question-topic').textContent = question.topic;
-    $('exam-question-text').textContent = question.question;
-
-    const optionsContainer = $('exam-options');
-    optionsContainer.replaceChildren();
-
-    question.choices.forEach((choice, index) => {
-      const button = document.createElement('button');
-      button.type = 'button';
-      button.className = 'exam-option' + (selectedIndex === index ? ' selected' : '');
-      button.setAttribute('aria-pressed', selectedIndex === index ? 'true' : 'false');
-
-      const letter = document.createElement('span');
-      letter.className = 'exam-option-letter';
-      letter.textContent = String.fromCharCode(65 + index);
-
-      const text = document.createElement('span');
-      text.className = 'exam-option-text';
-      text.textContent = choice.text;
-
-      button.append(letter, text);
-      button.addEventListener('click', () => {
-        selectedAnswers.set(question.id, index);
-        renderQuestion();
-      });
-      optionsContainer.appendChild(button);
-    });
-
-    $('previous-question').disabled = currentQuestionIndex === 0;
-    $('next-question').disabled = currentQuestionIndex === total - 1;
-    $('next-question').textContent = currentQuestionIndex === total - 1 ? 'Soal terakhir' : 'Berikutnya →';
-
-    renderQuestionNavigation();
-    updateExamProgress();
-  }
-
-  function renderQuestionNavigation() {
-    const container = $('exam-question-nav');
-    container.replaceChildren();
-
-    examQuestions.forEach((question, index) => {
-      const button = document.createElement('button');
-      const isCurrent = index === currentQuestionIndex;
-      const isAnswered = selectedAnswers.has(question.id);
-      button.type = 'button';
-      button.className = 'question-nav-button';
-      if (isAnswered) button.classList.add('answered');
-      if (isCurrent) button.classList.add('current');
-      button.textContent = String(index + 1);
-      button.setAttribute('aria-label', 'Buka soal nomor ' + (index + 1));
-      button.setAttribute('aria-current', isCurrent ? 'step' : 'false');
-      button.addEventListener('click', () => {
-        currentQuestionIndex = index;
-        renderQuestion();
-      });
-      container.appendChild(button);
-    });
-  }
-
-  function updateExamProgress() {
-    const total = examQuestions.length;
-    const answered = selectedAnswers.size;
-    const percent = Math.round((answered / total) * 100);
-
-    $('exam-progress-text').textContent = 'Terjawab ' + answered + ' dari ' + total;
-    $('exam-progress-percent').textContent = percent + '%';
-    $('exam-progress-fill').style.width = percent + '%';
-    $('exam-answered-count').textContent = answered + '/' + total;
-    $('finish-exam-button').disabled = answered !== total;
-    $('finish-exam-hint').textContent = answered === total
-      ? 'Semua soal sudah dijawab. Periksa kembali sebelum menyelesaikan.'
-      : 'Masih ada ' + (total - answered) + ' soal yang belum dijawab.';
-  }
-
-  function showReview() {
-    const container = $('exam-review-list');
-    container.replaceChildren();
-
-    examQuestions.forEach((question, index) => {
-      const chosenIndex = selectedAnswers.get(question.id);
-      const chosen = question.choices[chosenIndex];
-      const correct = question.choices.find((choice) => choice.correct);
-      const isCorrect = Boolean(chosen && chosen.correct);
-
-      const details = document.createElement('details');
-      details.className = 'exam-review-item ' + (isCorrect ? 'review-correct' : 'review-wrong');
-
-      const summary = document.createElement('summary');
-      summary.textContent = (index + 1) + '. ' + question.question;
-      const content = document.createElement('div');
-      content.className = 'exam-review-content';
-
-      const yourAnswer = document.createElement('p');
-      yourAnswer.textContent = 'Jawabanmu: ' + (chosen ? chosen.text : 'Tidak dijawab');
-
-      const correctAnswer = document.createElement('p');
-      correctAnswer.textContent = 'Jawaban benar: ' + correct.text;
-
-      const explanation = document.createElement('p');
-      explanation.textContent = question.explanation;
-
-      content.append(yourAnswer, correctAnswer, explanation);
-      details.append(summary, content);
-      container.appendChild(details);
-    });
-  }
-
-  function finishExam() {
-    if (examFinished || selectedAnswers.size !== examQuestions.length) return;
-    examFinished = true;
-
-    const correctCount = examQuestions.reduce((total, question) => {
-      const selectedIndex = selectedAnswers.get(question.id);
-      return total + (question.choices[selectedIndex]?.correct ? 1 : 0);
-    }, 0);
-    const wrongCount = examQuestions.length - correctCount;
-    const score = Math.round((correctCount / examQuestions.length) * 100);
-
-    $('exam-result-heading').textContent = 'Remidi selesai';
-    $('exam-result-participant').textContent =
-      participant.name + ' · Kelas ' + participant.classLabel + ' · ' + participant.subject;
-    $('exam-final-score').textContent = String(score);
-    $('exam-correct-count').textContent = String(correctCount);
-    $('exam-wrong-count').textContent = String(wrongCount);
-
-    showReview();
-    examPanel.hidden = true;
-    examResults.hidden = false;
-    examResults.scrollIntoView({ behavior: 'smooth', block: 'start' });
-  }
-
-  function restartRemidi() {
-    examQuestions = [];
-    selectedAnswers.clear();
-    currentQuestionIndex = 0;
-    examFinished = false;
-    examResults.hidden = true;
-    examPanel.hidden = true;
-    hero.hidden = false;
-    contentGrid.hidden = false;
-    hideFormResult();
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  }
-
-  startExamButton.addEventListener('click', startExam);
-  $('previous-question').addEventListener('click', () => {
-    if (currentQuestionIndex > 0) {
-      currentQuestionIndex -= 1;
-      renderQuestion();
-    }
-  });
-  $('next-question').addEventListener('click', () => {
-    if (currentQuestionIndex < examQuestions.length - 1) {
-      currentQuestionIndex += 1;
-      renderQuestion();
-    }
-  });
-  $('finish-exam-button').addEventListener('click', finishExam);
-  $('restart-remidi').addEventListener('click', restartRemidi);
-
   updateSubjectOptions();
+  if (!restoreActiveSession()) {
+    const best = getBestScore();
+    $('exam-best-score').textContent = best ? best.score + '/100' : 'Belum ada';
+  }
 })();
