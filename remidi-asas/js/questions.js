@@ -130,9 +130,9 @@ const REMIDI_ASAS_GROUPS = [
     explanation: "NOT membalik pernyataan. Kebalikan dari 'pintu tidak terkunci' adalah 'pintu terkunci'.",
     variants: [
       "Pada panel kontrol, kondisi “pintu tidak terkunci” bernilai TRUE. Jika dibalik menggunakan NOT, pernyataan yang dihasilkan adalah ....",
-      "Sensor menyatakan bahwa jendela tidak tertutup. Jika pernyataan tersebut dikenai NOT, hasilnya adalah ....",
-      "Sebuah sistem menunjukkan status “lampu tidak menyala”. Jika status tersebut dibalik dengan NOT, pernyataan yang benar adalah ....",
-      "Pada aplikasi keamanan, kondisi “akun tidak aktif” dibalik menggunakan operator NOT. Pernyataan hasil negasinya adalah ...."
+      "Sensor gerbang menunjukkan kondisi “pintu gerbang tidak terkunci”. Jika kondisi itu dikenai NOT, pernyataan yang dihasilkan adalah ....",
+      "Petugas memeriksa pintu laboratorium dan memperoleh status “pintu tidak terkunci”. Jika pernyataan tersebut dibalik menggunakan NOT, hasilnya adalah ....",
+      "Pada sistem keamanan sekolah, kondisi “pintu ruang komputer tidak terkunci” bernilai TRUE. Jika dibalik dengan NOT, pernyataan yang benar adalah ...."
     ]
   },
   {
