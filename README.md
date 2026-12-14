@@ -9,7 +9,7 @@ Halaman root (`index.html`) berfungsi sebagai katalog. Siswa dapat memilih salah
 - **Informatika** — `/informatika/` (bank 105 soal, 30 soal per sesi).
 - **C++** — `/cpp/` (bank 100 soal, 100 soal per sesi, 120 menit).
 - **Microsoft Word** — `/word/` (bank 60 soal, 30 soal per sesi).
-- **Remidi ASAS** — `/remidi-asas/` (formulir identitas peserta; bank soal masih kosong dan disiapkan untuk diisi kemudian).
+- **Remidi ASAS** — `/remidi-asas/` (bank 100 soal Informatika kelas 9A; 40 soal acak per sesi. Bank kelas/mapel lain disiapkan bertahap).
 
 Halaman kuis Informatika yang sebelumnya berada di root dipertahankan di `informatika/index.html`. Halaman tersebut tetap menggunakan file mesin dan aset yang sudah ada di root (`js/`, `css/`, dan `assets/`). Modul C++ dan Word tetap berada di folder masing-masing dan tidak diubah alur ujiannya.
 
@@ -20,7 +20,7 @@ Modul `/remidi-asas/` memeriksa nama lengkap, kelas, dan mata pelajaran sebelum 
 - **Informatika:** 9A, 9B, 8B, dan 7B.
 - **KKA:** 7B dan 7A TCP / ICP.
 
-Kelas dengan satu pilihan mata pelajaran akan memilihkannya secara otomatis. Kelas 7B dapat memilih Informatika atau KKA. Bank soal sengaja dikosongkan pada tahap awal di `remidi-asas/js/questions.js`; pengerjaan dinonaktifkan sampai soal dan mesin ujian disiapkan. Formulir saat ini hanya memeriksa data di browser dan belum mengirim atau menyimpan identitas peserta ke server.
+Kelas dengan satu pilihan mata pelajaran akan memilihkannya secara otomatis. Kelas 7B dapat memilih Informatika atau KKA. Bank soal **Informatika kelas 9A** berada di `remidi-asas/js/questions.js`: 25 soal pilihan ganda sumber dikembangkan menjadi 100 butir (empat variasi per soal) dengan tingkat kesulitan yang dijaga setara. Setiap sesi memilih 40 soal secara acak tanpa pengulangan dari bank tersebut, dan urutan pilihan jawaban juga diacak. Untuk saat ini, hanya pasangan kelas/mapel 9A–Informatika yang dapat memulai ujian; kelas dan mata pelajaran lain tetap menunggu bank soal masing-masing. Mesin remedial memeriksa semua jawaban harus terisi sebelum submit, menampilkan nilai 0–100 dan pembahasan. Belum ada timer atau anti-cheating khusus untuk modul ini, dan hasil ujian belum dikirim atau disimpan ke server.
 
 ## Fitur
 
