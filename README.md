@@ -9,8 +9,18 @@ Halaman root (`index.html`) berfungsi sebagai katalog. Siswa dapat memilih salah
 - **Informatika** — `/informatika/` (bank 105 soal, 30 soal per sesi).
 - **C++** — `/cpp/` (bank 100 soal, 100 soal per sesi, 120 menit).
 - **Microsoft Word** — `/word/` (bank 60 soal, 30 soal per sesi).
+- **Remidi ASAS** — `/remidi-asas/` (formulir identitas peserta; bank soal masih kosong dan disiapkan untuk diisi kemudian).
 
 Halaman kuis Informatika yang sebelumnya berada di root dipertahankan di `informatika/index.html`. Halaman tersebut tetap menggunakan file mesin dan aset yang sudah ada di root (`js/`, `css/`, dan `assets/`). Modul C++ dan Word tetap berada di folder masing-masing dan tidak diubah alur ujiannya.
+
+### Modul Remidi ASAS
+
+Modul `/remidi-asas/` memeriksa nama lengkap, kelas, dan mata pelajaran sebelum pengerjaan. Pilihan mata pelajaran dibatasi berdasarkan kelas:
+
+- **Informatika:** 9A, 9B, 8B, dan 7B.
+- **KKA:** 7B dan 7A TCP / ICP.
+
+Kelas dengan satu pilihan mata pelajaran akan memilihkannya secara otomatis. Kelas 7B dapat memilih Informatika atau KKA. Bank soal sengaja dikosongkan pada tahap awal di `remidi-asas/js/questions.js`; pengerjaan dinonaktifkan sampai soal dan mesin ujian disiapkan. Formulir saat ini hanya memeriksa data di browser dan belum mengirim atau menyimpan identitas peserta ke server.
 
 ## Fitur
 
