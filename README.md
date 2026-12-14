@@ -18,9 +18,9 @@ Halaman kuis Informatika yang sebelumnya berada di root dipertahankan di `inform
 Modul `/remidi-asas/` memeriksa nama lengkap, kelas, dan mata pelajaran sebelum pengerjaan. Pilihan mata pelajaran dibatasi berdasarkan kelas:
 
 - **Informatika:** 9A, 9B, 8B, dan 7B.
-- **KKA:** 7B dan 7A TCP / ICP.
+- **KKA:** 7B dan 7A (program TCP atau ICP).
 
-Kelas dengan satu pilihan mata pelajaran akan memilihkannya secara otomatis. Kelas 7B dapat memilih Informatika atau KKA.
+Kelas dengan satu pilihan mata pelajaran akan memilihkannya secara otomatis. Kelas 7B dapat memilih Informatika atau KKA. Untuk kelas 7A, peserta memilih program TCP atau ICP setelah memilih kelas. Bank KKA kelas 7A dan 7B menggunakan kumpulan soal yang sama.
 
 Bank **Informatika kelas 9A** berada di `remidi-asas/js/questions.js`: 25 soal pilihan ganda sumber dikembangkan menjadi 100 butir (empat variasi per soal) dengan tingkat kesulitan yang dijaga setara.
 
