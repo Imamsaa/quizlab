@@ -6,9 +6,9 @@
   <meta name="theme-color" content="#122c50">
   <meta name="description" content="Remidi ASAS — ruang remedial Informatika dan KKA QuizLab.">
   <title>Remidi ASAS — QuizLab</title>
-  <link rel="stylesheet" href="css/style.css?v=remidi-asas-v1">
-  <script src="js/questions.js?v=remidi-asas-v1" defer></script>
-  <script src="js/app.js?v=remidi-asas-v1" defer></script>
+  <link rel="stylesheet" href="css/style.css?v=remidi-asas-9a-v2">
+  <script src="js/questions.js?v=remidi-asas-9a-v2" defer></script>
+  <script src="js/app.js?v=remidi-asas-9a-v2" defer></script>
 </head>
 <body>
   <div class="page-shell">
@@ -26,7 +26,7 @@
           <span class="eyebrow">PROGRAM REMEDIAL</span>
           <h1>Remidi <span>ASAS</span></h1>
           <p>Ruang pengerjaan remedial Asesmen Sumatif Akhir Semester. Pastikan identitas dan pilihan mata pelajaran sesuai dengan data sekolah.</p>
-          <div class="hero-tags"><span>Informatika</span><span>KKA</span><span>QuizLab</span></div>
+          <div class="hero-tags"><span>Informatika</span><span>KKA</span><span>100 soal 9A</span><span>40 soal per sesi</span></div>
         </div>
         <div class="hero-symbol" aria-hidden="true">
           <div class="symbol-card"><span>✓</span><i></i><i></i><i></i></div>
@@ -51,7 +51,7 @@
           </div>
           <div class="notice" role="note">
             <span aria-hidden="true">!</span>
-            <p>Soal remedial belum ditambahkan. Formulir identitas dapat diperiksa, tetapi pengerjaan belum dapat dimulai sampai bank soal tersedia.</p>
+            <p>Bank soal yang sudah aktif saat ini adalah Informatika kelas 9A: tersedia 100 soal dan setiap sesi mengambil 40 soal secara acak. Bank soal kelas dan mata pelajaran lain akan disiapkan terpisah.</p>
           </div>
         </div>
 
@@ -104,9 +104,67 @@
               <strong id="result-title">Data peserta sudah diperiksa</strong>
               <p id="result-summary"></p>
               <p class="result-pending">Bank soal belum tersedia. Hubungi guru setelah soal remedial diaktifkan.</p>
+              <button class="start-exam-button" id="start-exam-button" type="button" hidden>Mulai 40 Soal <span aria-hidden="true">→</span></button>
             </div>
           </div>
         </section>
+      </section>
+
+      <section class="exam-panel" id="exam-panel" aria-label="Pengerjaan remedial" hidden>
+        <div class="exam-header">
+          <div>
+            <span class="eyebrow">REMEDIAL INFORMATIKA · KELAS 9A</span>
+            <h2>Kerjakan 40 soal pilihan ganda</h2>
+            <p id="exam-participant">Peserta: —</p>
+          </div>
+          <div class="exam-count-badge"><strong>40</strong><span>dari 100 soal</span></div>
+        </div>
+
+        <div class="exam-progress-wrap">
+          <div class="exam-progress-label"><span id="exam-progress-text">Terjawab 0 dari 40</span><strong id="exam-progress-percent">0%</strong></div>
+          <div class="exam-progress-track"><span id="exam-progress-fill"></span></div>
+        </div>
+
+        <div class="exam-layout">
+          <section class="question-card" aria-label="Pertanyaan">
+            <div class="question-card-top">
+              <strong id="exam-question-number">SOAL 1 DARI 40</strong>
+              <span id="exam-question-topic">Materi</span>
+            </div>
+            <h3 id="exam-question-text"></h3>
+            <div class="exam-options" id="exam-options" role="group" aria-label="Pilihan jawaban"></div>
+            <div class="exam-navigation">
+              <button class="nav-button secondary" id="previous-question" type="button">← Sebelumnya</button>
+              <button class="nav-button primary" id="next-question" type="button">Berikutnya →</button>
+            </div>
+          </section>
+
+          <aside class="exam-sidebar">
+            <div class="exam-sidebar-title"><strong>Navigasi soal</strong><span id="exam-answered-count">0/40</span></div>
+            <div class="exam-question-nav" id="exam-question-nav" aria-label="Pilih nomor soal"></div>
+            <div class="exam-legend"><span><i class="legend-done"></i>Terjawab</span><span><i class="legend-current"></i>Aktif</span><span><i class="legend-empty"></i>Belum</span></div>
+            <button class="finish-exam-button" id="finish-exam-button" type="button" disabled>Selesaikan Remidi</button>
+            <p class="finish-exam-hint" id="finish-exam-hint">Jawab seluruh 40 soal untuk menyelesaikan.</p>
+          </aside>
+        </div>
+      </section>
+
+      <section class="exam-results" id="exam-results" aria-label="Hasil remedial" hidden>
+        <div class="exam-result-card">
+          <span class="eyebrow">HASIL REMEDIAL</span>
+          <h2 id="exam-result-heading">Pengerjaan selesai</h2>
+          <p id="exam-result-participant"></p>
+          <div class="exam-score-circle"><strong id="exam-final-score">0</strong><span>Nilai</span></div>
+          <div class="exam-result-stats">
+            <div><strong id="exam-correct-count">0</strong><span>Benar</span></div>
+            <div><strong id="exam-wrong-count">0</strong><span>Salah</span></div>
+            <div><strong>40</strong><span>Total soal</span></div>
+          </div>
+          <p class="exam-result-note">Nilai dihitung dari jumlah jawaban benar terhadap 40 soal yang dikerjakan. Hasil ini belum dikirim ke Google Sheets.</p>
+          <div class="review-heading"><h3>Pembahasan jawaban</h3><span>Periksa kembali soal yang dikerjakan</span></div>
+          <div class="exam-review-list" id="exam-review-list"></div>
+          <button class="nav-button primary restart-button" id="restart-remidi" type="button">Kembali ke halaman awal</button>
+        </div>
       </section>
     </main>
 
