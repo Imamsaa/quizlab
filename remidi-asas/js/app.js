@@ -1,15 +1,17 @@
 (() => {
   'use strict';
 
-  const questionBank = Array.isArray(window.REMIDI_ASAS_QUESTIONS)
+  let questionBank = Array.isArray(window.REMIDI_ASAS_QUESTIONS)
     ? window.REMIDI_ASAS_QUESTIONS
     : [];
   const config = window.REMIDI_ASAS_CONFIG || {};
   const questionsPerSession = Number(config.questionsPerSession) || 40;
   const durationSecondsDefault = Math.max(1, Number(config.durationMinutes) || 45) * 60;
   const antiCheatEnabled = config.antiCheatEnabled !== false;
-  const sessionStorageKey = 'quizlab-active-session-remidi-asas-9a-informatika';
-  const bestScoreKey = 'quizlab-best-remidi-asas-9a-informatika';
+  const storagePrefix = 'quizlab-active-session-remidi-asas-';
+  const bestScorePrefix = 'quizlab-best-remidi-asas-';
+  let sessionStorageKey = storagePrefix + '9a-informatika';
+  let bestScoreKey = bestScorePrefix + '9a-informatika';
   const violationPenaltySeconds = 5 * 60;
   const tabSwitchMinDurationMs = 700;
   const classSubjects = {
@@ -136,6 +138,25 @@
     hideFormResult();
   }
 
+  function getBankSlug(participant) {
+    return (participant.studentClass + '-' + participant.subject)
+      .toLowerCase()
+      .replace(/[^a-z0-9]+/g, '-');
+  }
+
+  function activateBankForParticipant(participant) {
+    const bankKey = participant.studentClass + '|' + participant.subject;
+    const banks = window.REMIDI_ASAS_BANKS || {};
+    const selectedBank = banks[bankKey] ||
+      (bankKey === '9A|Informatika' ? window.REMIDI_ASAS_QUESTIONS : []);
+
+    questionBank = Array.isArray(selectedBank) ? selectedBank : [];
+    const slug = getBankSlug(participant);
+    sessionStorageKey = storagePrefix + slug;
+    bestScoreKey = bestScorePrefix + slug;
+    return questionBank;
+  }
+
   function getBestScore() {
     try {
       const raw = localStorage.getItem(bestScoreKey);
@@ -186,23 +207,23 @@
     }
   }
 
-  function clearSessionDraft() {
+  function clearSessionDraft(storageKey = sessionStorageKey) {
     try {
-      localStorage.removeItem(sessionStorageKey);
+      localStorage.removeItem(storageKey);
     } catch (error) {
       console.warn('QuizLab: sesi remedial tidak dapat dihapus.', error);
     }
   }
 
-  function readSessionDraft() {
+  function readSessionDraft(storageKey = sessionStorageKey) {
     try {
-      const raw = localStorage.getItem(sessionStorageKey);
+      const raw = localStorage.getItem(storageKey);
       if (!raw) return null;
       const snapshot = JSON.parse(raw);
       const validParticipant = snapshot.participant &&
         typeof snapshot.participant.name === 'string' &&
         snapshot.participant.name.trim() &&
-        snapshot.participant.studentClass === '9A' &&
+        ['9A', '9B'].includes(snapshot.participant.studentClass) &&
         snapshot.participant.subject === 'Informatika';
       const validQuestions = Array.isArray(snapshot.questions) &&
         snapshot.questions.length === questionsPerSession &&
@@ -231,7 +252,7 @@
         !Number.isFinite(snapshot.endTime) ||
         !Number.isFinite(snapshot.durationSeconds)
       ) {
-        clearSessionDraft();
+        clearSessionDraft(storageKey);
         return null;
       }
 
@@ -252,7 +273,7 @@
         doubtful: [...new Set(doubtful)]
       };
     } catch (error) {
-      clearSessionDraft();
+      clearSessionDraft(storageKey);
       return null;
     }
   }
@@ -400,9 +421,8 @@
   }
 
   function startExam() {
-    if (!state.participant ||
-        state.participant.studentClass !== '9A' ||
-        state.participant.subject !== 'Informatika') return;
+    if (!state.participant || state.participant.subject !== 'Informatika') return;
+    activateBankForParticipant(state.participant);
     if (questionBank.length < questionsPerSession) {
       showToast('Bank soal belum mencukupi untuk memulai sesi.');
       return;
@@ -412,6 +432,8 @@
     $('start-confirm-modal').hidden = true;
     $('exam-participant').textContent =
       'Peserta: ' + state.participant.name + ' · Kelas ' + state.participant.classLabel;
+    $('exam-course-label').textContent =
+      'REMEDIAL INFORMATIKA · KELAS ' + state.participant.classLabel;
     showExam();
     renderQuestion();
     persistSession();
@@ -420,10 +442,21 @@
   }
 
   function restoreActiveSession() {
-    const snapshot = readSessionDraft();
+    const candidateKeys = [
+      storagePrefix + '9a-informatika',
+      storagePrefix + '9b-informatika'
+    ];
+    let snapshot = null;
+
+    for (const storageKey of candidateKeys) {
+      snapshot = readSessionDraft(storageKey);
+      if (snapshot) break;
+    }
+
     if (!snapshot) return false;
 
     state.participant = snapshot.participant;
+    activateBankForParticipant(state.participant);
     state.questions = snapshot.questions;
     state.currentIndex = snapshot.currentIndex;
     state.answers = new Map(snapshot.answers);
@@ -444,11 +477,13 @@
     state.finished = false;
 
     nameInput.value = state.participant.name;
-    classSelect.value = '9A';
+    classSelect.value = state.participant.studentClass;
     updateSubjectOptions();
-    subjectSelect.value = 'Informatika';
+    subjectSelect.value = state.participant.subject;
     $('exam-participant').textContent =
       'Peserta: ' + state.participant.name + ' · Kelas ' + state.participant.classLabel;
+    $('exam-course-label').textContent =
+      'REMEDIAL INFORMATIKA · KELAS ' + state.participant.classLabel;
 
     showExam();
     $('instruction-modal').hidden = true;
@@ -873,11 +908,12 @@
       subject: studentSubject
     };
 
-    if (studentClass !== config.enabledClass || studentSubject !== config.enabledSubject) {
+    activateBankForParticipant(state.participant);
+    if (!questionBank.length) {
       setFormMessage(
         'Identitas berhasil diperiksa',
         studentName + ' · Kelas ' + classLabels[studentClass] + ' · ' + studentSubject + '.',
-        'Bank soal untuk pilihan ini belum diaktifkan. Saat ini yang tersedia hanya Remidi Informatika kelas 9A.',
+        'Bank soal untuk pilihan ini belum diaktifkan. Saat ini tersedia Informatika kelas 9A dan 9B.',
         false
       );
       return;
@@ -885,7 +921,7 @@
     if (questionBank.length < questionsPerSession) {
       setFormMessage(
         'Bank soal belum mencukupi',
-        studentName + ' · Kelas 9A · Informatika.',
+        studentName + ' · Kelas ' + classLabels[studentClass] + ' · ' + studentSubject + '.',
         'Bank soal belum mencapai jumlah yang dibutuhkan untuk satu sesi.',
         false
       );
@@ -893,7 +929,7 @@
     }
     setFormMessage(
       'Data peserta berhasil diperiksa',
-      studentName + ' · Kelas 9A · Informatika.',
+      studentName + ' · Kelas ' + classLabels[studentClass] + ' · ' + studentSubject + '.',
       'Bank soal berisi ' + questionBank.length + ' soal. Sistem akan memilih ' + questionsPerSession +
         ' soal secara acak. Durasi pengerjaan ' + Math.floor(durationSecondsDefault / 60) + ' menit.',
       true
