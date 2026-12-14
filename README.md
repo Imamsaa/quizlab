@@ -9,7 +9,7 @@ Halaman root (`index.html`) berfungsi sebagai katalog. Siswa dapat memilih salah
 - **Informatika** — `/informatika/` (bank 105 soal, 30 soal per sesi).
 - **C++** — `/cpp/` (bank 100 soal, 100 soal per sesi, 120 menit).
 - **Microsoft Word** — `/word/` (bank 60 soal, 30 soal per sesi).
-- **Remidi ASAS** — `/remidi-asas/` (bank 100 soal Informatika kelas 9A dan 100 soal kelas 9B; 40 soal acak per sesi. Bank kelas/mapel lain disiapkan bertahap).
+- **Remidi ASAS** — `/remidi-asas/` (bank 100 soal Informatika kelas 9A, 9B, dan 8B; 40 soal acak per sesi. Bank kelas/mapel lain disiapkan bertahap).
 
 Halaman kuis Informatika yang sebelumnya berada di root dipertahankan di `informatika/index.html`. Halaman tersebut tetap menggunakan file mesin dan aset yang sudah ada di root (`js/`, `css/`, dan `assets/`). Modul C++ dan Word tetap berada di folder masing-masing dan tidak diubah alur ujiannya.
 
@@ -24,9 +24,11 @@ Kelas dengan satu pilihan mata pelajaran akan memilihkannya secara otomatis. Kel
 
 Bank **Informatika kelas 9A** berada di `remidi-asas/js/questions.js`: 25 soal pilihan ganda sumber dikembangkan menjadi 100 butir (empat variasi per soal) dengan tingkat kesulitan yang dijaga setara.
 
-Bank **Informatika kelas 9B** berada di `remidi-asas/js/questions-9b.js`, berdasarkan bagian I Multiple Choice nomor 1–20 dari dokumen `Soal ICT Kelas 9 2627(3).docx`. Setiap soal sumber dikembangkan menjadi lima variasi setara sehingga menghasilkan 100 butir. Bagian II Essay yang berisi 10 soal tidak dimasukkan ke bank pilihan ganda. Kedua bank kelas dipisahkan dan dipilih otomatis berdasarkan kelas yang dipilih peserta.
+Bank **Informatika kelas 9B** berada di `remidi-asas/js/questions-9b.js`, berdasarkan bagian I Multiple Choice nomor 1–20 dari dokumen `Soal ICT Kelas 9 2627(3).docx`. Setiap soal sumber dikembangkan menjadi lima variasi setara sehingga menghasilkan 100 butir. Bagian II Essay yang berisi 10 soal tidak dimasukkan ke bank pilihan ganda.
 
-Setiap sesi 9A atau 9B memilih 40 soal secara acak tanpa pengulangan dari bank kelas masing-masing, dan urutan pilihan jawaban juga diacak. Kedua kelas menggunakan durasi 45 menit serta fitur anti-cheating, ragu-ragu, navigasi, pintasan keyboard, penyimpanan/pemulihan sesi, dan pembahasan. Kelas 8B, 7B, dan 7A TCP / ICP serta bank KKA tetap menunggu bank soal masing-masing.
+Bank **Informatika kelas 8B** berada di `remidi-asas/js/questions-8b.js`, berdasarkan bagian I Multiple Choice nomor 1–20 dari dokumen `Soal ICT Kelas 8 2627(2).docx`. Setiap soal sumber dikembangkan menjadi lima variasi setara sehingga menghasilkan 100 butir. Bagian II Essay yang berisi 10 soal tidak dimasukkan ke bank pilihan ganda. Materi bank 8B meliputi dasar bahasa C++, `cout`, operator perbandingan dan logika, percabangan `if-else` dan `nested if`, `switch-case`, serta perulangan `for`, `while`, dan `do-while`.
+
+Ketiga bank kelas dipisahkan dan dipilih otomatis berdasarkan kelas yang dipilih peserta. Setiap sesi 9A, 9B, atau 8B memilih 40 soal secara acak tanpa pengulangan dari bank kelas masing-masing, dan urutan pilihan jawaban juga diacak. Ketiga kelas menggunakan durasi 45 menit serta fitur anti-cheating, ragu-ragu, navigasi, pintasan keyboard, penyimpanan/pemulihan sesi, dan pembahasan. Kelas 7B, 7A TCP / ICP serta bank KKA tetap menunggu bank soal masing-masing.
 
 Mesin ujian Remidi ASAS mengikuti fitur inti QuizLab: durasi 45 menit, auto-submit ketika waktu habis, penalti pengurangan waktu 5 menit untuk setiap percobaan copy/cut/paste atau perpindahan tab/jendela yang terdeteksi, blokir menu klik kanan, tombol ragu-ragu, navigasi soal, pintasan keyboard A–D dan panah kiri/kanan, pengaturan ukuran teks, dialog petunjuk dan konfirmasi selesai, pemulihan sesi melalui `localStorage`, serta rekor nilai terbaik lokal. Peserta harus menjawab semua soal dan menghapus semua tanda ragu-ragu sebelum dapat menyelesaikan ujian secara manual. Hasil menampilkan jumlah benar, salah, kosong, waktu digunakan, jumlah pelanggaran, dan pembahasan. Hasil ujian belum dikirim ke Google Sheets atau disimpan ke server.
 
