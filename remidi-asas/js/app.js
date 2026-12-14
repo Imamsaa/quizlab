@@ -518,6 +518,7 @@
         renderQuestion();
         if (window.matchMedia('(max-width: 820px)').matches) {
           $('exam-sidebar').classList.remove('mobile-open');
+          document.querySelector('.question-card').scrollIntoView({ behavior: 'smooth', block: 'start' });
         }
       });
       container.appendChild(button);
