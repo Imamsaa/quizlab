@@ -9,7 +9,7 @@ Halaman root (`index.html`) berfungsi sebagai katalog. Siswa dapat memilih salah
 - **Informatika** — `/informatika/` (bank 105 soal, 30 soal per sesi).
 - **C++** — `/cpp/` (bank 100 soal, 100 soal per sesi, 120 menit).
 - **Microsoft Word** — `/word/` (bank 60 soal, 30 soal per sesi).
-- **Remidi ASAS** — `/remidi-asas/` (bank 100 soal Informatika kelas 9A, 9B, 8B, dan 7B; 40 soal acak per sesi. Bank KKA disiapkan terpisah).
+- **Remidi ASAS** — `/remidi-asas/` (bank 100 soal Informatika kelas 9A, 9B, 8B, dan 7B, serta 100 soal KKA bersama untuk kelas 7A/7B; 40 soal acak per sesi).
 
 Halaman kuis Informatika yang sebelumnya berada di root dipertahankan di `informatika/index.html`. Halaman tersebut tetap menggunakan file mesin dan aset yang sudah ada di root (`js/`, `css/`, dan `assets/`). Modul C++ dan Word tetap berada di folder masing-masing dan tidak diubah alur ujiannya.
 
@@ -30,7 +30,7 @@ Bank **Informatika kelas 8B** berada di `remidi-asas/js/questions-8b.js`, berdas
 
 Bank **Informatika kelas 7B** berada di `remidi-asas/js/questions-7b.js`, berdasarkan bagian I Multiple Choice nomor 1–25 dari dokumen `Soal ICT Kelas 7 2627(3).docx`. Setiap soal sumber dikembangkan menjadi empat variasi setara sehingga menghasilkan 100 butir. Bagian II Essay yang berisi 10 soal tidak dimasukkan ke bank pilihan ganda. Materi bank 7B mencakup dasar penggunaan Microsoft Word, ekstensi dokumen, Save dan shortcut keyboard, pengaturan font, perataan teks, penyisipan tabel dan gambar, orientasi halaman, Bullets, Numbering, Copy, Paste, serta Header dan Footer.
 
-Keempat bank kelas dipisahkan dan dipilih otomatis berdasarkan kelas dan mata pelajaran peserta. Setiap sesi 9A, 9B, 8B, atau 7B Informatika memilih 40 soal secara acak tanpa pengulangan dari bank kelas masing-masing, dan urutan pilihan jawaban juga diacak. Keempat kelas menggunakan durasi 45 menit serta fitur anti-cheating, ragu-ragu, navigasi, pintasan keyboard, penyimpanan/pemulihan sesi, dan pembahasan. Bank KKA kelas 7B dan 7A TCP / ICP masih disiapkan terpisah.
+Empat bank Informatika (9A, 9B, 8B, dan 7B) dipisahkan dan dipilih otomatis berdasarkan kelas. Satu bank KKA yang sama dipakai oleh kelas 7B dan 7A (TCP maupun ICP). Setiap sesi memilih 40 soal secara acak tanpa pengulangan dari bank yang sesuai, dan urutan pilihan jawaban juga diacak. Semua bank menggunakan durasi 45 menit serta fitur anti-cheating, ragu-ragu, navigasi, pintasan keyboard, penyimpanan/pemulihan sesi, dan pembahasan.
 
 Mesin ujian Remidi ASAS mengikuti fitur inti QuizLab: durasi 45 menit, auto-submit ketika waktu habis, penalti pengurangan waktu 5 menit untuk setiap percobaan copy/cut/paste atau perpindahan tab/jendela yang terdeteksi, blokir menu klik kanan, tombol ragu-ragu, navigasi soal, pintasan keyboard A–D dan panah kiri/kanan, pengaturan ukuran teks, dialog petunjuk dan konfirmasi selesai, pemulihan sesi melalui `localStorage`, serta rekor nilai terbaik lokal. Peserta harus menjawab semua soal dan menghapus semua tanda ragu-ragu sebelum dapat menyelesaikan ujian secara manual. Hasil menampilkan jumlah benar, salah, kosong, waktu digunakan, jumlah pelanggaran, dan pembahasan. Hasil ujian belum dikirim ke Google Sheets atau disimpan ke server.
 
