@@ -7,6 +7,7 @@
   const config = window.REMIDI_ASAS_CONFIG || {};
   const questionsPerSession = Number(config.questionsPerSession) || 40;
   const durationSecondsDefault = Math.max(1, Number(config.durationMinutes) || 45) * 60;
+  const REMIDI_DEADLINE_AT = new Date('2026-12-15T18:00:00+07:00').getTime();
   const antiCheatEnabled = config.antiCheatEnabled !== false;
   const storagePrefix = 'quizlab-active-session-remidi-asas-';
   const bestScorePrefix = 'quizlab-best-remidi-asas-';
@@ -43,6 +44,11 @@
   const examResults = $('exam-results');
   const contentGrid = document.querySelector('.content-grid');
   const hero = document.querySelector('.hero');
+  const deadlineBanner = $('deadline-banner');
+  const deadlineCountdown = $('deadline-countdown');
+  const deadlineMessage = $('deadline-message');
+  const deadlineClosedPanel = $('deadline-closed-panel');
+  let deadlineIntervalId = null;
   const state = {
     participant: null,
     questions: [],
@@ -74,9 +80,74 @@
 
   function formatTime(totalSeconds) {
     const safe = Math.max(0, Math.ceil(totalSeconds));
-    const minutes = Math.floor(safe / 60).toString().padStart(2, '0');
+    const hours = Math.floor(safe / 3600);
+    const minutes = Math.floor((safe % 3600) / 60).toString().padStart(2, '0');
     const seconds = (safe % 60).toString().padStart(2, '0');
-    return minutes + ':' + seconds;
+    return hours > 0
+      ? String(hours).padStart(2, '0') + ':' + minutes + ':' + seconds
+      : minutes + ':' + seconds;
+  }
+
+  function isDeadlinePassed(now = Date.now()) {
+    return now >= REMIDI_DEADLINE_AT;
+  }
+
+  function formatDeadlineCountdown(milliseconds) {
+    const totalSeconds = Math.max(0, Math.floor(milliseconds / 1000));
+    const days = Math.floor(totalSeconds / 86400);
+    const hours = Math.floor((totalSeconds % 86400) / 3600);
+    const minutes = Math.floor((totalSeconds % 3600) / 60);
+    const seconds = totalSeconds % 60;
+    const pad = (value) => String(value).padStart(2, '0');
+    return (days > 0 ? days + ' hari ' : '') +
+      pad(hours) + ':' + pad(minutes) + ':' + pad(seconds);
+  }
+
+  function showDeadlineClosedScreen() {
+    deadlineBanner.classList.add('is-closed');
+    deadlineCountdown.textContent = 'DITUTUP';
+    deadlineMessage.textContent =
+      'Batas pengerjaan telah berakhir pada Selasa, 15 Desember 2026 pukul 18.00 WIB.';
+    $('start-confirm-modal').hidden = true;
+
+    if (form) {
+      form.querySelectorAll('input, select, button').forEach((control) => {
+        control.disabled = true;
+      });
+    }
+
+    if (!isExamActive() && examResults.hidden) {
+      hero.hidden = true;
+      contentGrid.hidden = true;
+      examPanel.hidden = true;
+      deadlineClosedPanel.hidden = false;
+    }
+  }
+
+  function updateDeadlineCountdown() {
+    const remaining = REMIDI_DEADLINE_AT - Date.now();
+
+    if (remaining <= 0) {
+      showDeadlineClosedScreen();
+
+      if (isExamActive() && !state.finished) {
+        submitExam(true);
+      }
+
+      window.clearInterval(deadlineIntervalId);
+      return;
+    }
+
+    deadlineBanner.classList.remove('is-closed');
+    deadlineCountdown.textContent = formatDeadlineCountdown(remaining);
+    deadlineMessage.textContent =
+      'Remidi dapat dikerjakan sampai Selasa, 15 Desember 2026 pukul 18.00 WIB.';
+  }
+
+  function startDeadlineCountdown() {
+    updateDeadlineCountdown();
+    window.clearInterval(deadlineIntervalId);
+    deadlineIntervalId = window.setInterval(updateDeadlineCountdown, 250);
   }
 
   function showToast(message) {
@@ -395,7 +466,14 @@
     window.clearInterval(state.timerId);
     const updateClock = () => {
       if (state.finished) return;
-      state.remainingSeconds = Math.max(0, Math.ceil((state.endTime - Date.now()) / 1000));
+      if (isDeadlinePassed()) {
+        submitExam(true);
+        return;
+      }
+      state.remainingSeconds = Math.max(
+        0,
+        Math.ceil((Math.min(state.endTime, REMIDI_DEADLINE_AT) - Date.now()) / 1000)
+      );
       updateTimerDisplay();
       if (state.remainingSeconds <= 0 && $('security-warning-modal').hidden) {
         submitExam(true);
@@ -414,6 +492,11 @@
   }
 
   function prepareSession() {
+    if (isDeadlinePassed()) {
+      showDeadlineClosedScreen();
+      return false;
+    }
+
     const pool = shuffle(questionBank);
     state.questions = pool.slice(0, questionsPerSession).map((question) => ({
       ...question,
@@ -430,14 +513,26 @@
     state.pendingWarningType = '';
     state.questionFontSize = 19;
     state.startedAt = Date.now();
-    state.durationSeconds = durationSecondsDefault;
-    state.endTime = state.startedAt + state.durationSeconds * 1000;
+    const secondsUntilDeadline = Math.max(
+      0,
+      Math.floor((REMIDI_DEADLINE_AT - state.startedAt) / 1000)
+    );
+    state.durationSeconds = Math.min(durationSecondsDefault, secondsUntilDeadline);
+    state.endTime = Math.min(
+      state.startedAt + state.durationSeconds * 1000,
+      REMIDI_DEADLINE_AT
+    );
     state.remainingSeconds = state.durationSeconds;
     awaySince = null;
     lastSecurityViolation = { type: '', at: 0 };
+    return state.durationSeconds > 0;
   }
 
   function startExam() {
+    if (isDeadlinePassed()) {
+      showDeadlineClosedScreen();
+      return;
+    }
     if (!state.participant) return;
     activateBankForParticipant(state.participant);
     if (questionBank.length < questionsPerSession) {
@@ -445,7 +540,10 @@
       return;
     }
 
-    prepareSession();
+    if (!prepareSession()) {
+      showDeadlineClosedScreen();
+      return;
+    }
     $('start-confirm-modal').hidden = true;
     $('exam-participant').textContent =
       'Peserta: ' + state.participant.name + ' · Kelas ' + state.participant.classLabel;
@@ -484,8 +582,11 @@
     state.answers = new Map(snapshot.answers);
     state.doubtful = new Set(snapshot.doubtful);
     state.startedAt = snapshot.startedAt;
-    state.endTime = snapshot.endTime;
-    state.durationSeconds = snapshot.durationSeconds;
+    state.endTime = Math.min(snapshot.endTime, REMIDI_DEADLINE_AT);
+    state.durationSeconds = Math.min(
+      snapshot.durationSeconds,
+      Math.max(0, Math.floor((REMIDI_DEADLINE_AT - state.startedAt) / 1000))
+    );
     state.remainingSeconds = Math.max(0, Math.ceil((state.endTime - Date.now()) / 1000));
     state.violationCount = Number.isInteger(snapshot.violationCount) && snapshot.violationCount >= 0
       ? snapshot.violationCount
@@ -516,7 +617,7 @@
     renderQuestion();
 
     if (state.pendingWarningType) showSecurityWarning(state.pendingWarningType);
-    if (state.remainingSeconds <= 0 && !state.pendingWarningType) {
+    if (isDeadlinePassed() || (state.remainingSeconds <= 0 && !state.pendingWarningType)) {
       submitExam(true);
     } else {
       startTimer();
@@ -852,6 +953,15 @@
   function restartRemidi() {
     window.clearInterval(state.timerId);
     clearSessionDraft();
+    if (isDeadlinePassed()) {
+      state.questions = [];
+      state.answers.clear();
+      state.doubtful.clear();
+      state.finished = true;
+      showDeadlineClosedScreen();
+      examResults.hidden = true;
+      return;
+    }
     state.participant = null;
     state.questions = [];
     state.answers.clear();
@@ -876,10 +986,19 @@
   }
 
   startExamButton.addEventListener('click', () => {
+    if (isDeadlinePassed()) {
+      showDeadlineClosedScreen();
+      return;
+    }
     if (!state.participant) return;
     $('confirm-participant').textContent =
       state.participant.name + ' · Kelas ' + state.participant.classLabel + ' · ' + state.participant.subject;
-    $('confirm-duration').textContent = Math.floor(durationSecondsDefault / 60) + ' menit';
+    const secondsAvailable = Math.max(
+      0,
+      Math.floor((REMIDI_DEADLINE_AT - Date.now()) / 1000)
+    );
+    $('confirm-duration').textContent =
+      formatTime(Math.min(durationSecondsDefault, secondsAvailable)) + ' (maksimum)';
     $('start-confirm-modal').hidden = false;
     $('start-confirm-cancel').focus();
   });
@@ -986,6 +1105,10 @@
 
   form.addEventListener('submit', (event) => {
     event.preventDefault();
+    if (isDeadlinePassed()) {
+      showDeadlineClosedScreen();
+      return;
+    }
     clearErrors();
     hideFormResult();
 
@@ -1063,4 +1186,5 @@
     const best = getBestScore();
     $('exam-best-score').textContent = best ? best.score + '/100' : 'Belum ada';
   }
+  startDeadlineCountdown();
 })();
