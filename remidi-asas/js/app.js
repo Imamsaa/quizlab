@@ -825,6 +825,18 @@
     window.addEventListener('pagehide', persistSession);
   }
 
+  classSelect.addEventListener('change', updateSubjectOptions);
+  subjectSelect.addEventListener('change', () => {
+    $('subject-error').textContent = '';
+    subjectSelect.removeAttribute('aria-invalid');
+    hideFormResult();
+  });
+  nameInput.addEventListener('input', () => {
+    $('name-error').textContent = '';
+    nameInput.removeAttribute('aria-invalid');
+    hideFormResult();
+  });
+
   form.addEventListener('submit', (event) => {
     event.preventDefault();
     clearErrors();
